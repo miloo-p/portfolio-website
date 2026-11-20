@@ -14,7 +14,7 @@ interface Project {
   description: string;
   /** Technologies used in the project. */
   techStack: string[];
-  /** URL of the live demo. If empty, the project is shown as work in progress. */
+  /** URL of the live demo. If empty, only the GitHub button is shown; if gitUrl is empty too, the project is shown as work in progress. */
   liveUrl: string;
   /** Path to the project thumbnail. */
   iconUrl: string;
@@ -61,13 +61,21 @@ export class Projects implements OnInit, AfterViewInit {
       gitUrl: 'https://github.com/miloo-p/light-and-dark',
     },
     {
+      name: 'PROJECTS.ITEMS.CODERR.NAME',
+      iconUrl: 'assets/images/project-thumbnails/project_coderr.webp',
+      description: 'PROJECTS.ITEMS.CODERR.DESCRIPTION',
+      techStack: ['Python', 'Django', 'REST-API'],
+      liveUrl: '',
+      gitUrl: 'https://github.com/miloo-p/coderr.git',
+    },
+    /*     {
       name: 'PROJECTS.ITEMS.POKEDEX.NAME',
       iconUrl: 'assets/images/project-thumbnails/project_pokedex.webp',
       description: 'PROJECTS.ITEMS.POKEDEX.DESCRIPTION',
       techStack: ['JavaScript', 'REST-API', 'HTML/CSS'],
       liveUrl: 'https://pokedex.timo-boening.de',
       gitUrl: 'https://github.com/miloo-p/da-pokedex',
-    },
+    }, */
     /*     {
       name: 'PROJECTS.ITEMS.KANMIND.NAME',
       iconUrl: 'assets/images/project-thumbnails/project_soon.webp',

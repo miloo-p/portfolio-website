@@ -58,6 +58,10 @@
         "NAME": "PokeDex",
         "DESCRIPTION": "A web app that asynchronously loads data from an external REST API and displays it dynamically – with a fast live search and a responsive layout in HTML and CSS."
       },
+      "CODERR": {
+        "NAME": "Coderr REST API",
+        "DESCRIPTION": "The backend for a freelancer platform, built with Python, Django and Django REST Framework for an existing frontend. Through the REST API, providers create their offers while customers place orders and leave reviews. Token authentication, role-based permissions, filtering, search and pagination are covered by automated tests."
+      },
       "KANMIND": {
         "NAME": "KanMind (WIP)",
         "DESCRIPTION": "My current backend project: for an existing Kanban frontend, I’m building my own secured REST API for data management with Python and Django."
