@@ -11,7 +11,7 @@
     "SKIP": "Skip to content"
   },
   "HERO": {
-    "SUBTITLE": "Frontend developer on my way to full-stack. Passionate about tech, UI/UX & design.",
+    "SUBTITLE": "Full-stack developer for Angular and Python. With an eye for people, not just code.",
     "BTN_PROJECTS": "Projects",
     "BTN_GITHUB": "GitHub"
   },
@@ -20,12 +20,12 @@
     "SOFT_SKILLS": {
       "TITLE": "Soft skills that stay.",
       "P1": "For four years I worked at primary schools, where the children and I made short films, recorded audiobooks and built a blog. That work taught me to explain things in a way that sticks.",
-      "P2": "My colleagues there elected me as their team spokesperson. During my frontend developer course, I was often the one people came to with layout questions. It matters to me that people on a team speak up when something isn’t working. And I’d rather ask one question too many than one too few."
+      "P2": "My colleagues there elected me as their team spokesperson. During my developer training, I was often the one people came to with layout questions. It matters to me that people on a team speak up when something isn’t working. And I’d rather ask one question too many than one too few."
     },
     "HARD_SKILLS": {
       "TITLE": "Hard skills that grow.",
-      "P1": "My favourite part of working at school was the media projects. I’ve always had more ideas than I could draw. With code, I can build them myself. Tech and design each come with their own rules, but they often share the same goal. That interplay is exactly what I enjoy.",
-      "P2": "My training as a media designer taught me to look at an interface through the eyes of the people who will use it. Now I’m adding a developer’s perspective: on the frontend I work with Angular, TypeScript and SCSS, and on the backend I’m currently learning Python and Django. On the side, I like finding out where AI genuinely helps with coding and where it doesn’t."
+      "P1": "My favourite part of working at the primary schools was the media projects. I’ve always had more ideas than I could draw. With code, I can build them myself. Tech and design each come with their own rules, but they often share the same goal. I enjoy that interplay.",
+      "P2": "My training as a media designer taught me to look at an interface through the eyes of the people who will use it. Now I’m adding a developer’s perspective: on the frontend I work with Angular, TypeScript and SCSS, and on the backend with Python, Django and Django REST Framework. On the side, I like finding out where AI genuinely helps with coding and where it doesn’t."
     },
     "INFO": {
       "REMOTE": "Open to remote work",
