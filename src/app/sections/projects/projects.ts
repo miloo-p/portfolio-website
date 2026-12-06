@@ -65,7 +65,7 @@ export class Projects implements OnInit, AfterViewInit {
       iconUrl: 'assets/images/project-thumbnails/project_coderr.webp',
       description: 'PROJECTS.ITEMS.CODERR.DESCRIPTION',
       techStack: ['Python', 'Django', 'REST-API'],
-      liveUrl: '',
+      liveUrl: 'https://coderr.timo-boening.de/',
       gitUrl: 'https://github.com/miloo-p/coderr.git',
     },
     /*     {
