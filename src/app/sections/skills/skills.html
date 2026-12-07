@@ -1,13 +1,13 @@
 <section class="skills" id="skills">
   <div class="skills__wrapper">
-    <div class="skills__header">
+    <div class="skills__header" appReveal>
       <h2>{{ 'SKILLS.TITLE' | translate }}</h2>
       <p class="skills__header__subtext subtitle">{{ 'SKILLS.SUBTITLE' | translate }}</p>
     </div>
 
-    <div class="skills__grid">
+    <div class="skills__grid" appReveal="stagger" style="--reveal-stagger: 40ms">
       @for (skill of mySkills; track skill.name) {
-        <div class="skills__item">
+        <div class="skills__item" [style.--i]="$index">
           <img [src]="skill.iconUrl" [alt]="skill.name" class="skills__icon" loading="lazy" />
           <span class="skills__name" aria-hidden="true">{{ skill.name }}</span>
         </div>

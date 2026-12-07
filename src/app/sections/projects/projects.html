@@ -23,11 +23,18 @@
   </div>
 
   <div class="project__wrapper">
-    <div class="project__header">
+    <div class="project__header" appReveal>
       <h2>{{ 'PROJECTS.TITLE' | translate }}</h2>
     </div>
 
-    <div class="project__grid" #scrollGrid (scroll)="onScroll()" (scrollend)="onScrollEnd()">
+    <div
+      class="project__grid"
+      #scrollGrid
+      appReveal
+      style="--i: 1"
+      (scroll)="onScroll()"
+      (scrollend)="onScrollEnd()"
+    >
       @for (project of displayProjects; track $index; let i = $index) {
         @if (project.liveUrl || project.gitUrl) {
           <div
@@ -86,7 +93,7 @@
       }
     </div>
 
-    <div class="project__controls">
+    <div class="project__controls" appReveal style="--i: 2">
       <button
         class="project__nav__arrow"
         (click)="slidePrev()"

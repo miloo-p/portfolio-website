@@ -20,11 +20,17 @@
     </div>
 
     <div class="contact__container">
-      <div class="contact__header">
+      <div class="contact__header" appReveal>
         <h2 class="bottom-spacing">{{ 'CONTACT.TITLE' | translate }}</h2>
       </div>
 
-      <form class="contact__form" [formGroup]="contactForm" (ngSubmit)="onSubmit()">
+      <form
+        class="contact__form"
+        appReveal
+        style="--i: 1"
+        [formGroup]="contactForm"
+        (ngSubmit)="onSubmit()"
+      >
         <div class="contact__form-row">
           <div class="contact__form-group">
             <label for="firstName" class="visually-hidden">{{

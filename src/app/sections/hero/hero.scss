@@ -84,11 +84,11 @@
 
 .hero__title {
   color: var(--neutral-200);
-  font-size: clamp(5rem, 9vw, var(--fs-display-1));
+  font-size: clamp(5rem, 6vw, var(--fs-hero-title));
 
   @include mixin.respond-to(xl) {
     max-width: 50rem;
-    font-size: clamp(6rem, 9vw, var(--fs-display-1));
+    font-size: clamp(6rem, 9vw, var(--fs-hero-title));
   }
 
   @include mixin.respond-to(md) {
