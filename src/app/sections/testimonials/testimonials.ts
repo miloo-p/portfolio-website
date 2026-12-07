@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
+import { Reveal } from '../../shared/directives/reveal';
 
 /**
  * A colleague's reference.
@@ -16,7 +17,7 @@ interface Testimonial {
  */
 @Component({
   selector: 'app-testimonials',
-  imports: [TranslatePipe],
+  imports: [TranslatePipe, Reveal],
   templateUrl: './testimonials.html',
   styleUrl: './testimonials.scss',
 })

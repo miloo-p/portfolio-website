@@ -90,6 +90,10 @@
 .contact__form-row {
   @include mixin.flexbox(row, flex-start, stretch, 2rem);
 
+  @include mixin.respond-to(sm) {
+    @include mixin.flexbox(column, flex-start, stretch, 1rem);
+  }
+
   .contact__form-group {
     flex: 1;
   }

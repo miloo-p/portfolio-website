@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
+import { Reveal } from '../../shared/directives/reveal';
 
 /**
  * A technology or tool shown in the skills section.
@@ -16,7 +17,7 @@ interface Skill {
  */
 @Component({
   selector: 'app-skills',
-  imports: [TranslatePipe],
+  imports: [TranslatePipe, Reveal],
   templateUrl: './skills.html',
   styleUrl: './skills.scss',
 })
@@ -48,10 +49,10 @@ export class Skills {
     { name: 'Python', iconUrl: 'assets/icons/skills/backend/python-backend.svg' },
     { name: 'Django', iconUrl: 'assets/icons/skills/backend/django-backend.svg' },
     { name: 'Linux', iconUrl: 'assets/icons/skills/backend/linux-backend.svg' },
-    /*     { name: 'Redis', iconUrl: 'assets/icons/skills/backend/redis-backend.svg' },
+    { name: 'Redis', iconUrl: 'assets/icons/skills/backend/redis-backend.svg' },
     { name: 'PostgreSQL', iconUrl: 'assets/icons/skills/backend/postgresql-backend.svg' },
     { name: 'SQL', iconUrl: 'assets/icons/skills/backend/sql-backend.svg' },
     { name: 'Docker', iconUrl: 'assets/icons/skills/backend/docker-backend.svg' },
-    { name: 'RxJS', iconUrl: 'assets/icons/skills/backend/rxjs-backend.svg' }, */
+    { name: 'RxJS', iconUrl: 'assets/icons/skills/backend/rxjs-backend.svg' },
   ];
 }
