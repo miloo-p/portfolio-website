@@ -96,6 +96,13 @@
 
   // --- TRANSITIONS ---
   --transition-fast: 150ms ease;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-back: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  // --- SCROLL-EINBLENDUNGEN ---
+  --reveal-duration: 700ms;
+  --reveal-distance: 1.5rem; // 24px
+  --reveal-stagger: 80ms;
 
   // --- BORDER RADIUS ---
   --radius-sm: 4px;
