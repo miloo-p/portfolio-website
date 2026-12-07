@@ -73,21 +73,21 @@
     }
   },
   "TESTIMONIALS": {
-    "TITLE": "Menschen die mit mir gearbeitet haben",
-    "SUBTITLE": "Wie meine Teamkolleginnen und Teamkollegen die Zusammenarbeit mit mir erlebt haben.",
+    "TITLE": "Kollegen und Freunde auf meinem Weg",
+    "SUBTITLE": "Gute Software entsteht im Team",
     "ITEMS": {
       "1": {
-        "TEXT": "Timo war das strukturelle Rückgrat unseres Projekts. Von Tag eins an hat er eine saubere Architektur und ein globales Styling aufgesetzt, was die Zusammenarbeit im Team unglaublich reibungslos machte. Er arbeitet äußerst strukturiert und meistert auch schwierige technische Herausforderungen mit Leichtigkeit.",
+        "TEXT": "Timo war das strukturelle Rückgrat unseres Projekts. Vom ersten Tag an hat er eine saubere Architektur und ein globales Styling aufgesetzt. Dadurch lief die Zusammenarbeit im Team reibungslos. Auch schwierige technische Probleme löst er strukturiert und souverän.",
         "AUTHOR": "Jermaine Jérôme Bärwolf",
         "ROLE": "Fullstack Developer"
       },
       "2": {
-        "TEXT": "Timo ist ein absolutes Must-have für jedes CSS-lastige Projekt. Er hat einen scharfen logischen Verstand und ist immer zur Stelle, wenn das Team mal feststeckt. Von Anfang an hat er brillante Ideen eingebracht und diese fehlerfrei umgesetzt. Seine technische Expertise und seine proaktive Art sind herausragend.",
+        "TEXT": "Wer ein CSS-lastiges Projekt hat, sollte Timo im Team haben. Er denkt scharf und logisch und ist immer zur Stelle, wenn das Team feststeckt. Seine Ideen hat er von Anfang an eingebracht und sauber umgesetzt. Dabei ist er fachlich stark und geht Dinge von sich aus an.",
         "AUTHOR": "Kevin Reinhold Triebe",
         "ROLE": "Frontend Developer"
       },
       "3": {
-        "TEXT": "Timo ist ein sehr kompetenter und organisierter Kollege, der auch als Teamleader überzeugt. Besonders im Bereich CSS verfügt er über enormes Fachwissen und arbeitet sehr akribisch und aufmerksam. Timo ist ein super Kollege, der jedes Team bereichert.",
+        "TEXT": "Timo ist kompetent, organisiert und hat uns auch als Teamleader überzeugt. Er behält den Überblick und sorgt dafür, dass jeder weiß, woran er gerade arbeitet. In CSS kennt er sich besonders gut aus, und er arbeitet akribisch und aufmerksam. Ein Kollege, der jedes Team bereichert.",
         "AUTHOR": "Magdalena Laurisch",
         "ROLE": "Developer & Teammate"
       }

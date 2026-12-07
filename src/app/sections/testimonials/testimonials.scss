@@ -1,73 +1,282 @@
 @use '../../../styles/abstracts/mixins' as mixin;
 
+// Koordinaten aus dem Design (1440er Frame): die Szene ist 1130 × 1100 px groß,
+// die Fäden im SVG nutzen dieselben Koordinaten
 .testemonials {
   position: relative;
-  margin-top: -2px;
-  padding-block: 8rem;
-  background: var(--neutral-900);
-  z-index: 1;
-  color: var(--neutral-200);
+  // über dem Glow der Projekte-Sektion (z-index 10), unter dem Header
+  z-index: 11;
+  padding-block: 9rem 4rem;
+  overflow-x: clip;
+  color: var(--text-color-dark);
+  background-color: var(--bg-light);
+
+  // Wolken-Foto (20 % Deckkraft schon in der PNG), driftet beim Scrollen langsamer mit
+  &__clouds {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 38rem;
+    background: url('/assets/images/redesign/clouds.png') center top / max(100%, 1440px) auto no-repeat;
+    // neutrales Grau wie im Design, weiche Unterkante
+    filter: grayscale(1);
+    mask-image: linear-gradient(to bottom, #000 55%, transparent 95%);
+    pointer-events: none;
+  }
 
   &__wrapper {
-    @include mixin.flexbox(column, center, center, 5rem);
+    position: relative;
+    @include mixin.flexbox(column, flex-start, center, 9.25rem);
     @include mixin.global_content_wrapper();
   }
 
   &__header {
-    @include mixin.flexbox(column, center, center, 1.5rem);
     text-align: center;
-    max-width: 80rem;
+
+    h2,
+    .subtitle {
+      margin: 0;
+    }
   }
 
-  &__grid {
-    @include mixin.flexbox(row, center, center, 4rem);
+  &__scene {
+    position: relative;
+    flex-shrink: 0;
+    width: 70.625rem;
+    height: 68.75rem;
+  }
+
+  &__flight {
+    position: absolute;
+    inset: 0;
+  }
+
+  // Faden + Ballon als Einheit; dreht sich um die Bärenpfote (--paw), damit nie eine Lücke entsteht
+  &__swing {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    transform-origin: var(--paw);
+
+    &:nth-child(1) {
+      --paw: 34.1875rem 47.625rem;
+      --swing: 1.8deg;
+      --swing-duration: 11s;
+    }
+
+    &:nth-child(2) {
+      --paw: 36.5rem 46.0625rem;
+      --swing: 1.2deg;
+      --swing-duration: 13s;
+    }
+
+    &:nth-child(3) {
+      --paw: 39rem 46.6875rem;
+      --swing: 1.8deg;
+      --swing-duration: 9.5s;
+    }
+  }
+
+  &__string {
+    position: absolute;
+    inset: 0;
     width: 100%;
-    margin-top: calc(var(--space-4xl) * 2);
+    height: 100%;
+    color: var(--neutral-900);
+  }
 
-    @include mixin.respond-to(lg) {
-      flex-direction: column;
-      gap: 12rem;
+  &__balloon {
+    position: absolute;
+    width: 22.4rem;
+    pointer-events: auto;
+  }
+
+  &__swing:nth-child(1) &__balloon {
+    left: 0;
+    top: 4.6875rem;
+    height: 25.125rem;
+  }
+
+  &__swing:nth-child(2) &__balloon {
+    left: 24.5625rem;
+    top: 0;
+    height: 24.5rem;
+  }
+
+  &__swing:nth-child(3) &__balloon {
+    left: 48.0625rem;
+    top: 4rem;
+    height: 25.375rem;
+  }
+
+  &__card {
+    @include mixin.flexbox(column, center, center, 1rem);
+    height: 100%;
+    margin: 0;
+    padding: 2rem 2.25rem;
+    text-align: center;
+    font-size: 0.9375rem;
+    line-height: 1.8;
+    color: var(--neutral-100);
+    background-color: var(--secondary-900);
+    // leicht unregelmäßig wie ein Ballon
+    border-radius: 46% 44% 40% 42% / 36% 38% 30% 32%;
+
+    p {
+      margin: 0;
+    }
+  }
+
+  &__swing:nth-child(2) &__card {
+    border-radius: 44% 46% 42% 40% / 38% 36% 32% 30%;
+  }
+
+  &__swing:nth-child(3) &__card {
+    border-radius: 45% 43% 41% 44% / 37% 37% 31% 29%;
+  }
+
+  &__cite {
+    flex-shrink: 0;
+    color: var(--primary-500);
+  }
+
+  &__author {
+    font-style: normal;
+    font-weight: 800;
+  }
+
+  &__bear {
+    position: absolute;
+    z-index: 1;
+    left: 33rem;
+    top: 45.9rem;
+    width: 6.875rem;
+    height: auto;
+  }
+
+  &__shadow {
+    position: absolute;
+    left: 32rem;
+    top: 67.4rem;
+    width: 8.5rem;
+    height: 1.25rem;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, hsl(0 0% 0% / 0.35), transparent);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  // Pendeln: jede Schwinge langsam und versetzt; beim Lesen (Hover) hält sie an
+  .testemonials__swing {
+    animation: balloon-swing var(--swing-duration) ease-in-out infinite alternate;
+    animation-delay: calc(var(--i, 0) * -3.7s);
+
+    &:has(.testemonials__card:hover) {
+      animation-play-state: paused;
+    }
+  }
+
+  // der Bär baumelt etwas schwerfälliger, der Schatten atmet im selben Takt
+  .testemonials__bear {
+    transform-origin: 50% 0;
+    animation: bear-dangle 7s ease-in-out infinite alternate;
+  }
+
+  .testemonials__shadow {
+    animation: shadow-breath 7s ease-in-out infinite alternate;
+  }
+
+  // Parallax: die Gruppe steigt beim Scrollen, der Schatten wird kleiner und blasser
+  // Timeline an der ruhenden Szene, sonst misst die Gruppe ihre eigene Verschiebung
+  @supports (animation-timeline: view()) {
+    .testemonials {
+      view-timeline: --testimonials;
     }
 
-    &__item {
-      @include mixin.flexbox(column, center, center, 0);
-      background-color: var(--neutral-200);
-      width: 22rem;
-
-      text-align: center;
-      color: var(--neutral-900);
-
-      border-radius: 8rem;
-      padding: var(--space-2xl);
-
-      @include mixin.respond-to(sm) {
-        width: 300px;
-      }
-
-      &__quote {
-        @include mixin.flexbox(column, center, center, 1rem);
-        position: relative;
-        z-index: 1;
-      }
-
-      &__author {
-        font-weight: 800;
-      }
-
-      &__zipfel {
-        position: absolute;
-        inset: auto;
-        bottom: calc(anchor(top) - 8rem);
-        left: anchor(left);
-        z-index: 0;
-
-        color: var(--neutral-200);
-      }
-
-      &__cite {
-        color: var(--primary-500);
-        margin: 0 auto;
-      }
+    .testemonials__scene {
+      view-timeline: --balloons;
     }
+
+    .testemonials__clouds {
+      animation: clouds-drift linear both;
+      animation-timeline: --testimonials;
+      animation-range: entry 0% exit 50%;
+    }
+
+    .testemonials__flight {
+      animation: balloon-rise linear both;
+      animation-timeline: --balloons;
+      animation-range: cover 10% cover 75%;
+    }
+
+    // Schrumpfen per scale (Scroll), Atmen per transform (Zeit)
+    .testemonials__shadow {
+      animation:
+        shadow-shrink linear both,
+        shadow-breath 7s ease-in-out infinite alternate;
+      animation-timeline: --balloons, auto;
+      animation-range: cover 10% cover 75%, normal;
+    }
+  }
+}
+
+@keyframes balloon-swing {
+  from {
+    transform: rotate(calc(var(--swing) * -1));
+  }
+
+  to {
+    transform: rotate(var(--swing));
+  }
+}
+
+@keyframes bear-dangle {
+  from {
+    transform: rotate(-1.2deg) translateY(0);
+  }
+
+  to {
+    transform: rotate(1.2deg) translateY(3px);
+  }
+}
+
+@keyframes shadow-breath {
+  from {
+    transform: scaleX(1);
+  }
+
+  to {
+    transform: scaleX(0.88);
+  }
+}
+
+@keyframes balloon-rise {
+  from {
+    translate: 0 14rem;
+  }
+
+  to {
+    translate: 0 -10rem;
+  }
+}
+
+@keyframes shadow-shrink {
+  from {
+    scale: 1;
+    opacity: 1;
+  }
+
+  to {
+    scale: 0.35;
+    opacity: 0.35;
+  }
+}
+
+@keyframes clouds-drift {
+  from {
+    translate: 0 -4rem;
+  }
+
+  to {
+    translate: 0 6rem;
   }
 }
