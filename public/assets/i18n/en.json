@@ -11,7 +11,8 @@
     "SKIP": "Skip to content"
   },
   "HERO": {
-    "SUBTITLE": "Full-stack developer for Angular and Python. With an eye for people, not just code.",
+    "SUBTITLE": "Full-stack developer\nwith an eye for people.",
+    "INTRO": "Angular and TypeScript on the frontend, Python and Django on the backend. Previously a media designer and four years of media projects at primary schools.",
     "BTN_PROJECTS": "Projects",
     "BTN_GITHUB": "GitHub"
   },

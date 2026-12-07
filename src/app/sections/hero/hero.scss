@@ -2,280 +2,105 @@
 
 :host {
   display: block;
-  position: relative;
-  z-index: 10;
-  filter: drop-shadow(0 5px 5px rgba(0, 0, 0, 0.4));
 }
 
-.hero__container {
-  min-height: 85dvh;
-  background-color: var(--neutral-900);
-  position: relative;
-  margin-bottom: -3rem;
+// zieht den Topo-Hintergrund unter den durchsichtigen Header
+.hero {
+  margin-top: -9rem;
+  padding-block: 10rem 5.5rem;
+  background:
+    linear-gradient(to bottom, var(--bg-light) 3rem, hsl(from var(--bg-light) h s l / 0) 10rem),
+    // blendet die Bildkanten erst bei Viewports über 2400px aus
+    linear-gradient(
+      to right,
+      var(--bg-light) calc(50% - 1280px),
+      hsl(from var(--bg-light) h s l / 0) calc(50% - 1080px),
+      hsl(from var(--bg-light) h s l / 0) calc(50% + 1080px),
+      var(--bg-light) calc(50% + 1280px)
+    ),
+    // feste Größe, mittig: das Zentrum der Ringe bleibt hinter dem Foto
+    var(--bg-light) url('/assets/images/redesign/topo-lines.svg') center top / 2560px auto no-repeat;
 
-  clip-path: shape(
-    from 0 0,
-    vline to calc(100% - 25px),
-    curve to 21.43% calc(100% - 15.5px) with 14.29% calc(100% - 15px),
-    curve to 35.71% calc(100% - 9px) with 28.57% calc(100% - 16px),
-    curve to 50% calc(100% - 20px) with 42.86% calc(100% - 2px),
-    curve to 64.29% calc(100% - 44px) with 57.14% calc(100% - 38px),
-    curve to 78.57% calc(100% - 27.5px) with 71.43% calc(100% - 50px),
-    curve to 100% calc(100% - 25px) with 85.71% calc(100% - 5px),
-    vline to 0,
-    hline to 0
-  );
-
-  @include mixin.respond-to(lg) {
-    overflow: hidden;
-    min-height: 85dvh;
-  }
-
-  @include mixin.respond-to(md) {
-    min-height: 85dvh;
+  @include mixin.respond-to(xl) {
+    margin-top: -7rem;
+    padding-top: 8rem;
   }
 }
 
-.hero__wrapper {
+.hero__card {
   @include mixin.global_content_wrapper();
-  min-height: 85dvh;
   position: relative;
-  z-index: 10;
-  filter: drop-shadow(0 7px 7px rgba(0, 0, 0, 0.3));
-
-  @include mixin.flexbox(column, center, flex-start, 0);
-
-  @include mixin.respond-to(xl) {
-    @include mixin.flexbox(column, flex-start, flex-start, 1rem);
-  }
-}
-
-.hero__content-left {
-  @include mixin.flexbox(column, flex-start, flex-start, 1rem);
-
-  @include mixin.respond-to(xl) {
-    transform: none;
-    position: relative;
-    isolation: isolate;
-    padding: 3rem 4rem 8rem 2rem;
-    max-width: 95%;
-
-    &::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-      border-radius: 3rem 0 0 0;
-      background-color: rgba(0, 0, 0, 0.353);
-      mask-image:
-        linear-gradient(to bottom, #000 70%, transparent 100%),
-        linear-gradient(to right, #000 55%, transparent 100%);
-      mask-composite: intersect;
-
-      @include mixin.respond-to(md) {
-        mask-image:
-          linear-gradient(to bottom, #000 70%, transparent 100%),
-          linear-gradient(to right, #000 60%, transparent 100%);
-        opacity: 0.7;
-      }
-    }
-  }
+  max-width: calc(var(--container-content-md) - 6rem);
+  min-height: 47rem;
+  padding: 2rem 2rem 1.5rem;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  border: 1px solid hsl(from var(--neutral-900) h s l / 0.06);
+  box-shadow: 0 4px 24px hsl(from var(--neutral-900) h s l / 0.08);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.08'/%3E%3C/svg%3E"),
+    radial-gradient(
+      circle at 78% 62%,
+      hsl(from var(--primary-500) h s l / 0.32) 0%,
+      hsl(from var(--primary-500) h s l / 0) 40%
+    ),
+    var(--tinted-gray-200);
 }
 
 .hero__title {
-  color: var(--neutral-200);
-  font-size: clamp(5rem, 6vw, var(--fs-hero-title));
-
-  @include mixin.respond-to(xl) {
-    max-width: 50rem;
-    font-size: clamp(6rem, 9vw, var(--fs-hero-title));
-  }
-
-  @include mixin.respond-to(md) {
-    max-width: 15rem;
-    font-size: clamp(4.5rem, 5vw, var(--fs-display-2));
-  }
-
-  @include mixin.respond-to(sm) {
-    font-size: clamp(3.5rem, 5vw, var(--fs-display-2));
-  }
+  position: relative;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--fw-regular);
+  font-size: 11.75rem;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--neutral-900);
 }
 
-.hero__subtext {
-  color: var(--neutral-200);
-  max-width: 35rem;
-  font-size: clamp(var(--fs-h4), 2.5vw, var(--fs-h3));
+.hero__content {
+  position: relative;
+  z-index: 1;
+  margin-top: 4rem;
+}
 
-  @include mixin.respond-to(xl) {
-    max-width: 30rem;
-  }
-
-  @include mixin.respond-to(lg) {
-    max-width: 25rem;
-  }
-
-  @include mixin.respond-to(md) {
-    max-width: 20rem;
-  }
+.hero__subtitle {
+  margin: 0 0 2.5rem;
+  font-size: var(--fs-hero-subtitle);
+  font-weight: var(--fw-semibold);
+  line-height: 1.2;
+  white-space: pre-line;
+  color: var(--neutral-900);
 }
 
 .hero__actions {
-  @include mixin.flexbox(row, flex-start, center, 1.5rem);
-
-  @include mixin.respond-to(md) {
-    @include mixin.flexbox(column, flex-start, flex-start, 1.5rem);
-  }
+  @include mixin.flexbox(row, flex-start, center, 0.5rem);
 }
 
-// ==========================================
-// VISUALS
-// ==========================================
-.hero__visuals-wrapper {
+.hero__intro {
   position: absolute;
-  bottom: max(-18rem, calc(-5dvh + 3rem));
-  right: max(0px, calc(50% - (var(--container-content-md) / 2)));
+  left: 2rem;
+  bottom: 1.5rem;
   z-index: 1;
-
-  display: grid;
-  align-items: start;
-  justify-items: center;
-
-  @media (min-width: 1500px) {
-    right: max(0px, calc(45% - (var(--container-content-md) / 2)));
-  }
-
-  @include mixin.respond-to(md) {
-    right: max(-6rem, calc(50% - (var(--container-content-md) / 2)));
-  }
-
-  @include mixin.respond-to(sm) {
-    right: max(-10rem, calc(50% - (var(--container-content-md) / 2)));
-  }
-
-  @include mixin.respond-to(xsm) {
-    right: max(-6rem, calc(50% - (var(--container-content-md) / 2)));
-  }
+  max-width: 17.5rem;
+  margin: 0;
+  line-height: 1.65;
+  color: var(--neutral-900);
 }
 
-.hero__content-bg {
-  grid-area: 1 / 1;
-  z-index: 1;
-  transform: rotate(-28deg) translate(-80%, 35%);
-
-  @include mixin.respond-to(xl) {
-    transform: rotate(-28deg) translate(-110%, 20%);
-  }
-
-  @include mixin.respond-to(md) {
-    transform: rotate(-30deg) translate(-100%, 15%);
-  }
-
-  @include mixin.respond-to(sm) {
-    transform: rotate(-20deg) translate(-110%, 50%);
-  }
-
-  svg {
-    overflow: visible;
-    height: min(75vh, 65vw);
-    width: auto;
-    opacity: 0.9;
-    color: var(--neutral-200);
-
-    @media (min-width: 1500px) {
-      -webkit-mask-image: linear-gradient(to right, black 80%, transparent 100%);
-      mask-image: linear-gradient(to right, black 80%, transparent 100%);
-    }
-
-    @include mixin.respond-to(xl) {
-      height: min(60vh, 90vw);
-      transform: translate(30%, 19%);
-    }
-
-    @include mixin.respond-to(sm) {
-      height: min(60vh, 90vw);
-    }
-  }
-}
-
-.hero__content-right {
-  grid-area: 1 / 1;
+// liegt über dem Titel, unten von der Karte angeschnitten
+.hero__portrait {
+  position: absolute;
+  right: 1.75rem;
+  bottom: -15rem;
   z-index: 2;
-  overflow: hidden;
+  width: 31rem;
+  pointer-events: none;
 
   img {
-    height: min(90vh, 70vw);
-    max-height: 1115px;
-    width: auto;
-    object-fit: contain;
     display: block;
-    transform: translate(0, 5%);
-
-    @include mixin.respond-to(xl) {
-      height: min(80vh, 120vw);
-      transform: translate(25%, 5%);
-      -webkit-mask-image: none;
-      mask-image: none;
-    }
-
-    @include mixin.respond-to(sm) {
-      height: min(90vh, 150vw);
-    }
-  }
-}
-
-// ==========================================
-// BEAR
-// ==========================================
-
-.bear {
-  --bear-hide-x: 30%;
-  --bear-hide-y: 12%;
-
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
-  // peek out again
-  transition: transform 0.6s 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-
-  &.is-hiding {
-    transform: translate(var(--bear-hide-x), var(--bear-hide-y)) rotate(6deg);
-    // hide: fast and startled
-    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    &,
-    &.is-hiding {
-      transform: none;
-      transition: none;
-    }
-  }
-}
-
-.bear-lid {
-  transform-box: fill-box;
-  transform-origin: top;
-  transform: scaleY(0);
-  animation: bear-blink 8s ease-in-out infinite;
-
-  @media (prefers-reduced-motion: reduce) {
-    animation: none;
-  }
-}
-
-@keyframes bear-blink {
-  0%,
-  40%,
-  44%,
-  88%,
-  91%,
-  94%,
-  100% {
-    transform: scaleY(0);
-  }
-
-  42%,
-  89.5%,
-  92.5% {
-    transform: scaleY(1);
+    width: 100%;
+    height: auto;
   }
 }
