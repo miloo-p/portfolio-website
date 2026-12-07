@@ -16,7 +16,7 @@
     "BTN_GITHUB": "GitHub"
   },
   "ABOUT": {
-    "TITLE": "That’s who I am!",
+    "TITLE": "Das bin ich!",
     "SOFT_SKILLS": {
       "TITLE": "Soft Skills, die bleiben.",
       "P1": "Vier Jahre lang habe ich an Grundschulen gearbeitet, mit Kindern Kurzfilme gedreht, Hörbücher aufgenommen und einen Blog aufgebaut. Dabei habe ich gelernt, Dinge so zu erklären, dass sie ankommen.",
@@ -34,11 +34,11 @@
     }
   },
   "SKILLS": {
-    "TITLE": "My evolving skillset",
+    "TITLE": "Damit arbeite ich",
     "SUBTITLE": "Ein ehrlicher Blick auf meinen aktuellen Tech-Stack. Das Fundament sitzt, der Rest wächst mit jedem Commit."
   },
   "PROJECTS": {
-    "TITLE": "My project-journey",
+    "TITLE": "Meine persönlichen Projekte",
     "SO_FAR": "So far ;-)",
     "LIVE_DEMO": "Demo",
     "WIP": "Currently working on",
@@ -73,7 +73,7 @@
     }
   },
   "TESTIMONIALS": {
-    "TITLE": "Voices Along the Way",
+    "TITLE": "Menschen die mit mir gearbeitet haben",
     "SUBTITLE": "Wie meine Teamkolleginnen und Teamkollegen die Zusammenarbeit mit mir erlebt haben.",
     "ITEMS": {
       "1": {
@@ -94,7 +94,7 @@
     }
   },
   "CONTACT": {
-    "TITLE": "Send a message!",
+    "TITLE": "Kontaktiere mich gerne!",
     "FORM": {
       "FIRST_NAME": "Vorname",
       "LAST_NAME": "Nachname",
