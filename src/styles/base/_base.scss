@@ -12,15 +12,8 @@ body {
   background-color: var(--neutral-900);
 }
 
-// Alle Überschriften teilen sich Mulish, Bold und Line-Height 1.3
 h1,
-h2 {
-  font-family: var(--font-display);
-  font-weight: var(--fw-bold);
-  line-height: var(--lh-heading);
-  margin-bottom: var(--space-md);
-}
-
+h2,
 h3,
 h4,
 h5,
@@ -31,14 +24,12 @@ h6 {
   margin-bottom: var(--space-md);
 }
 
-// Zuweisung der exakten Größen
-h1 {
+h1,
+h2,
+.heading-2 {
   font-size: var(--fs-h1);
-}
-h2 {
-  font-size: var(--fs-h2);
   @include mixin.respond-to(md) {
-    font-size: 2.5rem;
+    font-size: 2rem;
   }
 }
 h3 {
@@ -47,33 +38,28 @@ h3 {
 h4 {
   font-size: var(--fs-h4);
 }
-h5 {
-  font-size: var(--fs-h5);
-}
+h5,
 h6 {
   font-size: var(--fs-h6);
 }
 
-// Untertitel, die wie h3 aussehen, aber keine Überschrift sind
 .subtitle {
   font-family: var(--font-body);
-  font-weight: var(--fw-bold);
+  font-weight: var(--fw-semibold);
+  font-style: italic;
   line-height: var(--lh-heading);
+  color: var(--tinted-gray-600);
   margin-bottom: var(--space-md);
-  font-size: var(--fs-h3);
+  font-size: var(--fs-h1);
   text-wrap: balance;
+  @include mixin.respond-to(md) {
+    font-size: 2rem;
+  }
 }
 
-// Überschrift (z. B. h1), die wie h2 aussieht
-.heading-2 {
-  font-family: var(--font-display);
-  font-weight: var(--fw-bold);
-  line-height: var(--lh-heading);
-  margin-bottom: var(--space-md);
-  font-size: var(--fs-h2);
-  @include mixin.respond-to(md) {
-    font-size: 2.5rem;
-  }
+pre,
+code {
+  font-family: var(--font-mono);
 }
 
 // Standard-Links
@@ -145,12 +131,10 @@ body.no-scroll {
   outline-offset: 3px;
 }
 
-// Ziel des Skip-Links soll keinen Rahmen um den ganzen Inhalt zeigen
 main:focus {
   outline: none;
 }
 
-// "Zum Inhalt springen" – erscheint nur bei Tastatur-Fokus
 .skip-link {
   position: fixed;
   top: var(--space-sm);
@@ -173,7 +157,6 @@ main:focus {
   }
 }
 
-// Animationen für Nutzer mit "Bewegung reduzieren" abschalten
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

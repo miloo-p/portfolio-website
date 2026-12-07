@@ -4,13 +4,6 @@
 // GLOBALE UTILITY-KLASSEN
 // ==========================================
 
-.content-container {
-  width: 100%;
-  max-width: var(--container-content-md);
-  margin: 0 auto;
-  padding: 0 var(--space-lg);
-}
-
 .section-padding {
   padding-top: var(--space-4xl);
   padding-bottom: var(--space-4xl);
@@ -58,7 +51,6 @@
   }
 }
 
-// Nur für Screenreader sichtbar
 .visually-hidden {
   position: absolute !important;
   width: 1px !important;
