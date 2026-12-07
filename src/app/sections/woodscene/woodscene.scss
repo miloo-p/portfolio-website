@@ -54,8 +54,9 @@ $grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width=
   }
 
   &__scene {
-    // seitlich und unten abschneiden (Kopien, linke Kopie ragt nach unten), oben dürfen Baumspitzen überstehen
-    clip-path: inset(-50% 0 0 0);
+    // seitlich und unten abschneiden (Kopien, linke Kopie ragt nach unten), oben dürfen Baumspitzen überstehen.
+    // Unten 1 px Luft: der Boden ragt 1 px über und deckt so die Kante zum Footer (Höhe mit Nachkommastellen)
+    clip-path: inset(-50% 0 -1px 0);
     overflow-x: clip; // Kopien erzeugen keine horizontale Scrollleiste
     margin-top: 6.75rem;
   }
@@ -98,7 +99,7 @@ $grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width=
         top: calc(100% - 1px);
         left: 0;
         width: 100%;
-        height: calc(10% + 1px);
+        height: calc(10% + 2px);
         background: mixin.$grain-ground, var(--neutral-900);
         background-size:
           calc(200 / 1440 * 100%) auto,
