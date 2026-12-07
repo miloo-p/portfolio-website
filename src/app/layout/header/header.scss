@@ -28,27 +28,35 @@
 // ==========================================
 .header__container {
   height: 9rem;
-  background-color: var(--neutral-900);
   position: sticky;
   top: 0;
   z-index: 50;
+  background-color: hsl(from var(--bg-light) h s l / 0.85);
+  backdrop-filter: blur(12px);
 
-  clip-path: shape(
-    from 0 0,
-    vline to calc(100% - 25px),
-    curve to 37.5% calc(100% - 15.5px) with 25% calc(100% - 15px),
-    curve to 62.5% calc(100% - 9px) with 50% calc(100% - 16px),
-    curve to 100% calc(100% - 25px) with 75% calc(100% - 2px),
-    vline to 0,
-    hline to 0
-  );
+  // oben transparent über dem Hero, beim Scrollen hell hinterlegt
+  @supports (animation-timeline: scroll()) {
+    animation: header-solid linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 6rem;
+  }
 
   @include mixin.respond-to(xl) {
     height: 7rem;
   }
 
+  // backdrop-filter würde das position: fixed des Mobile-Menüs an den Header binden
   &--menu-open {
-    clip-path: none;
+    animation: none;
+    background-color: transparent;
+    backdrop-filter: none;
+  }
+}
+
+@keyframes header-solid {
+  from {
+    background-color: transparent;
+    backdrop-filter: none;
   }
 }
 
@@ -64,14 +72,18 @@
 }
 
 .header__logo {
-  height: 5rem;
+  height: 4rem;
   width: auto;
-  color: var(--neutral-200);
+  color: var(--text-color-dark);
   cursor: pointer;
 
   @include mixin.respond-to(xl) {
     height: 3.5rem;
   }
+}
+
+.header__container--menu-open .header__logo {
+  color: var(--neutral-200);
 }
 
 // ==========================================
@@ -95,18 +107,28 @@
 // TRANSLATE
 // ==========================================
 .header__tranlate {
-  @include mixin.flexbox(row, space-evenly, center, 0.7rem);
-  color: var(--neutral-200);
-  font-weight: var(--fw-bold);
+  @include mixin.flexbox(row, space-evenly, center, 0.5rem);
+  color: var(--text-color-dark);
 
-  & svg {
-    color: var(--neutral-200);
-  }
   a {
     color: inherit;
     text-decoration: none;
+    padding: 0.125rem 0.25rem;
+    border-radius: var(--radius-sm);
 
     &.active {
+      background-color: var(--neutral-900);
+      color: var(--text-color-light);
+    }
+  }
+
+  @include mixin.respond-to(xl) {
+    color: var(--neutral-200);
+    font-weight: var(--fw-bold);
+
+    a.active {
+      background-color: transparent;
+      color: inherit;
       text-decoration: underline;
       text-underline-offset: 0.2rem;
     }
@@ -175,7 +197,7 @@
   border: none;
   cursor: pointer;
   padding: 0;
-  color: var(--neutral-200);
+  color: var(--text-color-dark);
 
   @include mixin.respond-to(xl) {
     display: flex;
