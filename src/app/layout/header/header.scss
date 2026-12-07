@@ -31,7 +31,7 @@
   position: sticky;
   top: 0;
   z-index: 50;
-  background-color: hsl(from var(--bg-light) h s l / 0.85);
+  background-color: hsl(from var(--page-bg) h s l / 0.85);
   backdrop-filter: blur(12px);
 
   // oben transparent über dem Hero, beim Scrollen hell hinterlegt
