@@ -73,21 +73,21 @@
     }
   },
   "TESTIMONIALS": {
-    "TITLE": "Voices Along the Way",
-    "SUBTITLE": "How my teammates have experienced working together with me on our shared projects.",
+    "TITLE": "Colleagues and friends along the way",
+    "SUBTITLE": "Good software is built by teams",
     "ITEMS": {
       "1": {
-        "TEXT": "Timo was the structural backbone of our project. From day one, he set up a clean architecture and global styling, which made working together as a team incredibly smooth. He works in an extremely structured way and masters even difficult technical challenges with ease.",
+        "TEXT": "Timo was the structural backbone of our project. From day one, he set up a clean architecture and global styling, which made teamwork run smoothly. He solves even difficult technical problems in a structured, confident way.",
         "AUTHOR": "Jermaine Jérôme Bärwolf",
         "ROLE": "Fullstack Developer"
       },
       "2": {
-        "TEXT": "Timo is an absolute must-have for any CSS-heavy project. He has a sharp, logical mind and is always there when the team gets stuck. From the very beginning, he contributed brilliant ideas and implemented them flawlessly. His technical expertise and proactive attitude are outstanding.",
+        "TEXT": "Anyone with a CSS-heavy project should have Timo on the team. He thinks sharply and logically and is always there when the team gets stuck. He contributed his ideas from the start and implemented them cleanly. He is technically strong and takes initiative.",
         "AUTHOR": "Kevin Reinhold Triebe",
         "ROLE": "Frontend Developer"
       },
       "3": {
-        "TEXT": "Timo is a very competent and organised colleague who also convinces as a team leader. He has enormous expertise, especially in CSS, and works very meticulously and attentively. Timo is a great colleague who enriches every team.",
+        "TEXT": "Timo is competent, organised and also convinced us as a team leader. He keeps track of the big picture and makes sure everyone knows what they are working on. He is especially skilled in CSS and works meticulously and attentively. A colleague who enriches any team.",
         "AUTHOR": "Magdalena Laurisch",
         "ROLE": "Developer & Teammate"
       }
