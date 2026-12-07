@@ -94,7 +94,8 @@
     }
   },
   "CONTACT": {
-    "TITLE": "Kontaktiere mich gerne!",
+    "TITLE": "Schreib mir!",
+    "SUBTITLE": "Ob Job, Projekt oder Feedback",
     "FORM": {
       "FIRST_NAME": "Vorname",
       "LAST_NAME": "Nachname",
