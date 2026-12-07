@@ -17,20 +17,19 @@
     "BTN_GITHUB": "GitHub"
   },
   "ABOUT": {
-    "TITLE": "That’s who I am!",
+    "TITLE": "Soft skills that stay",
+    "SUBTITLE": "Hard skills that grow",
     "SOFT_SKILLS": {
-      "TITLE": "Soft skills that stay.",
-      "P1": "For four years I worked at primary schools, where the children and I made short films, recorded audiobooks and built a blog. That work taught me to explain things in a way that sticks.",
-      "P2": "My colleagues there elected me as their team spokesperson. During my developer training, I was often the one people came to with layout questions. It matters to me that people on a team speak up when something isn’t working. And I’d rather ask one question too many than one too few."
+      "P1": "For four years I ran media projects with children at primary schools: short films, audiobooks, a blog. That taught me to explain complex things clearly. My colleagues there elected me as their team spokesperson.",
+      "P2": "During my developer training I was the go-to person for layout questions. In a team I rely on open communication: raising problems early and asking one question too many rather than one too few."
     },
     "HARD_SKILLS": {
-      "TITLE": "Hard skills that grow.",
-      "P1": "My favourite part of working at the primary schools was the media projects. I’ve always had more ideas than I could draw. With code, I can build them myself. Tech and design each come with their own rules, but they often share the same goal. I enjoy that interplay.",
-      "P2": "My training as a media designer taught me to look at an interface through the eyes of the people who will use it. Now I’m adding a developer’s perspective: on the frontend I work with Angular, TypeScript and SCSS, and on the backend with Python, Django and Django REST Framework. On the side, I like finding out where AI genuinely helps with coding and where it doesn’t."
+      "P1": "I've always had more ideas than I could draw – with code I build them myself. What draws me in is the interplay of tech and design: different rules, often the same goal.",
+      "P2": "As a trained media designer, I look at interfaces through the eyes of the people who use them. Now I'm adding a developer's perspective: Angular, TypeScript and SCSS on the frontend, Python, Django and Django REST Framework on the backend. I'm also exploring where AI adds real value to programming – and where it doesn't."
     },
     "INFO": {
       "REMOTE": "Open to remote work",
-      "LOCATION": "Erftstadt (near Cologne)",
+      "LOCATION": "Erftstadt near Cologne",
       "BTN_CONTACT": "Get in touch"
     }
   },
