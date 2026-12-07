@@ -3,13 +3,34 @@
 // BASE HTML TAGS
 // ==========================================
 
+// Seitenton: hell, wird grün, sobald der Footer den halben Viewport füllt (Klasse setzt Footer)
+// registriert, damit die Farbe animiert; initial-value = --neutral-200
+@property --page-bg {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: hsl(53, 100%, 98%);
+}
+
+:root {
+  --page-bg: var(--bg-light);
+  transition: --page-bg 0.6s ease;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+
+  &.is-footer-in-view {
+    --page-bg: var(--primary-500);
+  }
+}
+
 body {
   font-family: var(--font-body);
   font-size: var(--fs-body-normal);
   font-weight: var(--fw-regular);
   line-height: var(--lh-body);
   color: var(--text-color-dark);
-  background-color: var(--bg-light);
+  background-color: var(--page-bg);
 }
 
 h1,
