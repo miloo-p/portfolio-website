@@ -1,13 +1,19 @@
 <section class="testemonials" id="testemonials">
   <div class="testemonials__wrapper">
-    <div class="testemonials__header">
+    <div class="testemonials__header" appReveal>
       <h2>{{ 'TESTIMONIALS.TITLE' | translate }}</h2>
       <p class="testemonials__header__subtext subtitle">{{ 'TESTIMONIALS.SUBTITLE' | translate }}</p>
     </div>
 
     <div class="testemonials__grid">
       @for (testemonial of myTestemonials; track $index; let i = $index) {
-        <div class="testemonials__grid__item" [style.anchor-name]="'--zipfel-' + i">
+        <!-- nur "fade": ein transform würde den Zipfel vom Anker lösen -->
+        <div
+          class="testemonials__grid__item"
+          appReveal="fade"
+          [style.--i]="i"
+          [style.anchor-name]="'--zipfel-' + i"
+        >
           <svg aria-hidden="true"
             class="testemonials__grid__item__zipfel"
             [style.position-anchor]="'--zipfel-' + i"
@@ -26,6 +32,8 @@
           <blockquote class="testemonials__grid__item__quote">
             <svg aria-hidden="true"
               class="testemonials__grid__item__cite"
+              appReveal="pop"
+              [style.--i]="i + 3"
               width="35"
               height="29"
               viewBox="0 0 35 29"

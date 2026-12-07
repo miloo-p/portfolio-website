@@ -108,7 +108,7 @@
 
         @include mixin.respond-to(sm) {
           top: auto;
-          bottom: -10rem;
+          bottom: -5rem;
           left: 5rem;
           transform: rotate(50deg);
         }

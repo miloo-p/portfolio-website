@@ -13,6 +13,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { LegalNotes } from '../../pages/legal-notes/legal-notes';
 import { NgIf } from '@angular/common';
 import { scrollBehavior } from '../../shared/utils/motion';
+import { Reveal } from '../../shared/directives/reveal';
 
 /**
  * Contact section with a validated contact form that is sent via `mailer.php`,
@@ -20,7 +21,7 @@ import { scrollBehavior } from '../../shared/utils/motion';
  */
 @Component({
   selector: 'app-contact',
-  imports: [BtnCtaPrimary, ReactiveFormsModule, TranslatePipe, LegalNotes, NgIf],
+  imports: [BtnCtaPrimary, ReactiveFormsModule, TranslatePipe, LegalNotes, NgIf, Reveal],
   templateUrl: './contact.html',
   styleUrl: './contact.scss',
 })

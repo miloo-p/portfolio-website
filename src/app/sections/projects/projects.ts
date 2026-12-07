@@ -3,6 +3,7 @@ import { BtnCtaPrimary } from '../../shared/components/btn-cta-primary/btn-cta-p
 import { BtnCtaSecondary } from '../../shared/components/btn-cta-secondary/btn-cta-secondary';
 import { TranslatePipe } from '@ngx-translate/core';
 import { prefersReducedMotion } from '../../shared/utils/motion';
+import { Reveal } from '../../shared/directives/reveal';
 
 /**
  * A portfolio project shown in the carousel.
@@ -31,7 +32,7 @@ interface Project {
  */
 @Component({
   selector: 'app-projects',
-  imports: [BtnCtaPrimary, BtnCtaSecondary, TranslatePipe],
+  imports: [BtnCtaPrimary, BtnCtaSecondary, TranslatePipe, Reveal],
   templateUrl: './projects.html',
   styleUrl: './projects.scss',
 })
