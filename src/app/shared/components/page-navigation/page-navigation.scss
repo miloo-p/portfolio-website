@@ -41,14 +41,32 @@
       );
   }
 
+  // auf hellem Header wirkte der Ruhe-Balken unter den Links zu schwer
+  &::before,
+  &::after {
+    opacity: 0;
+  }
+
+  &:has(a:hover)::before,
+  &:has(a:hover)::after {
+    opacity: 1;
+  }
+
   &::before {
     z-index: -1;
-    background: var(--bg-light);
+    background: var(--bg-dark);
     backdrop-filter: blur(50px);
   }
   &::after {
     z-index: -2;
-    background-color: var(--bg-light);
+    background-color: var(--bg-dark);
+  }
+
+  @include mixin.respond-to(xl) {
+    &::before,
+    &::after {
+      background-color: var(--bg-light);
+    }
   }
   &.is-resizing {
     &::before,
@@ -107,11 +125,13 @@
   a {
     display: block;
     text-decoration: none;
-    padding: 1rem;
-    color: var(--text-color-light);
-    font-weight: var(--fw-bold);
+    padding: 0.5rem 1rem;
+    color: var(--text-color-dark);
 
     @include mixin.respond-to(xl) {
+      padding: 1rem;
+      color: var(--text-color-light);
+      font-weight: var(--fw-bold);
       font-size: var(--fs-h3);
       text-align: center;
     }
@@ -123,6 +143,10 @@
   }
 
   a:hover {
-    color: var(--text-color-dark);
+    color: var(--text-color-light);
+
+    @include mixin.respond-to(xl) {
+      color: var(--text-color-dark);
+    }
   }
 }
