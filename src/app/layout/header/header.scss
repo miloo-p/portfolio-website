@@ -87,26 +87,9 @@
 }
 
 // ==========================================
-// SOUND BUTTON
-// ==========================================
-.header__sound-btn {
-  background: none;
-  border: none;
-  color: var(--neutral-200);
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-
-  @include mixin.respond-to(xl) {
-    margin-left: auto;
-    margin-right: 1.5rem;
-  }
-}
-
-// ==========================================
 // TRANSLATE
 // ==========================================
-.header__tranlate {
+.header__translate {
   @include mixin.flexbox(row, space-evenly, center, 0.5rem);
   color: var(--text-color-dark);
 
@@ -177,7 +160,7 @@
     }
 
     app-page-navigation,
-    .header__tranlate,
+    .header__translate,
     app-btn-cta-primary {
       position: static;
       transform: none;
