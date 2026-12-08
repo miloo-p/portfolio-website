@@ -85,8 +85,9 @@
     "SHOT_HERO_ALT": "Startseite von IncuSync mit dem Slogan „Bring back the details you didn’t know you lost.“",
     "MISSION": {
       "TITLE": "Warum ich das baue",
-      "P1": "Ich bin schwerhörig und zocke gern. Als ich meinen PC-Sound zum ersten Mal genau nach meinem Audiogramm eingestellt habe, lichtete sich der akustische Nebel: Ich hörte Details, die mir jahrelang entgangen waren.",
-      "P2": "Bis dahin war es ein mühsamer Weg aus Tabellen, Formeln und Handarbeit in Konfigurationsdateien. IncuSync soll diese Hürde abbauen, damit jeder mit Hörverlust dieses Erlebnis haben kann, ohne sich in Audiotechnik einzuarbeiten."
+      "P1": "Ich bin schwerhörig. Jahrelang dachte ich, Filme, Musik und Spiele klingen eben so. Dann habe ich den Equalizer an meinem PC zum ersten Mal Frequenz für Frequenz nach meinem Audiogramm vom HNO eingestellt, und plötzlich waren Details da, die jahrelang gefehlt hatten. Als hätte jemand einen Nebel weggezogen, von dem ich gar nicht wusste, dass er da ist.",
+      "P2": "Die Einstellung ist ziemlich technisch, deshalb machen sie die wenigsten, obwohl so viele davon profitieren würden. IncuSync soll diese Hürde abbauen: Audiogramm eintragen, fertige Datei bekommen, ohne wissen zu müssen, was ein Pre-Amp ist.",
+      "P3": "IncuSync gehört nicht zu meinem Lehrplan bei der Developer Akademie. Es ist das erste Projekt, bei dem ich nicht für eine Aufgabe programmiere, sondern für andere Menschen."
     },
     "HOW": {
       "TITLE": "So funktioniert’s",
