@@ -15,16 +15,23 @@
   background-color: var(--page-surface);
 
   // Wolken-Foto (20 % Deckkraft schon in der PNG), driftet beim Scrollen langsamer mit
+  // feste Breite (2200px) statt mitwachsen; zentriert per left, weil translate der Drift gehört
   &__clouds {
+    --clouds-width: 2200px;
     position: absolute;
-    inset: 0 0 auto;
+    top: 0;
+    left: calc(50% - var(--clouds-width) / 2);
+    width: var(--clouds-width);
     height: 38rem;
-    background: url('/assets/images/redesign/clouds.png') center top / max(100%, 1440px) auto
-      no-repeat;
-    // neutrales Grau wie im Design, weiche Unterkante
+    background: url('/assets/images/redesign/clouds.png') center top / 100% auto no-repeat;
+    // neutrales Grau wie im Design
     filter: grayscale(1);
-    // weiche Ober- und Unterkante; die ersten 4rem bleiben leer, weil die Wolken so weit über die Sektion driften
-    mask-image: linear-gradient(to bottom, transparent 4rem, #000 14rem, #000 55%, transparent 95%);
+    // oben/unten weich (die ersten 4rem bleiben leer, so weit driften die Wolken über die Sektion),
+    // links/rechts laufen sie aus; beide Masken schneiden sich
+    mask-image:
+      linear-gradient(to bottom, transparent 4rem, #000 14rem, #000 55%, transparent 95%),
+      linear-gradient(to right, transparent, #000 18%, #000 82%, transparent);
+    mask-composite: intersect;
     pointer-events: none;
   }
 
