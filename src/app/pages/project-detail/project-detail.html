@@ -1,1 +1,112 @@
-<p>project-detail works!</p>
+<article class="case">
+  <header class="case__intro">
+    <a class="case__back" routerLink="/" fragment="projects">
+      <span aria-hidden="true">←</span> {{ 'PROJECT_DETAIL.BACK' | translate }}
+    </a>
+    <p class="case__eyebrow">{{ 'PROJECT_DETAIL.EYEBROW' | translate }}</p>
+    <h1 class="case__title">{{ 'PROJECT_DETAIL.NAME' | translate }}</h1>
+    <p class="subtitle">{{ 'PROJECT_DETAIL.TAGLINE' | translate }}</p>
+    <p class="case__lead">{{ 'PROJECT_DETAIL.LEAD' | translate }}</p>
+    <p class="case__stack">Angular · TypeScript · SCSS · SVG · Vitest</p>
+    <div class="case__actions">
+      <app-btn-cta-primary
+        [btnText]="'PROJECT_DETAIL.LIVE' | translate"
+        btnUrl="https://miloo-p.github.io/incu-sync/"
+      ></app-btn-cta-primary>
+      <app-btn-cta-secondary
+        [btnText]="'HERO.BTN_GITHUB' | translate"
+        btnUrl="https://github.com/miloo-p/incu-sync"
+      ></app-btn-cta-secondary>
+    </div>
+  </header>
+
+  <figure class="case__shot" appReveal="fade">
+    <img
+      src="assets/images/projects/incusync/hero.webp"
+      [alt]="'PROJECT_DETAIL.SHOT_HERO_ALT' | translate"
+      width="1280"
+      height="680"
+    />
+  </figure>
+
+  <section class="case__section case__text" appReveal>
+    <h2>{{ 'PROJECT_DETAIL.MISSION.TITLE' | translate }}</h2>
+    <p>{{ 'PROJECT_DETAIL.MISSION.P1' | translate }}</p>
+    <p>{{ 'PROJECT_DETAIL.MISSION.P2' | translate }}</p>
+  </section>
+
+  <section class="case__section" appReveal>
+    <h2>{{ 'PROJECT_DETAIL.HOW.TITLE' | translate }}</h2>
+    <ol class="case__steps">
+      @for (step of steps; track step) {
+        <li>
+          <h3>{{ 'PROJECT_DETAIL.HOW.' + step + '.TITLE' | translate }}</h3>
+          <p>{{ 'PROJECT_DETAIL.HOW.' + step + '.TEXT' | translate }}</p>
+        </li>
+      }
+    </ol>
+    <figure class="case__shot">
+      <img
+        src="assets/images/projects/incusync/interface.webp"
+        [alt]="'PROJECT_DETAIL.HOW.SHOT_ALT' | translate"
+        width="1280"
+        height="685"
+        loading="lazy"
+      />
+    </figure>
+  </section>
+
+  <section class="case__section" appReveal>
+    <h2>{{ 'PROJECT_DETAIL.HIGHLIGHTS_TITLE' | translate }}</h2>
+    <div class="case__highlights">
+      <app-highlight-practice-test />
+      <app-highlight-pogo />
+      <app-highlight-pure-functions />
+      <app-highlight-studio-ui />
+    </div>
+  </section>
+
+  <section class="case__section case__status" appReveal>
+    <h2>{{ 'PROJECT_DETAIL.STATUS.TITLE' | translate }}</h2>
+    <div class="case__lists">
+      <div>
+        <h3>{{ 'PROJECT_DETAIL.STATUS.DONE_TITLE' | translate }}</h3>
+        <ul>
+          @for (item of 'PROJECT_DETAIL.STATUS.DONE' | translate; track item) {
+            <li>{{ item }}</li>
+          }
+        </ul>
+      </div>
+      <div>
+        <h3>{{ 'PROJECT_DETAIL.STATUS.NEXT_TITLE' | translate }}</h3>
+        <ul>
+          @for (item of 'PROJECT_DETAIL.STATUS.NEXT' | translate; track item) {
+            <li>{{ item }}</li>
+          }
+        </ul>
+      </div>
+    </div>
+    <p class="case__note">{{ 'PROJECT_DETAIL.STATUS.NOTE' | translate }}</p>
+    <figure class="case__shot">
+      <img
+        src="assets/images/projects/incusync/feature.webp"
+        [alt]="'PROJECT_DETAIL.STATUS.SHOT_ALT' | translate"
+        width="1280"
+        height="484"
+        loading="lazy"
+      />
+    </figure>
+  </section>
+
+  <section class="case__section case__text" appReveal>
+    <h2>{{ 'PROJECT_DETAIL.LEARNED.TITLE' | translate }}</h2>
+    <p>{{ 'PROJECT_DETAIL.LEARNED.TEXT' | translate }}</p>
+  </section>
+
+  <footer class="case__footer">
+    <p class="case__disclaimer">{{ 'PROJECT_DETAIL.DISCLAIMER' | translate }}</p>
+    <a class="case__back" routerLink="/" fragment="projects">
+      <span aria-hidden="true">←</span> {{ 'PROJECT_DETAIL.BACK' | translate }}
+    </a>
+  </footer>
+</article>

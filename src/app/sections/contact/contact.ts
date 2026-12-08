@@ -5,14 +5,13 @@ import {
   inject,
   Renderer2,
   OnDestroy,
+  signal,
   ViewChild,
 } from '@angular/core';
 import { ReactiveFormsModule, FormGroup, FormControl, Validators } from '@angular/forms';
 import { BtnCtaPrimary } from '../../shared/components/btn-cta-primary/btn-cta-primary';
 import { TranslatePipe } from '@ngx-translate/core';
 import { LegalNotes } from '../../pages/legal-notes/legal-notes';
-import { NgIf } from '@angular/common';
-import { scrollBehavior } from '../../shared/utils/motion';
 import { Reveal } from '../../shared/directives/reveal';
 
 /**
@@ -21,7 +20,7 @@ import { Reveal } from '../../shared/directives/reveal';
  */
 @Component({
   selector: 'app-contact',
-  imports: [BtnCtaPrimary, ReactiveFormsModule, TranslatePipe, LegalNotes, NgIf, Reveal],
+  imports: [BtnCtaPrimary, ReactiveFormsModule, TranslatePipe, LegalNotes, Reveal],
   templateUrl: './contact.html',
   styleUrl: './contact.scss',
 })
@@ -41,14 +40,16 @@ export class Contact implements OnDestroy {
     email: new FormControl('', [Validators.required, Validators.email]),
     message: new FormControl('', [Validators.required, Validators.minLength(10)]),
     privacy: new FormControl(false, [Validators.requiredTrue]),
+    /** Honeypot: für Menschen unsichtbar, Bots füllen es aus. */
+    website: new FormControl(''),
   });
 
   /** True while the form is being sent. */
-  public isSending = false;
+  public isSending = signal(false);
   /** True for 5 seconds after the message was sent successfully. */
-  public showSuccessMessage = false;
+  public showSuccessMessage = signal(false);
   /** True after sending failed because of a server or network error. */
-  public showErrorMessage = false;
+  public showErrorMessage = signal(false);
   /** Whether the privacy policy modal is open. */
   isPrivacyModalOpen = false;
 
@@ -133,11 +134,16 @@ export class Contact implements OnDestroy {
    * On success, resets the form and shows the success message for 5 seconds.
    * If the form is invalid, marks all fields as touched to show validation errors
    * and focuses the first invalid field so screen readers announce its error.
-   * Server and network errors are logged to the console and shown to the user.
+   * Server and network errors are shown to the user. Does nothing while a request is running.
+   * A filled honeypot field counts as a bot: the form only pretends to send.
    *
    * @returns A promise that resolves once the request has finished.
    */
   async onSubmit() {
+    if (this.isSending()) {
+      return;
+    }
+
     if (this.contactForm.invalid) {
       this.contactForm.markAllAsTouched();
       setTimeout(() =>
@@ -148,9 +154,14 @@ export class Contact implements OnDestroy {
       return;
     }
 
-    this.isSending = true;
-    this.showErrorMessage = false;
     const formValues = this.contactForm.value;
+    if (formValues.website) {
+      this.finishSuccess();
+      return;
+    }
+
+    this.isSending.set(true);
+    this.showErrorMessage.set(false);
     const fullName = `${formValues.firstName} ${formValues.lastName}`.trim();
 
     try {
@@ -161,45 +172,30 @@ export class Contact implements OnDestroy {
           name: fullName,
           email: formValues.email,
           message: formValues.message,
+          website: formValues.website,
         }),
       });
 
       const result = await response.json();
 
       if (response.ok && result.status === 'success') {
-        this.showSuccessMessage = true;
-        this.contactForm.reset();
-
-        setTimeout(() => (this.showSuccessMessage = false), 5000);
+        this.finishSuccess();
       } else {
-        console.error('Server-Fehler:', result.message);
-        this.showErrorMessage = true;
+        this.showErrorMessage.set(true);
       }
-    } catch (error) {
-      console.error('Netzwerk-Fehler:', error);
-      this.showErrorMessage = true;
+    } catch {
+      this.showErrorMessage.set(true);
     } finally {
-      this.isSending = false;
+      this.isSending.set(false);
     }
   }
 
   /**
-   * Smoothly scrolls to an in-page anchor or opens an external URL in a new tab.
-   *
-   * @param url - An anchor selector starting with `#` or an absolute URL. Empty values are ignored.
+   * Resets the form and shows the success message for 5 seconds.
    */
-  goToLink(url: string) {
-    if (!url) {
-      return;
-    }
-
-    if (url.startsWith('#')) {
-      const targetElement = document.querySelector(url);
-      if (targetElement) {
-        targetElement.scrollIntoView({ behavior: scrollBehavior() });
-      }
-    } else {
-      window.open(url, '_blank');
-    }
+  private finishSuccess() {
+    this.showSuccessMessage.set(true);
+    this.contactForm.reset();
+    setTimeout(() => this.showSuccessMessage.set(false), 5000);
   }
 }

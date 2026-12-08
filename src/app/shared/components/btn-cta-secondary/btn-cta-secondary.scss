@@ -10,7 +10,7 @@
   text-align: center;
   text-decoration: none;
   padding: 0.3em 1em;
-  border-radius: 5px;
+  border-radius: 0.25rem;
   border: 2px solid var(--neutral-900);
   color: var(--neutral-900);
   position: relative;
@@ -42,13 +42,13 @@
     content: '';
     position: absolute;
     position-anchor: --hovered-cell;
-    left: calc(anchor(left) - 20px);
-    right: calc(anchor(right) - 20px);
-    top: calc(anchor(top) - 20px);
-    bottom: calc(anchor(bottom) - 20px);
+    left: calc(anchor(left) - 1.25rem);
+    right: calc(anchor(right) - 1.25rem);
+    top: calc(anchor(top) - 1.25rem);
+    bottom: calc(anchor(bottom) - 1.25rem);
     margin: 0 auto auto;
 
-    width: 10px;
+    width: 0.625rem;
     aspect-ratio: 1;
     background: var(--neutral-200);
     background-image: linear-gradient(

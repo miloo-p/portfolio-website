@@ -1,0 +1,11 @@
+.topo {
+  background:
+    linear-gradient(
+      to right,
+      var(--bg-light) calc(50% - 1280px),
+      hsl(from var(--bg-light) h s l / 0) calc(50% - 1080px),
+      hsl(from var(--bg-light) h s l / 0) calc(50% + 1080px),
+      var(--bg-light) calc(50% + 1280px)
+    ),
+    var(--bg-light) url('/assets/images/redesign/topo-lines.svg') center top / 2560px auto no-repeat;
+}

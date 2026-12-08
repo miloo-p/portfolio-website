@@ -1,22 +1,50 @@
-<nav class="header__navigation" [class.is-resizing]="isResizing()">
+<nav class="header__navigation">
   <ul>
     <li>
-      <a class="nav__link" routerLink="/" fragment="thatsme" (click)="closeMenu()">{{
+      <a
+        class="nav__link"
+        routerLink="/"
+        fragment="thatsme"
+        [class.is-active]="activeSection() === 'thatsme'"
+        [attr.aria-current]="activeSection() === 'thatsme' ? 'true' : null"
+        (click)="closeMenu()"
+        >{{
         'NAVIGATION.ABOUT' | translate
       }}</a>
     </li>
     <li>
-      <a class="nav__link" routerLink="/" fragment="skills" (click)="closeMenu()">{{
+      <a
+        class="nav__link"
+        routerLink="/"
+        fragment="skills"
+        [class.is-active]="activeSection() === 'skills'"
+        [attr.aria-current]="activeSection() === 'skills' ? 'true' : null"
+        (click)="closeMenu()"
+        >{{
         'NAVIGATION.SKILLS' | translate
       }}</a>
     </li>
     <li>
-      <a class="nav__link" routerLink="/" fragment="projects" (click)="closeMenu()">{{
+      <a
+        class="nav__link"
+        routerLink="/"
+        fragment="projects"
+        [class.is-active]="activeSection() === 'projects'"
+        [attr.aria-current]="activeSection() === 'projects' ? 'true' : null"
+        (click)="closeMenu()"
+        >{{
         'NAVIGATION.PROJECTS' | translate
       }}</a>
     </li>
     <li>
-      <a class="nav__link" routerLink="/" fragment="testemonials" (click)="closeMenu()">{{
+      <a
+        class="nav__link"
+        routerLink="/"
+        fragment="testemonials"
+        [class.is-active]="activeSection() === 'testemonials'"
+        [attr.aria-current]="activeSection() === 'testemonials' ? 'true' : null"
+        (click)="closeMenu()"
+        >{{
         'NAVIGATION.PARTNER' | translate
       }}</a>
     </li>
