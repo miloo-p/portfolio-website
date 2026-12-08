@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/miloo-p/portfolio-website/actions/workflows/ci.yml/badge.svg)](https://github.com/miloo-p/portfolio-website/actions/workflows/ci.yml)
 
-**[Live Website ansehen](https://timo-boening.de)** · [Vorschau des Redesigns](https://miloo-p.github.io/portfolio-website/)
+**[Live Website ansehen](https://timo-boening.de)**
 
 ## Über das Projekt
 Dieses Repository enthält den Quellcode meiner persönlichen Entwickler-Portfolio-Website. Die Seite dient als zentrale Anlaufstelle für meine abgeschlossenen Projekte und gibt einen Überblick über meinen Tech-Stack sowie meinen Werdegang.
@@ -20,6 +20,7 @@ Besonderer Wert wurde auf ein komplett eigenständiges UI/UX-Design gelegt. Abwe
 * **Modulare Angular-Architektur:** Strikte Aufteilung der UI in gekapselte, wiederverwendbare Komponenten (z. B. Project-Cards, Kontaktformular, Navigation).
 * **Custom Styling (SCSS):** Bewusster Verzicht auf schwere CSS-Frameworks wie Bootstrap. Stattdessen wurde eine maßgeschneiderte, wartbare SCSS-Struktur mit globalen Variablen und Mixins implementiert, um das eigene Design-System pixelgenau umzusetzen.
 * **Responsive Design:** Die gesamte Anwendung ist nahtlos responsiv entwickelt und bietet optimale Layout-Übergänge von Mobile bis Desktop.
+* **Fallstudie als eigene Seite:** [IncuSync](https://timo-boening.de/projects/incusync) läuft unter `/projects/incusync` als lazy geladene Route, damit das Haupt-Bundle nicht wächst. Der Tab-Titel folgt der gewählten Sprache, der Canonical-Link der Route; die Highlights sind eigenständige Komponenten.
 * **Formular-Validierung & API-Anbindung:** Implementierung eines Kontaktformulars mit clientseitiger Validierung, asynchronem Nachrichten-Versand und Honeypot gegen Spam.
 
 ## Designentscheidungen im Code
