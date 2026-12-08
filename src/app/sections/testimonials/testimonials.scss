@@ -1,13 +1,19 @@
 @use '../../../styles/abstracts/mixins' as mixin;
 
 // Koordinaten aus dem Design (1440er Frame): die Szene ist 1130 × 1100 px groß,
-// die Fäden im SVG nutzen dieselben Koordinaten
+// die Fäden im SVG nutzen dieselben Koordinaten.
+// Alle Szenen-Maße in em: die Szene setzt ihre Schriftgröße nach der verfügbaren Breite
+// und schrumpft so als Ganzes, Fäden und Bär bleiben stimmig.
 .testemonials {
   position: relative;
   // über dem Glow der Projekte-Sektion (z-index 10), unter dem Header
   z-index: 11;
   padding-block: 9rem 6rem;
   overflow-x: clip;
+
+  @include mixin.respond-to(md) {
+    padding-block: 6rem 4rem;
+  }
   // oben bündig abschneiden: die driftenden Wolken (clouds-drift startet bei -4rem) ragen sonst
   // über die Projekte; unten bleibt Platz für die steigenden Ballons
   clip-path: inset(0 0 -100vh 0);
@@ -33,12 +39,22 @@
       linear-gradient(to right, transparent, #000 18%, #000 82%, transparent);
     mask-composite: intersect;
     pointer-events: none;
+
+    // schmaler, damit auf dem Handy noch Wolken statt nur ein Ausschnitt zu sehen sind
+    @include mixin.respond-to(md) {
+      --clouds-width: 1200px;
+    }
   }
 
   &__wrapper {
     position: relative;
     @include mixin.flexbox(column, flex-start, center, 9.25rem);
     @include mixin.global_content_wrapper();
+    container-type: inline-size;
+
+    @include mixin.respond-to(lg) {
+      gap: 4rem;
+    }
   }
 
   &__header {
@@ -51,11 +67,16 @@
   }
 
   &__scene {
+    // 1em = 1rem bis die Szene (70.625em) nicht mehr passt, dann kleiner
+    font-size: min(1rem, 100cqw / 70.625);
     position: relative;
     flex-shrink: 0;
-    width: 70.625rem;
-    // 4.25rem höher als im Design: Platz für den Start am Boden
-    height: 73rem;
+    width: 70.625em;
+    // 4.25em höher als im Design: Platz für den Start am Boden
+    height: 73em;
+    // Strecke, die die Gruppe beim Scrollen steigt (Start: Füße auf dem Boden)
+    --rise-from: 13.75em;
+    --rise-to: -10em;
   }
 
   &__flight {
@@ -71,19 +92,19 @@
     transform-origin: var(--paw);
 
     &:nth-child(1) {
-      --paw: 34.1875rem 47.625rem;
+      --paw: 34.25em 47.625em;
       --swing: 1.8deg;
       --swing-duration: 11s;
     }
 
     &:nth-child(2) {
-      --paw: 36.5rem 46.0625rem;
+      --paw: 36.5em 46em;
       --swing: 1.2deg;
       --swing-duration: 13s;
     }
 
     &:nth-child(3) {
-      --paw: 39rem 46.6875rem;
+      --paw: 39em 46.75em;
       --swing: 1.8deg;
       --swing-duration: 9.5s;
     }
@@ -95,41 +116,42 @@
     top: 0;
     left: 0;
     width: 100%;
-    height: 68.75rem;
+    height: 68.75em;
     color: var(--neutral-900);
   }
 
   &__balloon {
     position: absolute;
-    width: 22.4rem;
+    width: 22.4em;
     pointer-events: auto;
   }
 
   &__swing:nth-child(1) &__balloon {
     left: 0;
-    top: 4.6875rem;
-    height: 25.125rem;
+    top: 4.625em;
+    height: 25.125em;
   }
 
   &__swing:nth-child(2) &__balloon {
-    left: 24.5625rem;
+    left: 24.5em;
     top: 0;
-    height: 24.5rem;
+    height: 24.5em;
   }
 
   &__swing:nth-child(3) &__balloon {
-    left: 48.0625rem;
-    top: 4rem;
-    height: 25.375rem;
+    left: 48em;
+    top: 4em;
+    height: 25.375em;
   }
 
   &__card {
-    @include mixin.flexbox(column, center, center, 1rem);
+    @include mixin.flexbox(column, center, center, 1em);
     height: 100%;
     margin: 0;
-    padding: 2rem 2.25rem;
+    padding: 2em 2.25em;
     text-align: center;
-    font-size: 0.9375rem;
+    // wächst mit der Szene, aber nie unter 12px
+    font-size: max(0.75rem, 0.875em);
     line-height: 1.8;
     color: var(--neutral-100);
     background-color: var(--secondary-900);
@@ -162,19 +184,19 @@
   &__bear {
     position: absolute;
     z-index: 1;
-    left: 33rem;
-    top: 45.9rem;
-    width: 6.875rem;
+    left: 33em;
+    top: 45.9em;
+    width: 6.875em;
     height: auto;
   }
 
-  // angedeuteter Boden (1 SVG-Einheit = 1px), Schattenmitte liegt bei 352 / 40 → 36.45rem / 71.6rem
+  // angedeuteter Boden (1 SVG-Einheit = 1px), Schattenmitte liegt bei 352 / 40 → 36.45em / 71.6em
   &__ground {
     position: absolute;
-    left: calc(36.45rem - 22rem);
-    top: calc(71.6rem - 2.5rem);
-    width: 44rem;
-    height: 7rem;
+    left: calc(36.45em - 22em);
+    top: calc(71.6em - 2.5em);
+    width: 44em;
+    height: 7em;
     color: var(--neutral-900);
     overflow: visible;
     pointer-events: none;
@@ -190,15 +212,89 @@
     opacity: 0.65;
   }
 
-  // Boden: mittig unter dem Bären; zu Beginn stehen seine Füße genau hier (balloon-rise startet bei 13.75rem)
+  // Boden: mittig unter dem Bären; zu Beginn stehen seine Füße genau hier (balloon-rise startet bei --rise-from)
   &__shadow {
     position: absolute;
-    left: 31.95rem;
-    top: 71rem;
-    width: 9rem;
-    height: 1.25rem;
+    left: 31.95em;
+    top: 71em;
+    width: 9em;
+    height: 1.25em;
     border-radius: 50%;
     background: radial-gradient(closest-side, hsl(0 0% 0% / 0.45), transparent);
+  }
+
+  // Tablet und Handy: Ballons als Karten untereinander, ohne Fäden;
+  // darunter der Bär auf dem Boden, er steigt beim Scrollen ein kleines Stück
+  @include mixin.respond-to(lg) {
+    &__scene {
+      font-size: 1rem;
+      display: grid;
+      justify-items: center;
+      width: 100%;
+      height: auto;
+      --rise-from: 0em;
+      --rise-to: -6em;
+    }
+
+    &__flight {
+      position: relative;
+      inset: auto;
+      @include mixin.flexbox(column, flex-start, center, 2rem);
+      width: 100%;
+    }
+
+    &__swing {
+      position: static;
+      display: contents;
+    }
+
+    &__string {
+      display: none;
+    }
+
+    &__swing:nth-child(n) &__balloon {
+      position: static;
+      width: min(26rem, 100%);
+      height: auto;
+    }
+
+    // senkrechte Rundung fest statt in %: hohe Karten würden sonst zur Pille und schneiden den Text an
+    &__swing:nth-child(n) &__card {
+      padding: 3rem 2rem 2.5rem;
+      font-size: var(--fs-body-small);
+      border-radius: 46% 44% 40% 42% / 5rem 5rem 3.5rem 3.5rem;
+    }
+
+    &__bear {
+      position: relative;
+      left: auto;
+      top: auto;
+      width: 5rem;
+      margin-top: 1rem;
+    }
+
+    // Boden und Schatten liegen übereinander in der letzten Zeile
+    &__ground,
+    &__shadow {
+      position: relative;
+      grid-area: 2 / 1;
+      left: auto;
+      top: auto;
+    }
+
+    &__ground {
+      width: min(30rem, 100%);
+      height: auto;
+      // Schattenmitte liegt bei 40 / 112 der Bodenhöhe
+      margin-top: -0.5rem;
+    }
+
+    &__shadow {
+      align-self: start;
+      width: 6.5rem;
+      height: 1rem;
+      margin-top: -0.25rem;
+    }
   }
 }
 
@@ -299,11 +395,11 @@
 
 @keyframes balloon-rise {
   from {
-    translate: 0 13.75rem;
+    translate: 0 var(--rise-from);
   }
 
   to {
-    translate: 0 -10rem;
+    translate: 0 var(--rise-to);
   }
 }
 
