@@ -16,6 +16,14 @@
 .about__wrapper {
   @include mixin.global_content_wrapper();
   max-width: calc(var(--container-content-md) - 4.5rem);
+
+  // Tablet und Handy: Herz, Soft-Skills-Text, Gehirn, Hard-Skills-Text im Wechsel.
+  // Visuals und Text lösen sich dafür per display: contents auf, die Reihenfolge kommt über order
+  @include mixin.respond-to(lg) {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+  }
 }
 
 .about__header {
@@ -31,16 +39,25 @@
   @include mixin.grid(1fr 1fr, start, 3rem);
   margin-top: 1.5rem;
 
-  // Tablet: Herz und Gehirn untereinander, jede Komposition in ihrer Desktop-Breite
   @include mixin.respond-to(lg) {
-    grid-template-columns: minmax(0, 33rem);
-    justify-content: center;
+    display: contents;
   }
 }
 
 .about__visual {
   position: relative;
   height: 35.5rem;
+
+  // Tablet: jede Komposition in ihrer Desktop-Breite, mittig
+  @include mixin.respond-to(lg) {
+    order: 1;
+    align-self: center;
+    width: min(33rem, 100%);
+
+    &--hard {
+      order: 3;
+    }
+  }
 
   &__heart,
   &__brain {
@@ -98,10 +115,16 @@
   font-size: var(--fs-body-medium);
   line-height: 1.72;
 
-  @include mixin.respond-to(md) {
-    grid-template-columns: 1fr;
-    gap: 1.875rem;
-    margin-top: 3rem;
+  @include mixin.respond-to(lg) {
+    display: contents;
+
+    > :first-child {
+      order: 2;
+    }
+
+    > :last-child {
+      order: 4;
+    }
   }
 
   p {
@@ -117,10 +140,14 @@
   @include mixin.flexbox(row, space-between, center, 2rem);
   margin-top: 7rem;
 
+  @include mixin.respond-to(lg) {
+    order: 5;
+    margin-top: 1rem;
+  }
+
   @include mixin.respond-to(md) {
     flex-direction: column;
     align-items: flex-start;
-    margin-top: 4rem;
   }
 
   &__info {
@@ -155,13 +182,18 @@
   transform: perspective(1000px) rotateY(15deg) rotateX(-5deg);
   animation: code-editor-float 10s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
 
-  // Handy: gleiche Größe wie auf dem Desktop, nur die Position wechselt
+  // Handy: gerade statt gekippt, etwas kleiner, mittig unter dem Bild
   @include mixin.respond-to(md) {
     position: relative;
     top: auto;
     left: auto;
     align-self: center;
+    width: 18rem;
+    max-width: calc(100vw - 2rem); // 320er-Displays: 1rem Luft je Seite
+    height: 15rem;
     margin-top: -8rem;
+    box-shadow: 0 15px 16px rgba(0, 0, 0, 0.4);
+    transform: none;
   }
 
   &__top-bar {
@@ -245,6 +277,10 @@
     @include mixin.respond-to(md) {
       top: auto;
       left: auto;
+      width: 19rem;
+      height: 21.5rem;
+      box-shadow: 0 15px 16px rgba(0, 0, 0, 0.4);
+      transform: none;
     }
   }
 }
