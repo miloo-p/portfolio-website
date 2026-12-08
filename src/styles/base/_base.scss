@@ -149,6 +149,16 @@ main:focus {
   }
 }
 
+// beim Resize keine Übergänge im Header (Klasse setzt PageNavigation): sonst blenden Menü, Linkfarben
+// und Pille am Umbruch (1200px) sichtbar von einem Layout ins andere
+.is-resizing app-header {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
