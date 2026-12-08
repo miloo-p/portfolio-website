@@ -9,7 +9,7 @@
       @for (project of myProjects; track project.name; let i = $index) {
         <li class="project__item" appReveal [style.--i]="i + 1">
           <article class="project__card">
-            <div class="project__media">
+            <div class="project__media" [style.--media-color]="project.mediaColor">
               <img [src]="project.iconUrl" alt="" loading="lazy" class="project__thumb" />
               @if (!project.liveUrl && !project.gitUrl) {
                 <span class="project__wip">{{ 'PROJECTS.WIP' | translate }}</span>

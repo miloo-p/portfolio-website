@@ -17,8 +17,10 @@ interface Project {
   techStack: string[];
   /** URL of the live demo. If empty, only the GitHub button is shown; if gitUrl is empty too, the project is shown as work in progress. */
   liveUrl: string;
-  /** Path to the project thumbnail. */
+  /** Path to the project thumbnail: a composition on a transparent background. */
   iconUrl: string;
+  /** Background color behind the thumbnail; fills the free space at any aspect ratio of the card. */
+  mediaColor?: string;
   /** URL of the GitHub repository. */
   gitUrl: string;
   /** Router path of the case study page, if the project has one. */
@@ -64,6 +66,7 @@ export class Projects implements OnDestroy {
     {
       name: 'PROJECTS.ITEMS.JOIN.NAME',
       iconUrl: 'assets/images/project-thumbnails/project_join.webp',
+      mediaColor: '#1d2633',
       description: 'PROJECTS.ITEMS.JOIN.DESCRIPTION',
       techStack: ['Angular', 'TypeScript', 'SCSS'],
       liveUrl: 'https://join.timo-boening.de',
@@ -72,6 +75,7 @@ export class Projects implements OnDestroy {
     {
       name: 'PROJECTS.ITEMS.LIGHT_DARK.NAME',
       iconUrl: 'assets/images/project-thumbnails/project_light-shadow.webp',
+      mediaColor: '#1a1024',
       description: 'PROJECTS.ITEMS.LIGHT_DARK.DESCRIPTION',
       techStack: ['JavaScript', 'HTML5 Canvas', 'OOP'],
       liveUrl: 'https://light-and-dark.timo-boening.de',
@@ -80,6 +84,7 @@ export class Projects implements OnDestroy {
     {
       name: 'PROJECTS.ITEMS.CODERR.NAME',
       iconUrl: 'assets/images/project-thumbnails/project_coderr.webp',
+      mediaColor: '#0b4428',
       description: 'PROJECTS.ITEMS.CODERR.DESCRIPTION',
       techStack: ['Python', 'Django', 'REST-API'],
       liveUrl: 'https://coderr.timo-boening.de/',
@@ -88,6 +93,7 @@ export class Projects implements OnDestroy {
     {
       name: 'PROJECTS.ITEMS.VIDEOFLIX.NAME',
       iconUrl: 'assets/images/project-thumbnails/project_videoflix.webp',
+      mediaColor: '#151b5e',
       description: 'PROJECTS.ITEMS.VIDEOFLIX.DESCRIPTION',
       techStack: ['Django', 'Docker', 'PostgreSQL'],
       liveUrl: '',
@@ -112,6 +118,7 @@ export class Projects implements OnDestroy {
     {
       name: 'PROJECTS.ITEMS.INCUSYNC.NAME',
       iconUrl: 'assets/images/project-thumbnails/project_incusync.webp',
+      mediaColor: '#0a0d0c',
       description: 'PROJECTS.ITEMS.INCUSYNC.DESCRIPTION',
       techStack: ['Angular', 'TypeScript', 'SCSS'],
       liveUrl: 'https://miloo-p.github.io/incu-sync/',
