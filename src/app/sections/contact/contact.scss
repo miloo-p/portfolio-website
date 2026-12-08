@@ -10,6 +10,14 @@
   z-index: 10;
   padding-block: 15rem 14rem;
   overflow-x: clip;
+
+  @include mixin.respond-to(lg) {
+    padding-block: 11rem 10rem;
+  }
+
+  @include mixin.respond-to(md) {
+    padding-block: 7rem 6rem;
+  }
   background-color: var(--page-bg);
 
   &__wrapper {
@@ -51,8 +59,12 @@
   border: 1px solid var(--neutral-600);
   box-shadow: -0.25rem 0.375rem 0.75rem hsl(0 0% 0% / 0.15);
 
+  @include mixin.respond-to(lg) {
+    padding: 3rem 3rem 1.5rem;
+  }
+
   @include mixin.respond-to(md) {
-    padding: var(--space-md) var(--space-lg);
+    padding: 2.5rem 1.25rem 1.5rem;
   }
 }
 
@@ -65,6 +77,15 @@
   border: 1.5px solid hsl(from var(--neutral-500) h s l / 0.6);
   border-radius: 46% 54% 42% 58% / 34% 44% 56% 66%;
   background: var(--neutral-200);
+
+  // schmaler Rand ums Formular, damit der Blob im Bildschirm bleibt und seine Form zeigt
+  @include mixin.respond-to(lg) {
+    inset: -8rem -2rem -7rem -2rem;
+  }
+
+  @include mixin.respond-to(md) {
+    inset: -4.5rem -1rem -4rem -1rem;
+  }
 
   // dieselbe Grafik wie im Hero, Ringzentrum (1619 / 672 px im Bild) in der Blob-Mitte, leicht gedreht
   &::before {
@@ -160,6 +181,11 @@
   height: auto;
   translate: 0 -40%;
   pointer-events: none;
+
+  // neben der Karte ist hier kein Platz mehr
+  @include mixin.respond-to(xl) {
+    display: none;
+  }
 }
 
 .contact__form-footer {
