@@ -38,7 +38,6 @@ export class Projects implements OnDestroy {
 
   constructor() {
     afterNextRender(() => {
-      // Linie in der Viewport-Mitte: dunkel, solange die Sektion sie schneidet (siehe --page-dark)
       this.observer = new IntersectionObserver(
         // bei schnellem Scrollen kommen mehrere Einträge auf einmal: der letzte ist der aktuelle
         (entries) =>
@@ -46,7 +45,7 @@ export class Projects implements OnDestroy {
             'is-projects-in-view',
             entries.at(-1)!.isIntersecting,
           ),
-        { rootMargin: '-50% 0px -50% 0px' },
+        { rootMargin: '-49% 0px -49% 0px' },
       );
       this.observer.observe(this.sectionEl().nativeElement);
     });
