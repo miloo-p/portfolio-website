@@ -64,6 +64,12 @@ $grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width=
       &:hover span {
         text-decoration: underline;
       }
+
+      // sonst ist die Mail-Adresse auf dem Handy breiter als der Bildschirm
+      @include mixin.respond-to(sm) {
+        gap: 1rem;
+        font-size: 1.125rem;
+      }
     }
   }
 
@@ -71,6 +77,11 @@ $grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width=
     flex-shrink: 0;
     width: 3.25rem;
     height: 3.25rem;
+
+    @include mixin.respond-to(sm) {
+      width: 2.5rem;
+      height: 2.5rem;
+    }
   }
 
   &__scene {
