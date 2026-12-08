@@ -112,6 +112,8 @@
 
   // --- LAYOUT ---
   --container-content-md: 81rem; // 1296px
+  // Abstand oben und unten in jeder Sektion; zwischen zwei Inhalten liegt also das Doppelte (160 → 288px)
+  --section-space: clamp(5rem, 3.6rem + 6vw, 9rem); // 80 → 144px
   --grid-gap: var(--space-lg);
   --container-content-md-bleed: 99.375rem; // 1590px
   --container-content-lg: 120rem; // 1920px

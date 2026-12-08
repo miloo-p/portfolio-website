@@ -8,15 +8,20 @@
   position: relative;
   // über den Glows der Nachbarsektionen
   z-index: 10;
-  padding-block: 15rem 14rem;
+  // Überstand des Blobs über die Karte: der Blob zählt als Inhalt, der Sektionsabstand beginnt an seiner Kante
+  --blob-top: 13rem;
+  --blob-bottom: 12rem;
+  padding-block: calc(var(--section-space) + var(--blob-top)) calc(var(--section-space) + var(--blob-bottom));
   overflow-x: clip;
 
   @include mixin.respond-to(lg) {
-    padding-block: 11rem 10rem;
+    --blob-top: 8rem;
+    --blob-bottom: 7rem;
   }
 
   @include mixin.respond-to(md) {
-    padding-block: 7rem 6rem;
+    --blob-top: 4.5rem;
+    --blob-bottom: 4rem;
   }
   background-color: var(--page-bg);
 
@@ -71,7 +76,7 @@
 // organische Form mit hellbrauner Kontur, darin blasse Baumringe
 .contact__blob {
   position: absolute;
-  inset: -13rem -5.75rem -12rem -6rem;
+  inset: calc(var(--blob-top) * -1) -5.75rem calc(var(--blob-bottom) * -1) -6rem;
   z-index: -1;
   overflow: hidden;
   border: 1.5px solid hsl(from var(--neutral-500) h s l / 0.6);
@@ -80,11 +85,11 @@
 
   // schmaler Rand ums Formular, damit der Blob im Bildschirm bleibt und seine Form zeigt
   @include mixin.respond-to(lg) {
-    inset: -8rem -2rem -7rem -2rem;
+    inset: calc(var(--blob-top) * -1) -2rem calc(var(--blob-bottom) * -1);
   }
 
   @include mixin.respond-to(md) {
-    inset: -4.5rem -1rem -4rem -1rem;
+    inset: calc(var(--blob-top) * -1) -1rem calc(var(--blob-bottom) * -1);
   }
 
   // dieselbe Grafik wie im Hero, Ringzentrum (1619 / 672 px im Bild) in der Blob-Mitte, leicht gedreht
