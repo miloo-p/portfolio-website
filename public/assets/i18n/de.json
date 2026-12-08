@@ -57,7 +57,11 @@
       },
       "CODERR": {
         "NAME": "Coderr Rest API",
-        "DESCRIPTION": "Das Backend für eine Freelancer-Plattform, gebaut mit Python, Django und Django REST Framework für ein bestehendes Frontend. Über die REST-API erstellen Anbieter ihre Angebote, Kunden bestellen und bewerten sie. Token-Authentifizierung, rollenbasierte Berechtigungen, Filter, Suche und Pagination sowie automatisierte Tests sichern die Endpunkte ab."
+        "DESCRIPTION": "Das Backend für eine Freelancer-Plattform, gebaut mit Python, Django und Django REST Framework. Das Frontend war von der Developer Akademie vorgegeben, das komplette Backend stammt von mir. Über die REST-API erstellen Anbieter ihre Angebote, Kunden bestellen und bewerten sie. Token-Authentifizierung, rollenbasierte Berechtigungen, Filter, Suche und Pagination sowie automatisierte Tests sichern die Endpunkte ab."
+      },
+      "VIDEOFLIX": {
+        "NAME": "Videoflix API",
+        "DESCRIPTION": "Das Backend für eine Video-Streaming-Plattform mit Django REST Framework, PostgreSQL und Docker. Hochgeladene Videos wandelt ein Hintergrund-Worker (Redis/RQ) per FFmpeg in 480p, 720p und 1080p als HLS-Stream um. Registrierung mit E-Mail-Aktivierung, Passwort-Reset und JWT in HttpOnly-Cookies sichern den Zugang ab. Das Frontend war von der Developer Akademie vorgegeben."
       },
       "KANMIND": {
         "NAME": "KanMind (WIP)",
