@@ -218,16 +218,16 @@
     transform: translateX(0);
   }
   20% {
-    transform: translateX(-4px);
+    transform: translateX(-0.25rem);
   }
   40% {
-    transform: translateX(4px);
+    transform: translateX(0.25rem);
   }
   60% {
-    transform: translateX(-2px);
+    transform: translateX(-0.125rem);
   }
   80% {
-    transform: translateX(2px);
+    transform: translateX(0.125rem);
   }
 }
 
@@ -274,7 +274,7 @@
 
 .modal-content {
   background: var(--neutral-200);
-  padding: 40px;
+  padding: 2.5rem;
   max-width: 80vw;
   max-height: 80vh;
   overflow-y: auto;
@@ -301,8 +301,8 @@
   cursor: pointer;
   padding: 0;
   color: var(--primary-500);
-  width: 22px;
-  height: 21px;
+  width: 1.375rem;
+  height: 1.375rem;
 
   display: flex;
   align-items: center;
