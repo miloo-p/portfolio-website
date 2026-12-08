@@ -25,7 +25,8 @@
   }
 
   &__stage {
-    @include mixin.flexbox(row, space-between, flex-end, 0);
+    // Mindestabstand Stapel–Icons, wenn es auf kleinen Desktops eng wird
+    @include mixin.flexbox(row, space-between, flex-end, 2rem);
     margin-top: 8rem;
 
     // Tablet und Handy: Stapel oben, Icons darunter
@@ -37,18 +38,19 @@
     }
   }
 
-  // ragt links über die Content-Kante hinaus
+  // ragt links über die Content-Kante hinaus, höchstens bis zum Fensterrand;
+  // schrumpft, wenn das Icon-Raster den Platz braucht
   &__visual {
+    --overhang: 10rem;
     position: relative;
-    flex-shrink: 0;
     width: 38rem;
-    margin-left: -10rem;
+    margin-left: max(calc(var(--overhang) * -1), (100% - 100vw) / 2);
     // der Bär rechnet in cqw, damit er beim Verkleinern auf den Stämmen stehen bleibt
     container-type: inline-size;
 
     @include mixin.respond-to(xl) {
+      --overhang: 8rem;
       width: 30rem;
-      margin-left: -8rem;
     }
 
     @include mixin.respond-to(lg) {
