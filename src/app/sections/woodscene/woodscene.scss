@@ -6,14 +6,26 @@ $grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width=
 // Maße aus dem Design (1440er Frame); die Waldszene skaliert mit der Breite
 .woodscene {
   position: relative;
+  // eigener Stapelkontext: die Körnung (z-index -1) liegt über dem Hintergrund, unter dem Inhalt
+  isolation: isolate;
   margin-top: -2px;
   // sehr flache Ellipse: der Übergang ins Weiß bildet nur einen leichten Bogen
   background:
-    $grain,
     radial-gradient(ellipse 160% 50rem at 50% 0, var(--page-bg) 30%, var(--neutral-100) 100%)
       no-repeat,
     var(--neutral-100);
   color: var(--neutral-900);
+
+  // Körnung blendet oben ein, sonst zeichnet sie an der Grenze zum glatten Kontakt eine Kante
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: $grain;
+    mask-image: linear-gradient(to bottom, transparent, #000 20rem);
+    pointer-events: none;
+  }
 
   &__wrapper {
     @include mixin.flexbox(column, flex-start, center, 7.5rem);
