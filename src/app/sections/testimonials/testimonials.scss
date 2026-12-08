@@ -8,12 +8,8 @@
   position: relative;
   // über dem Glow der Projekte-Sektion (z-index 10), unter dem Header
   z-index: 11;
-  padding-block: 9rem 6rem;
+  padding-block: var(--section-space);
   overflow-x: clip;
-
-  @include mixin.respond-to(md) {
-    padding-block: 6rem 4rem;
-  }
   // oben bündig abschneiden: die driftenden Wolken (clouds-drift startet bei -4rem) ragen sonst
   // über die Projekte; unten bleibt Platz für die steigenden Ballons
   clip-path: inset(0 0 -100vh 0);
@@ -74,6 +70,8 @@
     width: 70.625em;
     // 4.25em höher als im Design: Platz für den Start am Boden
     height: 73em;
+    // der Boden ragt 3.1em unter die Szene: so beginnt der Sektionsabstand unter seinen Linien
+    margin-bottom: 3.125em;
     // Strecke, die die Gruppe beim Scrollen steigt (Start: Füße auf dem Boden)
     --rise-from: 13.75em;
     --rise-to: -10em;
@@ -228,6 +226,7 @@
   @include mixin.respond-to(lg) {
     &__scene {
       font-size: 1rem;
+      margin-bottom: 0;
       display: grid;
       justify-items: center;
       width: 100%;

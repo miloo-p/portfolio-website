@@ -7,11 +7,7 @@
 .project {
   position: relative;
   isolation: isolate;
-  padding-block: 9rem;
-
-  @include mixin.respond-to(md) {
-    padding-block: 5rem;
-  }
+  padding-block: var(--section-space);
   // Grund kommt von der Seite (dunkelt ab, sobald die Sektion die Mitte füllt, siehe --page-dark)
   background-color: var(--page-surface);
   color: mixin.tone(var(--text-color-light), var(--text-color-dark));

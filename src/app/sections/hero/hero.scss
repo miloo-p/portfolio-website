@@ -7,7 +7,7 @@
 // zieht den Topo-Hintergrund unter den durchsichtigen Header
 .hero {
   margin-top: -9rem;
-  padding-block: 10rem 5.5rem;
+  padding-block: 10rem var(--section-space);
   background:
     linear-gradient(to bottom, var(--bg-light) 3rem, hsl(from var(--bg-light) h s l / 0) 10rem),
     // blendet die Bildkanten erst bei Viewports über 2400px aus

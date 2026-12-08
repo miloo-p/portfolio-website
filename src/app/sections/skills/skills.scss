@@ -1,12 +1,8 @@
 @use '../../../styles/abstracts/mixins' as mixin;
 
 .skills {
-  padding-block: 11rem;
+  padding-block: var(--section-space);
   overflow-x: clip;
-
-  @include mixin.respond-to(md) {
-    padding-block: 6rem;
-  }
   background-color: var(--page-surface);
   color: mixin.tone(var(--text-color-light), var(--text-color-dark));
 

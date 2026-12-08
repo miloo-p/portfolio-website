@@ -1,16 +1,13 @@
 @use '../../../styles/abstracts/mixins' as mixin;
 
-// setzt die Topo-Linien des Heros fort (Hero ist 62.5rem hoch) und läuft nach unten aus
+// setzt die Topo-Linien des Heros fort und läuft nach unten aus;
+// Versatz = Hero-Höhe bei 1440px (10rem oben + 47rem Karte + Sektionsabstand)
 .about__container {
-  padding-block: 8rem;
+  padding-block: var(--section-space);
   overflow-x: hidden;
-
-  @include mixin.respond-to(md) {
-    padding-block: 5rem;
-  }
   background:
     linear-gradient(to bottom, hsl(from var(--bg-light) h s l / 0) 0, var(--bg-light) 24rem),
-    var(--bg-light) url('/assets/images/redesign/topo-lines.svg') center -62.5rem / 2560px auto no-repeat;
+    var(--bg-light) url('/assets/images/redesign/topo-lines.svg') center calc(-57rem - var(--section-space)) / 2560px auto no-repeat;
 }
 
 .about__wrapper {
