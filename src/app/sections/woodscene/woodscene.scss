@@ -268,8 +268,12 @@ $grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width=
   @media (prefers-reduced-motion: no-preference) {
     opacity: 0;
     animation:
-      firefly-glow var(--d) ease-in-out var(--delay) infinite,
-      firefly-drift calc(var(--d) * 1.6) ease-in-out var(--delay) infinite alternate;
+      firefly-flash var(--d) var(--fd) infinite,
+      firefly-wander var(--w) ease-in-out var(--wd) infinite;
+
+    &.woodscene__firefly--double {
+      animation-name: firefly-flash-double, firefly-wander;
+    }
   }
 }
 
