@@ -4,10 +4,17 @@ import { Imprint } from './pages/imprint/imprint';
 import { LegalNotes } from './pages/legal-notes/legal-notes';
 
 /**
- * Application routes: the landing page, the imprint and the privacy policy.
+ * Application routes: the landing page, the IncuSync case study, the imprint and the privacy policy.
  */
 export const routes: Routes = [
   { path: '', component: LandingPage },
+  {
+    path: 'projects/incusync',
+    // lazy: die Fallstudie soll das Haupt-Bundle nicht vergrößern
+    loadComponent: () =>
+      import('./pages/project-detail/project-detail').then((m) => m.ProjectDetail),
+    title: 'PROJECT_DETAIL.TITLE',
+  },
   { path: 'imprint', component: Imprint, title: 'IMPRINT.TITLE', data: { noindex: true } },
   { path: 'legal', component: LegalNotes, title: 'PRIVACY_POLICY.TITLE', data: { noindex: true } },
 ];

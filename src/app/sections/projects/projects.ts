@@ -3,6 +3,7 @@ import { BtnCtaPrimary } from '../../shared/components/btn-cta-primary/btn-cta-p
 import { BtnCtaSecondary } from '../../shared/components/btn-cta-secondary/btn-cta-secondary';
 import { TranslatePipe } from '@ngx-translate/core';
 import { Reveal } from '../../shared/directives/reveal';
+import { RouterLink } from '@angular/router';
 
 /**
  * A portfolio project shown as a card.
@@ -20,6 +21,8 @@ interface Project {
   iconUrl: string;
   /** URL of the GitHub repository. */
   gitUrl: string;
+  /** Router path of the case study page, if the project has one. */
+  detailUrl?: string;
 }
 
 /**
@@ -28,7 +31,7 @@ interface Project {
  */
 @Component({
   selector: 'app-projects',
-  imports: [BtnCtaPrimary, BtnCtaSecondary, TranslatePipe, Reveal],
+  imports: [BtnCtaPrimary, BtnCtaSecondary, TranslatePipe, Reveal, RouterLink],
   templateUrl: './projects.html',
   styleUrl: './projects.scss',
 })
@@ -113,6 +116,7 @@ export class Projects implements OnDestroy {
       techStack: ['Angular', 'TypeScript', 'SCSS'],
       liveUrl: 'https://miloo-p.github.io/incu-sync/',
       gitUrl: 'https://github.com/miloo-p/incu-sync',
+      detailUrl: '/projects/incusync',
     },
   ];
 }

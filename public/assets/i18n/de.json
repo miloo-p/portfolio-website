@@ -41,6 +41,7 @@
     "TITLE": "Meine persönlichen Projekte",
     "SUBTITLE": "Von der Idee bis zum Deployment",
     "LIVE_DEMO": "Demo",
+    "CASE_STUDY": "Fallstudie lesen",
     "WIP": "Currently working on",
     "ITEMS": {
       "LIGHT_DARK": {
@@ -72,6 +73,61 @@
         "DESCRIPTION": "Ein inoffizielles Konfigurationstool für Equalizer APO, gebaut mit Angular, TypeScript und Canvas. Es übersetzt die Werte eines Hörtests in eine fertige Equalizer-Datei, damit Menschen mit Hörverlust ihren PC-Sound ohne Technikwissen anpassen können. Im Fokus: Barrierefreiheit und klare Nutzerführung. Die Preview ist aktuell nur am Desktop nutzbar."
       }
     }
+  },
+  "PROJECT_DETAIL": {
+    "TITLE": "IncuSync – Fallstudie",
+    "BACK": "Alle Projekte",
+    "EYEBROW": "Fallstudie · In Arbeit",
+    "NAME": "IncuSync",
+    "TAGLINE": "Vom Hörtest zur Equalizer-Datei",
+    "LEAD": "IncuSync übersetzt ein Tonaudiogramm in eine fertige Konfiguration für Equalizer APO. Wer schlecht hört, trägt seine Werte ein und bekommt eine Datei, die den PC-Sound an das eigene Gehör anpasst – ohne Wissen über Frequenzbänder oder Audio-Routing.",
+    "LIVE": "Live-Preview",
+    "SHOT_HERO_ALT": "Startseite von IncuSync mit dem Slogan „Bring back the details you didn’t know you lost.“",
+    "MISSION": {
+      "TITLE": "Warum ich das baue",
+      "P1": "Ich bin schwerhörig und zocke gern. Als ich meinen PC-Sound zum ersten Mal genau nach meinem Audiogramm eingestellt habe, lichtete sich der akustische Nebel: Ich hörte Details, die mir jahrelang entgangen waren.",
+      "P2": "Bis dahin war es ein mühsamer Weg aus Tabellen, Formeln und Handarbeit in Konfigurationsdateien. IncuSync soll diese Hürde abbauen, damit jeder mit Hörverlust dieses Erlebnis haben kann, ohne sich in Audiotechnik einzuarbeiten."
+    },
+    "HOW": {
+      "TITLE": "So funktioniert’s",
+      "STEP_1": {
+        "TITLE": "Hörschwellen eintragen",
+        "TEXT": "Die Werte aus dem Hörtest pro Frequenz und Ohr eingeben, als Zahl oder durch Ziehen der Kurve im Audiogramm."
+      },
+      "STEP_2": {
+        "TITLE": "Verstärkung berechnen",
+        "TEXT": "IncuSync berechnet aus jeder Hörschwelle die nötige Anhebung nach der POGO-Formel und einen Pre-Amp, der Übersteuern verhindert."
+      },
+      "STEP_3": {
+        "TITLE": "Datei exportieren",
+        "TEXT": "Ein Klick erzeugt die config.txt für Equalizer APO, getrennt für linkes und rechtes Ohr."
+      },
+      "SHOT_ALT": "Das Eingabegerät von IncuSync: Hörschwellen von 125 Hz bis 8 kHz und die daraus gezeichnete Audiogramm-Kurve."
+    },
+    "HIGHLIGHTS_TITLE": "Technische Highlights",
+    "STATUS": {
+      "TITLE": "Stand und nächste Schritte",
+      "DONE_TITLE": "Fertig",
+      "DONE": [
+        "Eingabe beider Ohren als Zahl oder per Kurve",
+        "Berechnung nach POGO mit Pre-Amp",
+        "Export als config.txt für Equalizer APO",
+        "Hinweis zur Lautstärke"
+      ],
+      "NEXT_TITLE": "Als Nächstes",
+      "NEXT": [
+        "A/B-Vergleich im Browser mit der Web Audio API",
+        "FAQ mit den Fragen aus dem Praxistest",
+        "Kopfhörer-Korrektur über die Messdaten von AutoEQ"
+      ],
+      "NOTE": "Die Preview ist aktuell nur am Desktop nutzbar.",
+      "SHOT_ALT": "Die vier Funktionen von IncuSync: Audiogramm-Eingabe, linkes und rechtes Ohr, A/B-Vergleich und Export."
+    },
+    "LEARNED": {
+      "TITLE": "Was ich gelernt habe",
+      "TEXT": "Formeln aus der Fachliteratur sind ein Startpunkt, kein Ergebnis. Erst der Test mit echten Daten hat gezeigt, wo Theorie und Wirklichkeit auseinanderliegen. Seitdem schreibe ich jede Entscheidung samt Begründung in die Roadmap, auch die, die ich später wieder umwerfe."
+    },
+    "DISCLAIMER": "IncuSync ist kein Medizinprodukt und ersetzt keine Hörgeräte-Anpassung. Es ist ein unabhängiges Projekt ohne Verbindung zu den Entwicklern von Equalizer APO."
   },
   "TESTIMONIALS": {
     "TITLE": "Kollegen und Freunde auf meinem Weg",
