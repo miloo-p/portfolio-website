@@ -108,11 +108,11 @@ export class Projects implements OnDestroy {
     }, */
     {
       name: 'PROJECTS.ITEMS.INCUSYNC.NAME',
-      iconUrl: 'assets/images/project-thumbnails/project_soon.webp',
+      iconUrl: 'assets/images/project-thumbnails/project_incusync.webp',
       description: 'PROJECTS.ITEMS.INCUSYNC.DESCRIPTION',
       techStack: ['Angular', 'TypeScript', 'SCSS'],
       liveUrl: 'https://miloo-p.github.io/incu-sync/',
-      gitUrl: 'https://github.com/miloo-p/incu-sync/blob/main/README.md',
+      gitUrl: 'https://github.com/miloo-p/incu-sync',
     },
   ];
 }
