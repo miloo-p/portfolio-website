@@ -134,6 +134,10 @@
   }
 }
 
+.case__highlights {
+  @include mixin.flexbox(column, flex-start, stretch, 1.5rem);
+}
+
 .case__lists {
   @include mixin.grid(repeat(2, 1fr), start, 1.5rem 3rem);
   max-width: 46rem;

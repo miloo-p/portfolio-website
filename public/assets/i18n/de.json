@@ -105,6 +105,24 @@
       "SHOT_ALT": "Das Eingabegerät von IncuSync: Hörschwellen von 125 Hz bis 8 kHz und die daraus gezeichnete Audiogramm-Kurve."
     },
     "HIGHLIGHTS_TITLE": "Technische Highlights",
+    "HIGHLIGHTS": {
+      "PRACTICE": {
+        "TITLE": "Praxistest mit dem eigenen Audiogramm",
+        "TEXT": "Zuerst exportierte IncuSync eine Kette parametrischer Filter (PK). Im Test mit meinem eigenen Audiogramm in Equalizer APO fehlten bei 6 kHz rund 6 dB: 24 statt 30. PK-Filter sind Glockenkurven, zwischen den Stützpunkten sackte die Anhebung ab. Ich habe auf GraphicEQ umgestellt: Die Kurve läuft genau durch die berechneten Punkte. Ein Schlusspunkt eine Oktave über dem letzten Wert verhindert, dass dieser flach bis 20 kHz durchläuft."
+      },
+      "POGO": {
+        "TITLE": "POGO-Formel und sicherer Headroom",
+        "TEXT": "Die Verstärkung folgt der etablierten Anpassungsformel POGO: die halbe Hörschwelle, im Bass um 5 bis 10 dB abgesenkt. Pro Band ist bei 30 dB Schluss, darüber würden Kopfhörer verzerren, dann ist ein Hörgerät die bessere Wahl. Damit die Anhebung digital nicht übersteuert, senkt ein gemeinsamer Pre-Amp alles um den höchsten Gain plus 1 dB ab, nach unten gerundet. Ab 20 dB Verstärkung bekommt die Datei zusätzlich einen Hinweis zur Lautstärke."
+      },
+      "PURE": {
+        "TITLE": "Reine Funktionen, testgetrieben",
+        "TEXT": "Rechnen und Formatieren sind getrennt: POGO, Pre-Amp und der Generator der Equalizer-Datei sind reine Funktionen ohne Zustand und ohne inject(). Ich habe sie testgetrieben mit Vitest geschrieben, die Tests laufen ohne TestBed. Der Service hält nur die Werte als Signals und setzt die Funktionen per computed() zusammen."
+      },
+      "STUDIO": {
+        "TITLE": "UI im Look von Studio-Hardware",
+        "TEXT": "Das Interface habe ich in Figma als Dark-UI im Stil eines Studio-Geräts entworfen: gebürstetes Aluminium, Schrauben, Anzeigen wie LEDs. Die Farben folgen der Audiometrie, Blautöne für das linke, Rot für das rechte Ohr. Das Audiogramm ist ein SVG nach medizinischer Konvention, 0 dB oben und Hörverlust nach unten. Eingabefelder und Kurve hängen an denselben Signals: Eine neue Zahl verschiebt sofort den Punkt im Graphen und umgekehrt."
+      }
+    },
     "STATUS": {
       "TITLE": "Stand und nächste Schritte",
       "DONE_TITLE": "Fertig",

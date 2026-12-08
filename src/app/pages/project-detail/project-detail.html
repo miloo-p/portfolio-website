@@ -56,6 +56,17 @@
     </figure>
   </section>
 
+  <section class="case__section" appReveal>
+    <h2>{{ 'PROJECT_DETAIL.HIGHLIGHTS_TITLE' | translate }}</h2>
+    <div class="case__highlights">
+      <!-- ein Highlight pro Zeile: zum Entfernen die Zeile, den Import und den Ordner löschen -->
+      <app-highlight-practice-test />
+      <app-highlight-pogo />
+      <app-highlight-pure-functions />
+      <app-highlight-studio-ui />
+    </div>
+  </section>
+
   <section class="case__section case__status" appReveal>
     <h2>{{ 'PROJECT_DETAIL.STATUS.TITLE' | translate }}</h2>
     <div class="case__lists">
