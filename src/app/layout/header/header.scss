@@ -7,7 +7,7 @@
   position: fixed;
   top: 0;
   left: 0;
-  width: 100vw;
+  width: 100%;
   height: 100dvh;
   background-color: var(--neutral-900);
   z-index: 45;
@@ -28,27 +28,26 @@
 // ==========================================
 .header__container {
   height: 9rem;
-  background-color: var(--neutral-900);
   position: sticky;
   top: 0;
   z-index: 50;
+  background-color: hsl(from var(--page-bg) h s l / 0.85);
+  backdrop-filter: blur(12px);
 
-  clip-path: shape(
-    from 0 0,
-    vline to calc(100% - 25px),
-    curve to 37.5% calc(100% - 15.5px) with 25% calc(100% - 15px),
-    curve to 62.5% calc(100% - 9px) with 50% calc(100% - 16px),
-    curve to 100% calc(100% - 25px) with 75% calc(100% - 2px),
-    vline to 0,
-    hline to 0
-  );
+  @supports (animation-timeline: scroll()) {
+    animation: header-solid linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 6rem;
+  }
 
   @include mixin.respond-to(xl) {
     height: 7rem;
   }
 
   &--menu-open {
-    clip-path: none;
+    animation: none;
+    background-color: transparent;
+    backdrop-filter: none;
   }
 }
 
@@ -64,9 +63,9 @@
 }
 
 .header__logo {
-  height: 5rem;
+  height: 4rem;
   width: auto;
-  color: var(--neutral-200);
+  color: var(--text-color-dark);
   cursor: pointer;
 
   @include mixin.respond-to(xl) {
@@ -74,39 +73,39 @@
   }
 }
 
-// ==========================================
-// SOUND BUTTON
-// ==========================================
-.header__sound-btn {
-  background: none;
-  border: none;
+.header__container--menu-open .header__logo {
   color: var(--neutral-200);
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-
-  @include mixin.respond-to(xl) {
-    margin-left: auto;
-    margin-right: 1.5rem;
-  }
 }
 
 // ==========================================
 // TRANSLATE
 // ==========================================
-.header__tranlate {
-  @include mixin.flexbox(row, space-evenly, center, 0.7rem);
-  color: var(--neutral-200);
-  font-weight: var(--fw-bold);
+.header__translate {
+  @include mixin.flexbox(row, space-evenly, center, 0.5rem);
+  color: var(--text-color-dark);
 
-  & svg {
-    color: var(--neutral-200);
-  }
-  a {
+  button {
+    font: inherit;
     color: inherit;
-    text-decoration: none;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    padding: 0.125rem 0.25rem;
+    border-radius: var(--radius-sm);
 
     &.active {
+      background-color: var(--neutral-900);
+      color: var(--text-color-light);
+    }
+  }
+
+  @include mixin.respond-to(xl) {
+    color: var(--neutral-200);
+    font-weight: var(--fw-bold);
+
+    button.active {
+      background-color: transparent;
+      color: inherit;
       text-decoration: underline;
       text-underline-offset: 0.2rem;
     }
@@ -118,6 +117,8 @@
 // ==========================================
 .header__mobile-menu {
   display: contents;
+  opacity: 0;
+  transform: translateY(-1rem);
 
   @include mixin.respond-to(xl) {
     display: flex;
@@ -128,7 +129,7 @@
     position: fixed;
     top: 3rem;
     left: 0;
-    width: 100vw;
+    width: 100%;
     height: 100dvh;
     z-index: 95;
 
@@ -136,10 +137,8 @@
     padding-bottom: 3rem;
     overflow-y: auto;
 
-    opacity: 0;
     visibility: hidden;
     pointer-events: none;
-    transform: translateY(-15px);
     transition:
       opacity 0.3s ease,
       visibility 0.3s ease,
@@ -153,7 +152,7 @@
     }
 
     app-page-navigation,
-    .header__tranlate,
+    .header__translate,
     app-btn-cta-primary {
       position: static;
       transform: none;
@@ -169,13 +168,13 @@
 .header__burger-btn {
   display: none;
   position: relative;
-  width: 34px;
-  height: 23px;
+  width: 2.125rem;
+  height: 1.5rem;
   background: none;
   border: none;
   cursor: pointer;
   padding: 0;
-  color: var(--neutral-200);
+  color: var(--text-color-dark);
 
   @include mixin.respond-to(xl) {
     display: flex;
@@ -193,14 +192,14 @@
   .burger-icon {
     opacity: 1;
     transform: scale(1);
-    width: 34px;
-    height: 23px;
+    width: 2.125rem;
+    height: 1.5rem;
   }
   .close-icon {
     opacity: 0;
     transform: scale(0.5) rotate(-45deg);
-    width: 22px;
-    height: 21px;
+    width: 1.375rem;
+    height: 1.375rem;
   }
 }
 

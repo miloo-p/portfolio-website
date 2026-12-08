@@ -61,20 +61,17 @@
   // --- FONT SIZES ---
 
   // Hero
-  --fs-hero-title: 9rem; // 180px
-  --fs-hero-subtitle: 3rem; // 48px
+  --fs-hero-title: clamp(3.25rem, 0.25rem + 12.75vw, 11.75rem); // 52 → 188px
+  --fs-hero-subtitle: clamp(1.75rem, 1.3rem + 1.9vw, 3rem); // 28 → 48px
 
   // Displays (Knewave)
-  --fs-display-1: 5rem; // 80px
-  --fs-display-2: 4rem; // 64px
-  --fs-display-3: 2rem; // 32px
+  --fs-display-3: clamp(1.5rem, 1.3rem + 0.8vw, 2rem); // 24 → 32px
   --fs-display-4: 1.25rem; // 20px
-  --fs-display-5: 1rem; // 16px
 
   // Headings (Mulish Bold)
-  --fs-h1: 2.75rem; // 44px
-  --fs-h3: 1.75rem; // 28px
-  --fs-h4: 1.5rem; // 24px
+  --fs-h1: clamp(2rem, 1.75rem + 1.1vw, 2.75rem); // 32 → 44px
+  --fs-h3: clamp(1.5rem, 1.4rem + 0.4vw, 1.75rem); // 24 → 28px
+  --fs-h4: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem); // 20 → 24px
   --fs-h6: 1rem; // 16px
 
   // Body
@@ -105,16 +102,17 @@
   --reveal-stagger: 80ms;
 
   // --- BORDER RADIUS ---
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 16px;
+  --radius-sm: 0.25rem; // 4px
+  --radius-md: 0.5rem; // 8px
+  --radius-lg: 1rem; // 16px
   --radius-pill: 9999px;
 
   // --- LAYOUT ---
-  --container-content-md: 1296px;
+  --container-content-md: 81rem; // 1296px
+  --section-space: clamp(5rem, 3.6rem + 6vw, 9rem); // 80 → 144px
   --grid-gap: var(--space-lg);
-  --container-content-md-bleed: 1590px;
-  --container-content-lg: 1920px;
+  --container-content-md-bleed: 99.375rem; // 1590px
+  --container-content-lg: 120rem; // 1920px
 
   // --- DESIGN-TOKENS ---
 

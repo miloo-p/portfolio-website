@@ -1,7 +1,38 @@
-@use '../abstracts/mixins' as mixin;
 // ==========================================
 // BASE HTML TAGS
 // ==========================================
+
+@property --page-bg {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: hsl(53, 100%, 98%);
+}
+
+@property --page-dark {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+:root {
+  --page-bg: var(--bg-light);
+  --page-surface: color-mix(in srgb, var(--bg-dark) calc(var(--page-dark) * 100%), var(--page-bg));
+  transition:
+    --page-bg 0.6s ease,
+    --page-dark 0.6s ease;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+
+  &.is-footer-in-view {
+    --page-bg: var(--primary-500);
+  }
+
+  &.is-projects-in-view {
+    --page-dark: 1;
+  }
+}
 
 body {
   font-family: var(--font-body);
@@ -9,7 +40,7 @@ body {
   font-weight: var(--fw-regular);
   line-height: var(--lh-body);
   color: var(--text-color-dark);
-  background-color: var(--neutral-900);
+  background-color: var(--page-surface);
 }
 
 h1,
@@ -28,11 +59,9 @@ h1,
 h2,
 .heading-2 {
   font-size: var(--fs-h1);
-  @include mixin.respond-to(md) {
-    font-size: 2rem;
-  }
 }
-h3 {
+h3,
+.heading-3 {
   font-size: var(--fs-h3);
 }
 h4 {
@@ -52,9 +81,6 @@ h6 {
   margin-bottom: var(--space-md);
   font-size: var(--fs-h1);
   text-wrap: balance;
-  @include mixin.respond-to(md) {
-    font-size: 2rem;
-  }
 }
 
 pre,
@@ -74,43 +100,6 @@ a {
   &:active {
     text-decoration: underline;
   }
-}
-
-// ==========================================
-// DISPLAY KLASSEN (Knewave)
-// ==========================================
-
-.display-1,
-.display-2,
-.display-3,
-.display-4,
-.display-5 {
-  font-family: var(--font-display);
-  font-weight: var(--fw-regular);
-  line-height: var(--lh-heading);
-}
-
-.display-1 {
-  font-size: var(--fs-display-1);
-}
-.display-2 {
-  font-size: var(--fs-display-2);
-}
-.display-3 {
-  font-size: var(--fs-display-3);
-}
-.display-4 {
-  font-size: var(--fs-display-4);
-}
-.display-5 {
-  font-size: var(--fs-display-5);
-}
-
-.handwritten {
-  font-family: var(--font-handwritten);
-  font-weight: var(--fw-regular);
-  line-height: var(--lh-heading);
-  font-size: var(--fs-display-2);
 }
 
 .padding-top-2 {
@@ -145,7 +134,7 @@ main:focus {
   color: var(--neutral-900);
   font-weight: var(--fw-bold);
   border: 2px solid var(--neutral-900);
-  border-radius: 5px;
+  border-radius: 0.25rem;
   transform: translateY(-200%);
 
   &:focus {
@@ -154,6 +143,14 @@ main:focus {
 
   &:hover {
     color: var(--neutral-900);
+  }
+}
+
+.is-resizing app-header {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
   }
 }
 

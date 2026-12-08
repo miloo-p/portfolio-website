@@ -37,4 +37,11 @@ export class Testimonials {
       text: 'Timo ist ein sehr kompetenter und organisierter Kollege, der auch als Teamleader überzeugt. Besonders im Bereich CSS verfügt er über enormes Fachwissen und arbeitet sehr akribisch und aufmerksam. Timo ist ein super Kollege, der jedes Team bereichert.',
     },
   ];
+
+  /** Strings from each balloon to the bear's paw, in scene coordinates (1130 × 1100). */
+  protected readonly strings = [
+    'M180 468C210 540 330 550 400 580C470 610 520 690 547 762',
+    'M564 384C556 520 560 640 584 737',
+    'M939 462C930 490 880 495 840 515C740 565 670 640 624 747',
+  ];
 }

@@ -1,213 +1,177 @@
 @use '../../../styles/abstracts/mixins' as mixin;
 
-.about {
-  &__container {
-    background-color: var(--bg-light);
-    padding-top: 3rem;
-    overflow-x: hidden;
-  }
+.about__container {
+  padding-block: var(--section-space);
+  overflow-x: hidden;
+  background: linear-gradient(to bottom, hsl(from var(--bg-light) h s l / 0) 0, var(--bg-light) 24rem);
+}
 
-  &__wrapper {
-    @include mixin.global_content_wrapper();
-    margin-top: 3rem;
-  }
+.about__wrapper {
+  @include mixin.global_content_wrapper();
+  max-width: calc(var(--container-content-md) - 4.5rem);
 
-  &__content {
+  @include mixin.respond-to(lg) {
     display: flex;
     flex-direction: column;
-    gap: 0;
+    gap: 3rem;
+  }
+}
 
-    &__top,
-    &__bottom {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      align-items: center;
-      gap: 1rem;
+.about__header {
+  text-align: center;
 
-      @include mixin.respond-to(lg) {
-        grid-template-columns: 1fr;
-        gap: 3rem;
-      }
-    }
+  h2,
+  .subtitle {
+    margin: 0;
+  }
+}
 
-    &__bottom {
-      @include mixin.respond-to(lg) {
-        .about__content__visuals {
-          order: -1;
-        }
-      }
-    }
+.about__visuals {
+  @include mixin.grid(1fr 1fr, start, 3rem);
+  margin-top: 1.5rem;
 
-    &__visuals {
-      position: relative;
-      width: 100%;
-      min-height: 30rem;
+  @include mixin.respond-to(lg) {
+    display: contents;
+  }
+}
 
-      @include mixin.respond-to(sm) {
-        min-height: 25rem;
-      }
+.about__visual {
+  position: relative;
+  height: 35.5rem;
 
-      &__brain,
-      &__heart {
-        position: absolute;
-        z-index: 5;
+  @include mixin.respond-to(lg) {
+    order: 1;
+    align-self: center;
+    width: min(33rem, 100%);
 
-        height: 40rem;
-        width: 40rem;
-
-        @include mixin.respond-to(xl) {
-          height: 30rem;
-          width: 30rem;
-        }
-        @include mixin.respond-to(lg) {
-          height: 40rem;
-          width: 40rem;
-        }
-        @include mixin.respond-to(sm) {
-          height: 30rem;
-          width: 30rem;
-        }
-
-        img {
-          width: 100%;
-          height: 100%;
-          object-fit: contain;
-          position: relative;
-          z-index: 2;
-        }
-
-        &::after {
-          content: '';
-          position: absolute;
-          top: 50%;
-          left: 50%;
-          transform: translate(-50%, -50%);
-
-          width: 120%;
-          height: 120%;
-
-          z-index: 1;
-          pointer-events: none;
-
-          background: radial-gradient(
-            circle closest-side,
-            hsl(from var(--secondary-500) h s l / 0.3) 0%,
-            hsl(from var(--secondary-500) h s l / 0) 100%
-          );
-        }
-      }
-
-      &__heart {
-        top: -3rem;
-        left: -8rem;
-
-        @include mixin.respond-to(lg) {
-          top: -3rem;
-          left: -4rem;
-        }
-
-        @include mixin.respond-to(sm) {
-          top: auto;
-          bottom: -5rem;
-          left: 5rem;
-          transform: rotate(50deg);
-        }
-      }
-
-      &__brain {
-        top: 0rem;
-        left: 8rem;
-
-        @include mixin.respond-to(xl) {
-          top: -6rem;
-          left: 8rem;
-        }
-
-        @include mixin.respond-to(lg) {
-          top: -3rem;
-          left: 12rem;
-        }
-
-        @include mixin.respond-to(sm) {
-          top: auto;
-          bottom: -13rem;
-          left: 5rem;
-        }
-      }
-    }
-
-    &__text {
-      h3 {
-        margin-bottom: 1rem;
-
-        @include mixin.respond-to(sm) {
-          max-width: 20rem;
-        }
-      }
+    &--hard {
+      order: 3;
     }
   }
 
-  &__iconbar {
-    @include mixin.flexbox(row, space-evenly, center, 1rem);
-    padding-top: 10rem;
+  &__heart,
+  &__brain {
+    position: absolute;
 
-    @include mixin.respond-to(xl) {
-      @include mixin.flexbox(column, space-evenly, center, 3rem);
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+  }
+
+  &__heart {
+    top: 0;
+    left: -3rem;
+    width: 22.3rem;
+  }
+
+  &__brain {
+    top: 2.3rem;
+    right: 0;
+    width: 23rem;
+  }
+
+  @include mixin.respond-to(md) {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+
+    &__heart,
+    &__brain {
+      position: relative;
+      top: auto;
+      left: auto;
+      right: auto;
+      width: 20rem;
     }
 
-    &__info {
-      @include mixin.flexbox(row, center, center, 1rem);
+    &__heart {
+      margin-left: -5rem;
+    }
+
+    &__brain {
+      align-self: flex-end;
+      margin-right: -3.5rem;
     }
   }
 }
 
-@keyframes code-editor-float {
-  from {
-    translate: -0.3rem 0;
+.about__text {
+  @include mixin.grid(1fr 1fr, start, 3rem);
+  margin-top: 5rem;
+  font-size: var(--fs-body-medium);
+  line-height: 1.72;
+
+  @include mixin.respond-to(lg) {
+    display: contents;
+
+    > :first-child {
+      order: 2;
+    }
+
+    > :last-child {
+      order: 4;
+    }
   }
-  to {
-    translate: 0 -0.7rem;
+
+  p {
+    margin: 0;
+  }
+
+  p + p {
+    margin-top: 1.9rem;
+  }
+}
+
+.about__iconbar {
+  @include mixin.flexbox(row, space-between, center, 2rem);
+  margin-top: 7rem;
+
+  @include mixin.respond-to(lg) {
+    order: 5;
+    margin-top: 1rem;
+  }
+
+  @include mixin.respond-to(md) {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  &__info {
+    @include mixin.flexbox(row, flex-start, center, 1rem);
+
+    h3 {
+      margin: 0;
+      font-size: var(--fs-h3);
+    }
   }
 }
 
 .code-editor {
-  --editor-width: 25rem;
-  --editor-height: 18rem;
-
   position: absolute;
-  top: 50%;
-  left: 50%;
-  z-index: 15;
-
-  width: var(--editor-width);
-  height: var(--editor-height);
-
+  top: 16rem;
+  left: 5.25rem;
+  z-index: 1;
+  width: 22rem;
+  height: 16.4rem;
   background-color: var(--tinted-gray-900);
   border-radius: 0.5rem;
   box-shadow: -15px 15px 16px rgba(0, 0, 0, 0.4);
-
-  transform: translate(-50%, -50%) perspective(1000px) rotateY(15deg) rotateX(-5deg);
-
+  transform: perspective(1000px) rotateY(15deg) rotateX(-5deg);
   animation: code-editor-float 10s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
 
-  @include mixin.respond-to(xl) {
-    top: 60%;
-    transform: translate(-50%, -50%);
-  }
-
-  @include mixin.respond-to(lg) {
-    transform: translate(-25%, -50%) perspective(1000px) rotateY(-15deg) rotateX(-5deg);
-  }
-
   @include mixin.respond-to(md) {
-    top: 60%;
-    transform: translate(-50%, -50%);
-  }
-
-  @include mixin.respond-to(sm) {
-    --editor-width: 18rem;
-    left: 8rem;
-    transform: translate(-50%, -50%);
+    position: relative;
+    top: auto;
+    left: auto;
+    align-self: center;
+    width: 18rem;
+    max-width: calc(100vw - 2rem);
+    height: 15rem;
+    margin-top: -8rem;
+    box-shadow: 0 15px 16px rgba(0, 0, 0, 0.4);
+    transform: none;
   }
 
   &__top-bar {
@@ -259,6 +223,7 @@
       padding-inline: var(--space-md);
       margin: 0;
       height: 100%;
+      font-size: 0.8125rem;
       overflow-y: auto;
       overflow-x: hidden;
       white-space: pre-wrap;
@@ -272,41 +237,28 @@
       }
       &::-webkit-scrollbar-thumb {
         background-color: var(--tinted-gray-300);
-        border-radius: 5px;
+        border-radius: 0.25rem;
       }
     }
   }
 
   &--large {
-    --editor-width: 23rem;
-    --editor-height: 25rem;
-    top: 40%;
-    left: 45%;
-
-    transform: translate(-50%, -50%) perspective(1000px) rotateY(-15deg) rotateX(0deg);
+    top: 11.7rem;
+    left: 1rem;
+    width: 23rem;
+    height: 23.6rem;
+    box-shadow: 15px 15px 16px rgba(0, 0, 0, 0.4);
+    transform: perspective(1000px) rotateY(-15deg);
     animation-duration: 8s;
     animation-delay: -3s;
-    box-shadow: +15px 15px 16px rgba(0, 0, 0, 0.4);
-
-    @include mixin.respond-to(xl) {
-      top: 55%;
-      transform: translate(-50%, -50%);
-    }
-
-    @include mixin.respond-to(lg) {
-      transform: translate(-70%, -50%) perspective(1000px) rotateY(15deg) rotateX(0deg);
-    }
 
     @include mixin.respond-to(md) {
-      top: 60%;
-      transform: translate(-50%, -50%);
-    }
-
-    @include mixin.respond-to(sm) {
-      --editor-width: 18rem;
-      top: 60%;
-      left: 8rem;
-      transform: translate(-50%, -50%);
+      top: auto;
+      left: auto;
+      width: 19rem;
+      height: 21.5rem;
+      box-shadow: 0 15px 16px rgba(0, 0, 0, 0.4);
+      transform: none;
     }
   }
 }

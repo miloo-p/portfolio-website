@@ -11,40 +11,38 @@
     "SKIP": "Skip to content"
   },
   "HERO": {
-    "SUBTITLE": "Full-stack developer for Angular and Python. With an eye for people, not just code.",
+    "SUBTITLE": "Fullstack developer\nwith an eye for people.",
+    "INTRO": "My heart beats for the frontend with Angular and TypeScript; on the backend I build with Python and Django. Previously a media designer and four years of media projects at primary schools.",
     "BTN_PROJECTS": "Projects",
     "BTN_GITHUB": "GitHub"
   },
   "ABOUT": {
-    "TITLE": "That’s who I am!",
+    "TITLE": "Soft skills that stay",
+    "SUBTITLE": "Hard skills that grow",
     "SOFT_SKILLS": {
-      "TITLE": "Soft skills that stay.",
-      "P1": "For four years I worked at primary schools, where the children and I made short films, recorded audiobooks and built a blog. That work taught me to explain things in a way that sticks.",
-      "P2": "My colleagues there elected me as their team spokesperson. During my developer training, I was often the one people came to with layout questions. It matters to me that people on a team speak up when something isn’t working. And I’d rather ask one question too many than one too few."
+      "P1": "For four years I ran media projects with children at primary schools: short films, audiobooks, a blog. That taught me to explain complex things clearly. My colleagues there elected me as their team spokesperson.",
+      "P2": "During my developer training I was the go-to person for layout questions. In a team I rely on open communication: raising problems early and asking one question too many rather than one too few."
     },
     "HARD_SKILLS": {
-      "TITLE": "Hard skills that grow.",
-      "P1": "My favourite part of working at the primary schools was the media projects. I’ve always had more ideas than I could draw. With code, I can build them myself. Tech and design each come with their own rules, but they often share the same goal. I enjoy that interplay.",
-      "P2": "My training as a media designer taught me to look at an interface through the eyes of the people who will use it. Now I’m adding a developer’s perspective: on the frontend I work with Angular, TypeScript and SCSS, and on the backend with Python, Django and Django REST Framework. On the side, I like finding out where AI genuinely helps with coding and where it doesn’t."
+      "P1": "I've always had more ideas than I could draw – with code I build them myself. What draws me in is the interplay of tech and design: different rules, often the same goal.",
+      "P2": "As a trained media designer, I look at interfaces through the eyes of the people who use them. Now I'm adding a developer's perspective: Angular, TypeScript and SCSS on the frontend, Python, Django and Django REST Framework on the backend. I'm also exploring where AI adds real value to programming – and where it doesn't."
     },
     "INFO": {
       "REMOTE": "Open to remote work",
-      "LOCATION": "Erftstadt (near Cologne)",
+      "LOCATION": "Erftstadt near Cologne",
       "BTN_CONTACT": "Get in touch"
     }
   },
   "SKILLS": {
-    "TITLE": "My evolving skillset",
-    "SUBTITLE": "An honest look at my current tech stack. The foundation is solid, and the rest grows with every new commit."
+    "TITLE": "Current tech stack",
+    "SUBTITLE": "Growing with every commit"
   },
   "PROJECTS": {
     "TITLE": "My project-journey",
-    "SO_FAR": "So far ;-)",
+    "SUBTITLE": "From idea to deployment",
     "LIVE_DEMO": "Demo",
+    "CASE_STUDY": "Read case study",
     "WIP": "Currently working on",
-    "PREVIOUS": "Previous project",
-    "NEXT": "Next project",
-    "GOTO": "Go to project {{name}}",
     "ITEMS": {
       "LIGHT_DARK": {
         "NAME": "Light & Dark",
@@ -60,7 +58,11 @@
       },
       "CODERR": {
         "NAME": "Coderr REST API",
-        "DESCRIPTION": "The backend for a freelancer platform, built with Python, Django and Django REST Framework for an existing frontend. Through the REST API, providers create their offers while customers place orders and leave reviews. Token authentication, role-based permissions, filtering, search and pagination are covered by automated tests."
+        "DESCRIPTION": "The backend for a freelancer platform, built with Python, Django and Django REST Framework. The frontend was provided by the Developer Akademie; the entire backend is my own work. Through the REST API, providers create their offers while customers place orders and leave reviews. Token authentication, role-based permissions, filtering, search and pagination are covered by automated tests."
+      },
+      "VIDEOFLIX": {
+        "NAME": "Videoflix API",
+        "DESCRIPTION": "The backend for a video streaming platform, built with Django REST Framework, PostgreSQL and Docker. A background worker (Redis/RQ) uses FFmpeg to convert uploaded videos into 480p, 720p and 1080p HLS streams. Registration with email activation, password reset and JWT in HttpOnly cookies secure access. The frontend was provided by the Developer Akademie."
       },
       "KANMIND": {
         "NAME": "KanMind (WIP)",
@@ -72,29 +74,103 @@
       }
     }
   },
+  "PROJECT_DETAIL": {
+    "TITLE": "IncuSync – Case study",
+    "BACK": "All projects",
+    "EYEBROW": "Case study · Work in progress",
+    "NAME": "IncuSync",
+    "TAGLINE": "From hearing test to equalizer file",
+    "LEAD": "IncuSync turns a pure-tone audiogram into a ready-to-use configuration for Equalizer APO. People with hearing loss enter their values and get a file that adapts their PC sound to their own hearing – no knowledge of frequency bands or audio routing required.",
+    "LIVE": "Live preview",
+    "SHOT_HERO_ALT": "IncuSync start page with the slogan “Bring back the details you didn’t know you lost.”",
+    "MISSION": {
+      "TITLE": "Why I’m building this",
+      "P1": "I’m hard of hearing and I love gaming. The first time I set up my PC audio exactly according to my audiogram, the acoustic fog lifted: I heard details I had been missing for years.",
+      "P2": "Getting there meant tables, formulas and editing config files by hand. IncuSync is meant to remove that barrier, so anyone with hearing loss can have that experience without having to learn audio engineering."
+    },
+    "HOW": {
+      "TITLE": "How it works",
+      "STEP_1": {
+        "TITLE": "Enter hearing thresholds",
+        "TEXT": "Enter the values from your hearing test per frequency and ear, as numbers or by dragging the curve in the audiogram."
+      },
+      "STEP_2": {
+        "TITLE": "Calculate the boost",
+        "TEXT": "From each threshold, IncuSync calculates the required boost using the POGO formula, plus a pre-amp that prevents clipping."
+      },
+      "STEP_3": {
+        "TITLE": "Export the file",
+        "TEXT": "One click creates the config.txt for Equalizer APO, separately for the left and right ear."
+      },
+      "SHOT_ALT": "The IncuSync input device: hearing thresholds from 125 Hz to 8 kHz and the audiogram curve drawn from them."
+    },
+    "HIGHLIGHTS_TITLE": "Technical highlights",
+    "HIGHLIGHTS": {
+      "PRACTICE": {
+        "TITLE": "Field test with my own audiogram",
+        "TEXT": "IncuSync first exported a chain of parametric (PK) filters. When I tested it in Equalizer APO with my own audiogram, about 6 dB were missing at 6 kHz: 24 instead of 30. PK filters are bell curves, so the boost sagged between the points. I switched to GraphicEQ: the curve runs straight through the calculated points. An end point one octave above the last value keeps it from running flat up to 20 kHz."
+      },
+      "POGO": {
+        "TITLE": "POGO formula and safe headroom",
+        "TEXT": "The boost follows the established POGO fitting formula: half the hearing threshold, reduced by 5 to 10 dB in the bass. Each band stops at 30 dB; beyond that, headphones would distort, and a hearing aid is the better choice. To keep the boost from clipping digitally, a shared pre-amp lowers everything by the highest gain plus 1 dB, rounded down. From 20 dB of boost on, the file also gets a volume warning."
+      },
+      "PURE": {
+        "TITLE": "Pure functions, test-driven",
+        "TEXT": "Calculating and formatting are kept apart: POGO, the pre-amp and the equalizer file generator are pure functions without state and without inject(). I wrote them test-first with Vitest, and the tests run without TestBed. The service only holds the values as signals and combines the functions via computed()."
+      },
+      "STUDIO": {
+        "TITLE": "UI styled like studio hardware",
+        "TEXT": "I designed the interface in Figma as a dark UI in the style of studio hardware: brushed aluminium, screws, LED-like displays. The colours follow audiometry, blue tones for the left ear and red for the right. The audiogram is an SVG drawn by medical convention, with 0 dB at the top and hearing loss going down. Input fields and curve share the same signals: a new number moves the point in the graph immediately, and vice versa."
+      }
+    },
+    "STATUS": {
+      "TITLE": "Status and next steps",
+      "DONE_TITLE": "Done",
+      "DONE": [
+        "Input for both ears as numbers or by curve",
+        "Calculation with POGO and pre-amp",
+        "Export as config.txt for Equalizer APO",
+        "Volume warning"
+      ],
+      "NEXT_TITLE": "Up next",
+      "NEXT": [
+        "A/B comparison in the browser with the Web Audio API",
+        "FAQ based on the questions from the field test",
+        "Headphone correction using AutoEQ measurements"
+      ],
+      "NOTE": "The preview currently works on desktop only.",
+      "SHOT_ALT": "The four features of IncuSync: audiogram input, left and right ear, A/B comparison and export."
+    },
+    "LEARNED": {
+      "TITLE": "What I learned",
+      "TEXT": "Formulas from the literature are a starting point, not a result. Only testing with real data showed where theory and reality diverge. Since then, I write every decision and its reason into the roadmap, including the ones I overturn later."
+    },
+    "DISCLAIMER": "IncuSync is not a medical device and does not replace a hearing aid fitting. It is an independent project with no affiliation to the developers of Equalizer APO."
+  },
   "TESTIMONIALS": {
-    "TITLE": "Voices Along the Way",
-    "SUBTITLE": "How my teammates have experienced working together with me on our shared projects.",
+    "TITLE": "Colleagues and friends along the way",
+    "SUBTITLE": "Good software is built by teams",
     "ITEMS": {
       "1": {
-        "TEXT": "Timo was the structural backbone of our project. From day one, he set up a clean architecture and global styling, which made working together as a team incredibly smooth. He works in an extremely structured way and masters even difficult technical challenges with ease.",
+        "TEXT": "Timo was the structural backbone of our project. From day one, he set up a clean architecture and global styling, which made teamwork run smoothly. He solves even difficult technical problems in a structured, confident way.",
         "AUTHOR": "Jermaine Jérôme Bärwolf",
         "ROLE": "Fullstack Developer"
       },
       "2": {
-        "TEXT": "Timo is an absolute must-have for any CSS-heavy project. He has a sharp, logical mind and is always there when the team gets stuck. From the very beginning, he contributed brilliant ideas and implemented them flawlessly. His technical expertise and proactive attitude are outstanding.",
+        "TEXT": "Anyone with a CSS-heavy project should have Timo on the team. He thinks sharply and logically and is always there when the team gets stuck. He contributed his ideas from the start and implemented them cleanly. He is technically strong and takes initiative.",
         "AUTHOR": "Kevin Reinhold Triebe",
         "ROLE": "Frontend Developer"
       },
       "3": {
-        "TEXT": "Timo is a very competent and organised colleague who also convinces as a team leader. He has enormous expertise, especially in CSS, and works very meticulously and attentively. Timo is a great colleague who enriches every team.",
+        "TEXT": "Timo is competent, organised and also convinced us as a team leader. He keeps track of the big picture and makes sure everyone knows what they are working on. He is especially skilled in CSS and works meticulously and attentively. A colleague who enriches any team.",
         "AUTHOR": "Magdalena Laurisch",
         "ROLE": "Developer & Teammate"
       }
     }
   },
   "CONTACT": {
-    "TITLE": "Send a message!",
+    "TITLE": "Write to me!",
+    "SUBTITLE": "Whether job, project or feedback",
     "FORM": {
       "FIRST_NAME": "First name",
       "LAST_NAME": "Last name",

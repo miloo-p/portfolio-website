@@ -2,72 +2,357 @@
 
 .testemonials {
   position: relative;
-  margin-top: -2px;
-  padding-block: 8rem;
-  background: var(--neutral-900);
-  z-index: 1;
-  color: var(--neutral-200);
+  z-index: 11;
+  padding-block: var(--section-space);
+  overflow-x: clip;
+  clip-path: inset(0 0 -100vh 0);
+  color: mixin.tone(var(--text-color-light), var(--text-color-dark));
+  background-color: var(--page-surface);
+
+  &__clouds {
+    --clouds-width: 2200px;
+    position: absolute;
+    top: 0;
+    left: calc(50% - var(--clouds-width) / 2);
+    width: var(--clouds-width);
+    height: 38rem;
+    background: url('/assets/images/redesign/clouds.webp') center top / 100% auto no-repeat;
+    filter: grayscale(1);
+    mask-image:
+      linear-gradient(to bottom, transparent 4rem, #000 14rem, #000 55%, transparent 95%),
+      linear-gradient(to right, transparent, #000 18%, #000 82%, transparent);
+    mask-composite: intersect;
+    pointer-events: none;
+
+    @include mixin.respond-to(md) {
+      --clouds-width: 1200px;
+    }
+  }
 
   &__wrapper {
-    @include mixin.flexbox(column, center, center, 5rem);
+    position: relative;
+    @include mixin.flexbox(column, flex-start, center, 9.25rem);
     @include mixin.global_content_wrapper();
+    container-type: inline-size;
+
+    @include mixin.respond-to(lg) {
+      gap: 4rem;
+    }
   }
 
   &__header {
-    @include mixin.flexbox(column, center, center, 1.5rem);
     text-align: center;
-    max-width: 80rem;
+
+    h2,
+    .subtitle {
+      margin: 0;
+    }
   }
 
-  &__grid {
-    @include mixin.flexbox(row, center, center, 4rem);
-    width: 100%;
-    margin-top: calc(var(--space-4xl) * 2);
+  &__scene {
+    font-size: min(1rem, 100cqw / 70.625);
+    position: relative;
+    flex-shrink: 0;
+    width: 70.625em;
+    height: 73em;
+    margin-bottom: 3.125em;
+    --rise-from: 13.75em;
+    --rise-to: -10em;
+  }
 
-    @include mixin.respond-to(lg) {
-      flex-direction: column;
-      gap: 12rem;
+  &__flight {
+    position: absolute;
+    inset: 0;
+  }
+
+  &__swing {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    transform-origin: var(--paw);
+
+    &:nth-child(1) {
+      --paw: 34.25em 47.625em;
+      --swing: 1.8deg;
+      --swing-duration: 11s;
     }
 
-    &__item {
-      @include mixin.flexbox(column, center, center, 0);
-      background-color: var(--neutral-200);
-      width: 22rem;
+    &:nth-child(2) {
+      --paw: 36.5em 46em;
+      --swing: 1.2deg;
+      --swing-duration: 13s;
+    }
 
-      text-align: center;
-      color: var(--neutral-900);
+    &:nth-child(3) {
+      --paw: 39em 46.75em;
+      --swing: 1.8deg;
+      --swing-duration: 9.5s;
+    }
+  }
 
-      border-radius: 8rem;
-      padding: var(--space-2xl);
+  &__string {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 68.75em;
+    color: var(--neutral-900);
+  }
 
-      @include mixin.respond-to(sm) {
-        width: 300px;
-      }
+  &__balloon {
+    position: absolute;
+    width: 22.4em;
+    pointer-events: auto;
+  }
 
-      &__quote {
-        @include mixin.flexbox(column, center, center, 1rem);
-        position: relative;
-        z-index: 1;
-      }
+  &__swing:nth-child(1) &__balloon {
+    left: 0;
+    top: 4.625em;
+    height: 25.125em;
+  }
 
-      &__author {
-        font-weight: 800;
-      }
+  &__swing:nth-child(2) &__balloon {
+    left: 24.5em;
+    top: 0;
+    height: 24.5em;
+  }
 
-      &__zipfel {
-        position: absolute;
-        inset: auto;
-        bottom: calc(anchor(top) - 8rem);
-        left: anchor(left);
-        z-index: 0;
+  &__swing:nth-child(3) &__balloon {
+    left: 48em;
+    top: 4em;
+    height: 25.375em;
+  }
 
-        color: var(--neutral-200);
-      }
+  &__card {
+    @include mixin.flexbox(column, center, center, 1em);
+    height: 100%;
+    margin: 0;
+    padding: 2em 2.25em;
+    text-align: center;
+    font-size: max(0.75rem, 0.875em);
+    line-height: 1.8;
+    color: var(--neutral-100);
+    background-color: var(--secondary-900);
+    border-radius: 46% 44% 40% 42% / 36% 38% 30% 32%;
 
-      &__cite {
-        color: var(--primary-500);
-        margin: 0 auto;
-      }
+    p {
+      margin: 0;
+    }
+  }
+
+  &__swing:nth-child(2) &__card {
+    border-radius: 44% 46% 42% 40% / 38% 36% 32% 30%;
+  }
+
+  &__swing:nth-child(3) &__card {
+    border-radius: 45% 43% 41% 44% / 37% 37% 31% 29%;
+  }
+
+  &__cite {
+    flex-shrink: 0;
+    color: var(--primary-500);
+  }
+
+  &__author {
+    font-style: normal;
+    font-weight: 800;
+  }
+
+  &__bear {
+    position: absolute;
+    z-index: 1;
+    left: 33em;
+    top: 45.9em;
+    width: 6.875em;
+    height: auto;
+  }
+
+  &__ground {
+    position: absolute;
+    left: calc(36.45em - 22em);
+    top: calc(71.6em - 2.5em);
+    width: 44em;
+    height: 7em;
+    color: var(--neutral-900);
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  &__ground-lines {
+    stroke-width: 1.5;
+    opacity: 0.3;
+  }
+
+  &__grass {
+    stroke-width: 1.6;
+    opacity: 0.65;
+  }
+
+  &__shadow {
+    position: absolute;
+    left: 31.95em;
+    top: 71em;
+    width: 9em;
+    height: 1.25em;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, hsl(0 0% 0% / 0.45), transparent);
+  }
+
+  @include mixin.respond-to(lg) {
+    &__scene {
+      font-size: 1rem;
+      margin-bottom: 0;
+      display: grid;
+      justify-items: center;
+      width: 100%;
+      height: auto;
+      --rise-from: 0em;
+      --rise-to: -6em;
+    }
+
+    &__flight {
+      position: relative;
+      inset: auto;
+      @include mixin.flexbox(column, flex-start, center, 2rem);
+      width: 100%;
+    }
+
+    &__swing {
+      position: static;
+      display: contents;
+    }
+
+    &__string {
+      display: none;
+    }
+
+    &__swing:nth-child(n) &__balloon {
+      position: relative;
+      inset: auto;
+      width: min(26rem, 100%);
+      height: auto;
+    }
+
+    &__swing:nth-child(2) &__balloon::before,
+    &__swing:nth-child(3) &__balloon::before,
+    &__swing:nth-child(3) &__balloon::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      translate: -50% 0;
+      width: 3rem;
+      height: 2rem;
+      background-color: var(--neutral-900);
+      mask: var(--strings) center / 100% 100% no-repeat;
+    }
+
+    &__swing:nth-child(2) &__balloon::before {
+      bottom: 100%;
+      --strings: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 32' preserveAspectRatio='none'%3E%3Cpath d='M24 0C17 10 31 22 24 32' stroke='%23000' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+    }
+
+    &__swing:nth-child(3) &__balloon::before {
+      bottom: 100%;
+      --strings: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 32' preserveAspectRatio='none'%3E%3Cpath d='M18 0C12 10 25 22 18 32M30 0C36 10 23 22 30 32' stroke='%23000' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+    }
+
+    &__swing:nth-child(3) &__balloon::after {
+      top: 100%;
+      height: 7rem;
+      --strings: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 112' preserveAspectRatio='none'%3E%3Cpath d='M8 0C2 40 26 66 24 112M24 0C16 38 33 72 24 112M40 0C47 36 20 70 24 112' stroke='%23000' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+    }
+
+    &__swing:nth-child(n) &__card {
+      padding: 4rem clamp(2rem, 13%, 3.5rem) 4.5rem;
+      font-size: var(--fs-body-small);
+      border-radius: 50% 50% 46% 46% / min(56%, 11rem) min(56%, 11rem) min(44%, 8.5rem) min(44%, 8.5rem);
+    }
+
+    &__bear {
+      position: relative;
+      left: auto;
+      top: auto;
+      width: 5rem;
+      margin-top: 5rem;
+    }
+
+    &__ground,
+    &__shadow {
+      position: relative;
+      grid-area: 2 / 1;
+      left: auto;
+      top: auto;
+    }
+
+    &__ground {
+      width: min(30rem, 100%);
+      height: auto;
+      margin-top: -0.5rem;
+    }
+
+    &__shadow {
+      align-self: start;
+      width: 6.5rem;
+      height: 1rem;
+      margin-top: -0.25rem;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .testemonials__swing {
+    animation: balloon-swing var(--swing-duration) ease-in-out infinite alternate;
+    animation-delay: calc(var(--i, 0) * -3.7s);
+
+    &:has(.testemonials__card:hover) {
+      animation-play-state: paused;
+    }
+  }
+
+  .testemonials__bear {
+    transform-origin: 50% 0;
+    animation: bear-dangle 7s ease-in-out infinite alternate;
+  }
+
+  .testemonials__shadow {
+    animation: shadow-breath 7s ease-in-out infinite alternate;
+  }
+
+  @supports (animation-timeline: view()) {
+    .testemonials {
+      view-timeline: --testimonials;
+    }
+
+    .testemonials__scene {
+      view-timeline: --balloons;
+    }
+
+    .testemonials__clouds {
+      animation: clouds-drift linear both;
+      animation-timeline: --testimonials;
+      animation-range: entry 0% exit 50%;
+    }
+
+    .testemonials__flight {
+      animation: balloon-rise linear both;
+      animation-timeline: --balloons;
+      animation-range: exit 10% exit 70%;
+    }
+
+    .testemonials__shadow {
+      animation:
+        shadow-shrink linear both,
+        shadow-breath 7s ease-in-out infinite alternate;
+      animation-timeline: --balloons, auto;
+      animation-range:
+        exit 10% exit 70%,
+        normal;
+    }
+
+    .testemonials__ground {
+      animation: ground-fade linear both;
+      animation-timeline: --balloons;
+      animation-range: exit 20% exit 60%;
     }
   }
 }

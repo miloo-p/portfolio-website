@@ -3,8 +3,8 @@
 .header__navigation {
   width: fit-content;
   margin: 2rem auto;
-  padding: 8px;
-  border-radius: 8px;
+  padding: 0.5rem;
+  border-radius: 0.5rem;
   isolation: isolate;
   anchor-name: --hovered-link;
 
@@ -12,15 +12,19 @@
     anchor-name: --hovered-link;
   }
 
+  &:not(:has(a:hover)) li:has(> a.is-active) {
+    anchor-name: --hovered-link;
+  }
+
   &::before,
   &::after {
     content: '';
     position: absolute;
-    top: calc(anchor(bottom) - 15px);
+    top: calc(anchor(bottom) - 1rem);
     left: calc(anchor(left) + 1rem);
     right: calc(anchor(right) + 1rem);
-    bottom: calc(anchor(bottom) + 11px);
-    border-radius: 10px;
+    bottom: calc(anchor(bottom) + 0.75rem);
+    border-radius: 0.625rem;
     max-width: 30rem;
     position-anchor: --hovered-link;
     transition: 1100ms
@@ -41,24 +45,39 @@
       );
   }
 
+  &::before,
+  &::after {
+    opacity: 0;
+  }
+
+  &:has(a:hover)::before,
+  &:has(a:hover)::after,
+  &:has(a.is-active)::before,
+  &:has(a.is-active)::after {
+    opacity: 1;
+  }
+
   &::before {
     z-index: -1;
-    background: var(--bg-light);
+    background: var(--bg-dark);
     backdrop-filter: blur(50px);
   }
   &::after {
     z-index: -2;
-    background-color: var(--bg-light);
+    background-color: var(--bg-dark);
   }
-  &.is-resizing {
+
+  @include mixin.respond-to(xl) {
     &::before,
     &::after {
-      transition: none;
+      background-color: var(--bg-light);
     }
   }
 
   &:has(a:hover)::before,
-  &:has(a:hover)::after {
+  &:has(a:hover)::after,
+  &:has(a.is-active)::before,
+  &:has(a.is-active)::after {
     top: anchor(top);
     left: anchor(left);
     right: anchor(right);
@@ -70,21 +89,25 @@
   }
 
   &:has(li:first-of-type a:hover)::before,
-  &:has(li:first-of-type a:hover)::after {
+  &:has(li:first-of-type a:hover)::after,
+  &:not(:has(a:hover)):has(li:first-of-type a.is-active)::before,
+  &:not(:has(a:hover)):has(li:first-of-type a.is-active)::after {
     @supports (corner-shape: squircle) {
-      border-radius: 32px 50% 50% 32px;
+      border-radius: 2rem 50% 50% 2rem;
     }
   }
 
   &:has(li:last-of-type a:hover)::before,
-  &:has(li:last-of-type a:hover)::after {
+  &:has(li:last-of-type a:hover)::after,
+  &:not(:has(a:hover)):has(li:last-of-type a.is-active)::before,
+  &:not(:has(a:hover)):has(li:last-of-type a.is-active)::after {
     @supports (corner-shape: squircle) {
-      border-radius: 50% 32px 32px 50%;
+      border-radius: 50% 2rem 2rem 50%;
     }
   }
 
   @supports (corner-shape: squircle) {
-    border-radius: 24px;
+    border-radius: 1.5rem;
     corner-shape: squircle;
   }
 
@@ -107,11 +130,13 @@
   a {
     display: block;
     text-decoration: none;
-    padding: 1rem;
-    color: var(--text-color-light);
-    font-weight: var(--fw-bold);
+    padding: 0.5rem 1rem;
+    color: var(--text-color-dark);
 
     @include mixin.respond-to(xl) {
+      padding: 1rem;
+      color: var(--text-color-light);
+      font-weight: var(--fw-bold);
       font-size: var(--fs-h3);
       text-align: center;
     }
@@ -123,6 +148,18 @@
   }
 
   a:hover {
-    color: var(--text-color-dark);
+    color: var(--text-color-light);
+
+    @include mixin.respond-to(xl) {
+      color: var(--text-color-dark);
+    }
+  }
+
+  &:not(:has(a:hover)) a.is-active {
+    color: var(--text-color-light);
+
+    @include mixin.respond-to(xl) {
+      color: var(--text-color-dark);
+    }
   }
 }
