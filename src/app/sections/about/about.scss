@@ -4,6 +4,10 @@
 .about__container {
   padding-block: 8rem;
   overflow-x: hidden;
+
+  @include mixin.respond-to(md) {
+    padding-block: 5rem;
+  }
   background:
     linear-gradient(to bottom, hsl(from var(--bg-light) h s l / 0) 0, var(--bg-light) 24rem),
     var(--bg-light) url('/assets/images/redesign/topo-lines.svg') center -62.5rem / 2560px auto no-repeat;
@@ -26,6 +30,12 @@
 .about__visuals {
   @include mixin.grid(1fr 1fr, start, 3rem);
   margin-top: 1.5rem;
+
+  // Tablet: Herz und Gehirn untereinander, jede Komposition in ihrer Desktop-Breite
+  @include mixin.respond-to(lg) {
+    grid-template-columns: minmax(0, 33rem);
+    justify-content: center;
+  }
 }
 
 .about__visual {
@@ -54,6 +64,26 @@
     right: 0;
     width: 23rem;
   }
+
+  // Handy: Bild und Editor im Fluss, der Editor überlappt das Bild von unten
+  @include mixin.respond-to(md) {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+
+    &__heart,
+    &__brain {
+      position: relative;
+      top: auto;
+      left: auto;
+      right: auto;
+      width: min(18rem, 75%);
+    }
+
+    &__brain {
+      align-self: flex-end;
+    }
+  }
 }
 
 .about__text {
@@ -61,6 +91,12 @@
   margin-top: 5rem;
   font-size: var(--fs-body-medium);
   line-height: 1.72;
+
+  @include mixin.respond-to(md) {
+    grid-template-columns: 1fr;
+    gap: 1.875rem;
+    margin-top: 3rem;
+  }
 
   p {
     margin: 0;
@@ -74,6 +110,12 @@
 .about__iconbar {
   @include mixin.flexbox(row, space-between, center, 2rem);
   margin-top: 7rem;
+
+  @include mixin.respond-to(md) {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-top: 4rem;
+  }
 
   &__info {
     @include mixin.flexbox(row, flex-start, center, 1rem);
@@ -106,6 +148,15 @@
   box-shadow: -15px 15px 16px rgba(0, 0, 0, 0.4);
   transform: perspective(1000px) rotateY(15deg) rotateX(-5deg);
   animation: code-editor-float 10s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
+
+  @include mixin.respond-to(md) {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 100%;
+    height: auto;
+    margin-top: -5rem;
+  }
 
   &__top-bar {
     position: relative;
@@ -184,6 +235,13 @@
     transform: perspective(1000px) rotateY(-15deg);
     animation-duration: 8s;
     animation-delay: -3s;
+
+    @include mixin.respond-to(md) {
+      top: auto;
+      left: auto;
+      width: 100%;
+      height: auto;
+    }
   }
 }
 
