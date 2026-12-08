@@ -21,7 +21,7 @@ export class TranslatedTitleStrategy extends TitleStrategy {
   private subscription?: Subscription;
 
   /** Title of the landing page and fallback for routes without a title. */
-  private readonly defaultTitle = 'Timo Böning – Frontend Developer | Portfolio';
+  private readonly defaultTitle = 'Timo Böning – Fullstack Developer | Portfolio';
   /** Main domain used for canonical URLs (www redirects here). */
   private readonly siteUrl = 'https://timo-boening.de';
 
