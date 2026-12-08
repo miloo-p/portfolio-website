@@ -25,7 +25,7 @@
     left: calc(50% - var(--clouds-width) / 2);
     width: var(--clouds-width);
     height: 38rem;
-    background: url('/assets/images/redesign/clouds.png') center top / 100% auto no-repeat;
+    background: url('/assets/images/redesign/clouds.webp') center top / 100% auto no-repeat;
     // neutrales Grau wie im Design
     filter: grayscale(1);
     // oben/unten weich (die ersten 4rem bleiben leer, so weit driften die Wolken über die Sektion),
