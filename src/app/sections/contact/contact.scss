@@ -47,13 +47,6 @@
   }
 }
 
-@keyframes contact-rise {
-  from {
-    opacity: 0;
-    translate: 0 6rem;
-  }
-}
-
 .contact__container {
   position: relative;
   max-width: 58.625rem;
@@ -240,25 +233,6 @@
   &:hover {
     opacity: 0.8;
     text-decoration: underline;
-  }
-}
-
-@keyframes wiggle {
-  0%,
-  100% {
-    transform: translateX(0);
-  }
-  20% {
-    transform: translateX(-0.25rem);
-  }
-  40% {
-    transform: translateX(0.25rem);
-  }
-  60% {
-    transform: translateX(-0.125rem);
-  }
-  80% {
-    transform: translateX(0.125rem);
   }
 }
 

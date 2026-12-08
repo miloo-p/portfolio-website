@@ -154,15 +154,6 @@
   }
 }
 
-@keyframes code-editor-float {
-  from {
-    translate: -0.3rem 0;
-  }
-  to {
-    translate: 0 -0.7rem;
-  }
-}
-
 .code-editor {
   position: absolute;
   top: 16rem;
