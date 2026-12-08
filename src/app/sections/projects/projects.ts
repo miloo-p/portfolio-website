@@ -82,6 +82,14 @@ export class Projects implements OnDestroy {
       liveUrl: 'https://coderr.timo-boening.de/',
       gitUrl: 'https://github.com/miloo-p/coderr.git',
     },
+    {
+      name: 'PROJECTS.ITEMS.VIDEOFLIX.NAME',
+      iconUrl: 'assets/images/project-thumbnails/project_videoflix.webp',
+      description: 'PROJECTS.ITEMS.VIDEOFLIX.DESCRIPTION',
+      techStack: ['Django', 'Docker', 'PostgreSQL'],
+      liveUrl: '',
+      gitUrl: 'https://github.com/miloo-p/videoflix-api',
+    },
     /*     {
       name: 'PROJECTS.ITEMS.POKEDEX.NAME',
       iconUrl: 'assets/images/project-thumbnails/project_pokedex.webp',
