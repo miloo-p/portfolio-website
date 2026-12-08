@@ -7,7 +7,6 @@
     </div>
 
     <div class="testemonials__scene">
-      <!-- Parallax per translate an der Gruppe; jede Schwinge (Faden + Ballon) pendelt um die Bärenpfote -->
       <div class="testemonials__flight">
         @for (testemonial of myTestemonials; track $index; let i = $index) {
           <div class="testemonials__swing" [style.--i]="i">
@@ -55,7 +54,6 @@
         <img class="testemonials__bear" src="assets/images/bear.svg" alt="" loading="lazy" />
       </div>
 
-      <!-- angedeuteter Boden: drei versetzte Linien und ein paar Grasbüschel geben Tiefe -->
       <svg
         class="testemonials__ground"
         viewBox="0 0 704 112"

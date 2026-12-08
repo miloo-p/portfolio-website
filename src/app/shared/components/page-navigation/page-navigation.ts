@@ -38,7 +38,6 @@ export class PageNavigation {
   @Output() linkClicked = new EventEmitter<void>();
 
   constructor() {
-    // der Header bleibt über alle Routen bestehen: nach jeder Navigation die Sektionen neu beobachten
     inject(Router)
       .events.pipe(
         filter((event) => event instanceof NavigationEnd),
@@ -66,7 +65,6 @@ export class PageNavigation {
           }
         }
       },
-      // wie in den Projekten: ein 0px-Band rundet bei krummen Fensterhöhen auf eine negative Höhe
       { rootMargin: '-49% 0px -49% 0px' },
     );
     for (const id of SECTION_IDS) {

@@ -27,7 +27,6 @@ export class Woodscene implements OnDestroy {
    * duration in s. `front` ones sit in front of the front tree row.
    */
   protected readonly fireflies = Array.from({ length: 48 }, (_, i) => {
-    // fester Seed: gleiche Verteilung bei jedem Laden, aber ohne Handliste
     const rnd = (n: number) => {
       const v = Math.sin((i + 1) * 12.9898 + n * 78.233) * 43758.5453;
       return v - Math.floor(v);
@@ -46,9 +45,7 @@ export class Woodscene implements OnDestroy {
 
   constructor() {
     afterNextRender(() => {
-      // Sobald die Waldszene die untere Hälfte des Viewports füllt, färbt sich die Seite grün (siehe --page-bg)
       this.observer = new IntersectionObserver(
-        // bei schnellem Scrollen kommen mehrere Einträge auf einmal: der letzte ist der aktuelle
         (entries) =>
           document.documentElement.classList.toggle(
             'is-footer-in-view',

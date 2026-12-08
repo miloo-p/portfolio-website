@@ -44,7 +44,6 @@ export class Projects implements OnDestroy {
   constructor() {
     afterNextRender(() => {
       this.observer = new IntersectionObserver(
-        // bei schnellem Scrollen kommen mehrere Einträge auf einmal: der letzte ist der aktuelle
         (entries) =>
           document.documentElement.classList.toggle(
             'is-projects-in-view',

@@ -4,11 +4,9 @@
   display: block;
 }
 
-// zieht den Topo-Hintergrund unter den durchsichtigen Header
 .hero {
   margin-top: -9rem;
   padding-block: 10rem var(--section-space);
-  // die Topo-Linien selbst liegen im Wrapper .topo der Landing Page
   background: linear-gradient(to bottom, var(--bg-light) 3rem, hsl(from var(--bg-light) h s l / 0) 10rem);
 
   @include mixin.respond-to(xl) {
@@ -20,21 +18,18 @@
 .hero__card {
   @include mixin.global_content_wrapper();
   position: relative;
-  // schmaler als der Viewport, damit die Karte auch auf kleinen Screens als Karte erkennbar bleibt
   width: calc(100% - 2 * clamp(1rem, 4vw, 3rem));
   max-width: calc(var(--container-content-md) - 6rem);
   min-height: 47rem;
   padding: 2rem 2rem 1.5rem;
   overflow: hidden;
   border-radius: var(--radius-lg);
-  // Milchglas: die Topo-Linien dahinter schimmern verschwommen durch
   border: 1px solid hsl(0 0% 100% / 0.6);
   box-shadow:
     inset 0 1px 0 hsl(0 0% 100% / 0.8),
     0 8px 32px hsl(from var(--neutral-900) h s l / 0.1);
   background:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.08'/%3E%3C/svg%3E"),
-    // Lichtkante oben links
     linear-gradient(135deg, hsl(0 0% 100% / 0.55), hsl(0 0% 100% / 0) 40%),
     radial-gradient(
       circle at 78% 62%,
@@ -42,10 +37,8 @@
       hsl(from var(--primary-500) h s l / 0) 40%
     ),
     hsl(from var(--tinted-gray-200) h s l / 0.3);
-  // wenig Blur, damit die feinen Linien sichtbar bleiben und nicht zu Fläche verschwimmen
   backdrop-filter: blur(0.25rem) saturate(1.4);
 
-  // Tablet und Handy: alles untereinander, Foto unten bündig
   @include mixin.respond-to(lg) {
     display: flex;
     flex-direction: column;
@@ -65,9 +58,8 @@
   white-space: nowrap;
   color: var(--neutral-900);
 
-  // zweizeilig „TIMO / BÖNING“, damit der Name groß bleibt
   @include mixin.respond-to(sm) {
-    font-size: calc(27vw - 1.25rem); // „BÖNING“ ist ca. 3.5 × so breit wie hoch
+    font-size: calc(27vw - 1.25rem);
     line-height: 0.9;
     white-space: normal;
   }
@@ -118,7 +110,6 @@
   }
 }
 
-// liegt über dem Titel, unten von der Karte angeschnitten
 .hero__portrait {
   position: absolute;
   right: 1.75rem;
@@ -127,7 +118,6 @@
   width: 31rem;
   pointer-events: none;
 
-  // kleine Desktops: kleiner, damit es den Untertitel nicht verdeckt
   @include mixin.respond-to(xl) {
     width: 40%;
     bottom: -8rem;

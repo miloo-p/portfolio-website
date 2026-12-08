@@ -10,7 +10,6 @@ export const routes: Routes = [
   { path: '', component: LandingPage },
   {
     path: 'projects/incusync',
-    // lazy: die Fallstudie soll das Haupt-Bundle nicht vergrößern
     loadComponent: () =>
       import('./pages/project-detail/project-detail').then((m) => m.ProjectDetail),
     title: 'PROJECT_DETAIL.TITLE',

@@ -1,6 +1,5 @@
 @use 'variables' as *;
 
-// gleiche Rechnung wie der SVG-Filter #woodscene-grain im Wald (sRGB, Alpha fest 0.09), damit keine Kante entsteht
 $grain-ground: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 0 .09'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 
 @mixin global_content_wrapper() {
@@ -72,7 +71,6 @@ $grain-ground: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'
   }
 }
 
-// Farbe folgt dem Abdunkeln der Seite (--page-dark, Projekte-Sektion): $dark auf hellem Grund, $light auf dunklem
 @function tone($light, $dark) {
   @return color-mix(in srgb, $light calc(var(--page-dark) * 100%), $dark);
 }
