@@ -3,6 +3,10 @@
 .skills {
   padding-block: 11rem;
   overflow-x: clip;
+
+  @include mixin.respond-to(md) {
+    padding-block: 6rem;
+  }
   background-color: var(--page-surface);
   color: mixin.tone(var(--text-color-light), var(--text-color-dark));
 
@@ -14,6 +18,10 @@
   &__header {
     text-align: right;
 
+    @include mixin.respond-to(lg) {
+      text-align: center;
+    }
+
     h2,
     .subtitle {
       margin: 0;
@@ -23,6 +31,14 @@
   &__stage {
     @include mixin.flexbox(row, space-between, flex-end, 0);
     margin-top: 8rem;
+
+    // Tablet und Handy: Stapel oben, Icons darunter
+    @include mixin.respond-to(lg) {
+      flex-direction: column;
+      align-items: center;
+      gap: 4rem;
+      margin-top: 4rem;
+    }
   }
 
   // ragt links über die Content-Kante hinaus
@@ -31,6 +47,18 @@
     flex-shrink: 0;
     width: 38rem;
     margin-left: -10rem;
+    // der Bär rechnet in cqw, damit er beim Verkleinern auf den Stämmen stehen bleibt
+    container-type: inline-size;
+
+    @include mixin.respond-to(xl) {
+      width: 30rem;
+      margin-left: -8rem;
+    }
+
+    @include mixin.respond-to(lg) {
+      width: min(30rem, 100%);
+      margin-left: 0;
+    }
   }
 
   &__logs {
@@ -42,9 +70,10 @@
   &__bear {
     position: absolute;
     // wie im Design: vor dem Stapel, Füße auf den vorderen Stämmen (Mitte ~66 % der Breite, Füße ~58 % der Höhe)
-    left: 19.2rem;
-    bottom: 10.6rem;
-    width: 12rem;
+    // Werte = Desktop-Maße (19.2 / 10.6 / 12rem) geteilt durch die Stapelbreite 38rem
+    left: 50.5cqw;
+    bottom: 27.9cqw;
+    width: 31.6cqw;
     height: auto;
     color: var(--neutral-900);
     filter: drop-shadow(0 0.4rem 0.35rem hsl(0 0% 0% / 0.35));
@@ -65,6 +94,22 @@
     }
     > :nth-child(18) {
       grid-column-start: 3;
+    }
+
+    @include mixin.respond-to(xl) {
+      grid-template-columns: repeat(7, 4.75rem);
+    }
+
+    // Handy: einfach umbrechende Reihen, letzte Reihe mittig
+    @include mixin.respond-to(md) {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem 0.5rem;
+
+      > :nth-child(n) {
+        grid-column-start: auto;
+      }
     }
   }
 
