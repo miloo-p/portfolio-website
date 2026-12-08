@@ -54,6 +54,8 @@
     @include mixin.respond-to(lg) {
       width: min(30rem, 100%);
       margin-left: 0;
+      // der Bär ragt 15 % der Stapelbreite über die Box hinaus: so bleibt der volle Abstand zum Untertitel
+      margin-top: min(4.5rem, 15%);
     }
   }
 
