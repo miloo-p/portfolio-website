@@ -18,16 +18,20 @@
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: url('/assets/images/redesign/project-lines.svg') center / cover no-repeat;
+    // feste Größe wie im Hero, mittig: skaliert nicht mit dem Viewport
+    background: url('/assets/images/redesign/project-lines.svg') center / 1800px auto no-repeat;
     opacity: var(--page-dark);
-    // Linien laufen oben und unten aus, damit die Sektion keine Kante zeichnet
-    mask-image: linear-gradient(
-      to bottom,
-      transparent,
-      #000 12rem,
-      #000 calc(100% - 12rem),
-      transparent
-    );
+    // oben/unten ohne Kante; seitlich bis zum Bildrand (±900px) auslaufen, dahinter liegt derselbe dunkle Grund
+    mask-image:
+      linear-gradient(to bottom, transparent, #000 12rem, #000 calc(100% - 12rem), transparent),
+      linear-gradient(
+        to right,
+        transparent calc(50% - 900px),
+        #000 calc(50% - 650px),
+        #000 calc(50% + 650px),
+        transparent calc(50% + 900px)
+      );
+    mask-composite: intersect;
     pointer-events: none;
   }
 
