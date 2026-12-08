@@ -39,12 +39,9 @@
   },
   "PROJECTS": {
     "TITLE": "Meine persönlichen Projekte",
-    "SO_FAR": "So far ;-)",
+    "SUBTITLE": "Von der Idee bis zum Deployment",
     "LIVE_DEMO": "Demo",
     "WIP": "Currently working on",
-    "PREVIOUS": "Vorheriges Projekt",
-    "NEXT": "Nächstes Projekt",
-    "GOTO": "Zum Projekt {{name}} springen",
     "ITEMS": {
       "LIGHT_DARK": {
         "NAME": "Light & Dark",
