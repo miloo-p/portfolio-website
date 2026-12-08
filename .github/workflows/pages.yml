@@ -40,7 +40,7 @@ jobs:
       # Nur im Build-Ergebnis umschreiben, der Quellcode bleibt für die eigene Domain unverändert.
       - name: Prefix absolute asset URLs with the base href
         run: |
-          find "$DIST" -type f \( -name '*.css' -o -name '*.js' \) -exec \
+          find "$DIST" -type f \( -name '*.css' -o -name '*.js' -o -name 'index.html' \) -exec \
             sed -i -E "s#url\((['\"]?)/assets/#url(\1${BASE_HREF}assets/#g" {} +
 
       # Deep-Links wie /imprint kennt Pages nicht: 404.html lädt die App, der Router übernimmt
