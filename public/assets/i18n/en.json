@@ -105,6 +105,24 @@
       "SHOT_ALT": "The IncuSync input device: hearing thresholds from 125 Hz to 8 kHz and the audiogram curve drawn from them."
     },
     "HIGHLIGHTS_TITLE": "Technical highlights",
+    "HIGHLIGHTS": {
+      "PRACTICE": {
+        "TITLE": "Field test with my own audiogram",
+        "TEXT": "IncuSync first exported a chain of parametric (PK) filters. When I tested it in Equalizer APO with my own audiogram, about 6 dB were missing at 6 kHz: 24 instead of 30. PK filters are bell curves, so the boost sagged between the points. I switched to GraphicEQ: the curve runs straight through the calculated points. An end point one octave above the last value keeps it from running flat up to 20 kHz."
+      },
+      "POGO": {
+        "TITLE": "POGO formula and safe headroom",
+        "TEXT": "The boost follows the established POGO fitting formula: half the hearing threshold, reduced by 5 to 10 dB in the bass. Each band stops at 30 dB; beyond that, headphones would distort, and a hearing aid is the better choice. To keep the boost from clipping digitally, a shared pre-amp lowers everything by the highest gain plus 1 dB, rounded down. From 20 dB of boost on, the file also gets a volume warning."
+      },
+      "PURE": {
+        "TITLE": "Pure functions, test-driven",
+        "TEXT": "Calculating and formatting are kept apart: POGO, the pre-amp and the equalizer file generator are pure functions without state and without inject(). I wrote them test-first with Vitest, and the tests run without TestBed. The service only holds the values as signals and combines the functions via computed()."
+      },
+      "STUDIO": {
+        "TITLE": "UI styled like studio hardware",
+        "TEXT": "I designed the interface in Figma as a dark UI in the style of studio hardware: brushed aluminium, screws, LED-like displays. The colours follow audiometry, blue tones for the left ear and red for the right. The audiogram is an SVG drawn by medical convention, with 0 dB at the top and hearing loss going down. Input fields and curve share the same signals: a new number moves the point in the graph immediately, and vice versa."
+      }
+    },
     "STATUS": {
       "TITLE": "Status and next steps",
       "DONE_TITLE": "Done",

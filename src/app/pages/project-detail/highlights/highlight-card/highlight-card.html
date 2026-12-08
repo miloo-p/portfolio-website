@@ -1,0 +1,13 @@
+<article class="highlight">
+  <h3>{{ title() }}</h3>
+  <p>{{ text() }}</p>
+  @if (code()) {
+    <figure class="highlight__code">
+      @if (codeLabel()) {
+        <figcaption>{{ codeLabel() }}</figcaption>
+      }
+      <!-- tabindex: lange Zeilen scrollen waagerecht, das muss auch per Tastatur gehen -->
+      <pre tabindex="0"><code>{{ code() }}</code></pre>
+    </figure>
+  }
+</article>
