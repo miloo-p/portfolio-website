@@ -12,7 +12,6 @@ import { BtnCtaPrimary } from '../../shared/components/btn-cta-primary/btn-cta-p
 import { TranslatePipe } from '@ngx-translate/core';
 import { LegalNotes } from '../../pages/legal-notes/legal-notes';
 import { NgIf } from '@angular/common';
-import { scrollBehavior } from '../../shared/utils/motion';
 import { Reveal } from '../../shared/directives/reveal';
 
 /**
@@ -180,26 +179,6 @@ export class Contact implements OnDestroy {
       this.showErrorMessage = true;
     } finally {
       this.isSending = false;
-    }
-  }
-
-  /**
-   * Smoothly scrolls to an in-page anchor or opens an external URL in a new tab.
-   *
-   * @param url - An anchor selector starting with `#` or an absolute URL. Empty values are ignored.
-   */
-  goToLink(url: string) {
-    if (!url) {
-      return;
-    }
-
-    if (url.startsWith('#')) {
-      const targetElement = document.querySelector(url);
-      if (targetElement) {
-        targetElement.scrollIntoView({ behavior: scrollBehavior() });
-      }
-    } else {
-      window.open(url, '_blank');
     }
   }
 }
