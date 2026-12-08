@@ -6,7 +6,7 @@
   position: relative;
   // über dem Glow der Projekte-Sektion (z-index 10), unter dem Header
   z-index: 11;
-  padding-block: 9rem 4rem;
+  padding-block: 9rem 6rem;
   overflow-x: clip;
   // oben bündig abschneiden: die driftenden Wolken (clouds-drift startet bei -4rem) ragen sonst
   // über die Projekte; unten bleibt Platz für die steigenden Ballons
@@ -47,7 +47,8 @@
     position: relative;
     flex-shrink: 0;
     width: 70.625rem;
-    height: 68.75rem;
+    // 4.25rem höher als im Design: Platz für den Start am Boden
+    height: 73rem;
   }
 
   &__flight {
@@ -158,14 +159,37 @@
     height: auto;
   }
 
+  // angedeuteter Boden (1 SVG-Einheit = 1px), Schattenmitte liegt bei 352 / 40 → 36.45rem / 71.6rem
+  &__ground {
+    position: absolute;
+    left: calc(36.45rem - 22rem);
+    top: calc(71.6rem - 2.5rem);
+    width: 44rem;
+    height: 7rem;
+    color: var(--neutral-900);
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  &__ground-lines {
+    stroke-width: 1.5;
+    opacity: 0.3;
+  }
+
+  &__grass {
+    stroke-width: 1.6;
+    opacity: 0.65;
+  }
+
+  // Boden: mittig unter dem Bären; zu Beginn stehen seine Füße genau hier (balloon-rise startet bei 13.75rem)
   &__shadow {
     position: absolute;
-    left: 32rem;
-    top: 67.4rem;
-    width: 8.5rem;
+    left: 31.95rem;
+    top: 71rem;
+    width: 9rem;
     height: 1.25rem;
     border-radius: 50%;
-    background: radial-gradient(closest-side, hsl(0 0% 0% / 0.35), transparent);
+    background: radial-gradient(closest-side, hsl(0 0% 0% / 0.45), transparent);
   }
 }
 
@@ -210,7 +234,8 @@
     .testemonials__flight {
       animation: balloon-rise linear both;
       animation-timeline: --balloons;
-      animation-range: cover 10% cover 75%;
+      // exit 0 % = Unterkante (Boden) erreicht den Viewport-Boden; bis exit 10 % steht der Bär
+      animation-range: exit 10% exit 70%;
     }
 
     // Schrumpfen per scale (Scroll), Atmen per transform (Zeit)
@@ -220,8 +245,15 @@
         shadow-breath 7s ease-in-out infinite alternate;
       animation-timeline: --balloons, auto;
       animation-range:
-        cover 10% cover 75%,
+        exit 10% exit 70%,
         normal;
+    }
+
+    // der Boden bleibt zurück und verblasst, während der Bär steigt: Platz für das Kontaktformular
+    .testemonials__ground {
+      animation: ground-fade linear both;
+      animation-timeline: --balloons;
+      animation-range: exit 20% exit 60%;
     }
   }
 }
@@ -258,7 +290,7 @@
 
 @keyframes balloon-rise {
   from {
-    translate: 0 14rem;
+    translate: 0 13.75rem;
   }
 
   to {
@@ -273,8 +305,14 @@
   }
 
   to {
-    scale: 0.35;
-    opacity: 0.35;
+    scale: 0.3;
+    opacity: 0;
+  }
+}
+
+@keyframes ground-fade {
+  to {
+    opacity: 0;
   }
 }
 
