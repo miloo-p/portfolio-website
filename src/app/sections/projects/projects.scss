@@ -8,6 +8,10 @@
   position: relative;
   isolation: isolate;
   padding-block: 9rem;
+
+  @include mixin.respond-to(md) {
+    padding-block: 5rem;
+  }
   // Grund kommt von der Seite (dunkelt ab, sobald die Sektion die Mitte füllt, siehe --page-dark)
   background-color: var(--page-surface);
   color: mixin.tone(var(--text-color-light), var(--text-color-dark));
@@ -71,6 +75,12 @@
     box-shadow: 0 1.5rem 3rem -1.5rem hsl(0 0% 0% / 0.7);
     backdrop-filter: blur(6px);
     transition: border-color 0.35s ease;
+
+    // Handy: Screenshot oben, Text darunter
+    @include mixin.respond-to(md) {
+      grid-template-columns: 1fr;
+      min-height: 0;
+    }
   }
 
   &__item:nth-child(even) &__card {
@@ -79,6 +89,14 @@
     .project__media {
       order: 1;
     }
+
+    @include mixin.respond-to(md) {
+      grid-template-columns: 1fr;
+
+      .project__media {
+        order: 0;
+      }
+    }
   }
 
   // Screenshot in Schwarz-Weiß wie Hero-Foto, Wolken und Bäume; Farbe bei Hover/Fokus (Touch: immer)
@@ -86,6 +104,11 @@
     position: relative;
     overflow: hidden;
     background-color: var(--neutral-200);
+
+    // der Screenshot liegt absolut, ohne Grid-Zeile braucht die Fläche eine eigene Höhe
+    @include mixin.respond-to(md) {
+      aspect-ratio: 16 / 9;
+    }
   }
 
   &__thumb {
@@ -105,6 +128,10 @@
   &__body {
     @include mixin.flexbox(column, center, flex-start, 0);
     padding: 2.5rem 3rem;
+
+    @include mixin.respond-to(md) {
+      padding: 1.5rem 1.25rem 1.75rem;
+    }
   }
 
   &__wip {
@@ -137,7 +164,7 @@
   &__description {
     max-width: 42rem;
     margin: 1rem 0 0;
-    font-size: 0.9375rem;
+    font-size: var(--fs-body-normal);
     color: mixin.tone(var(--tinted-gray-300), var(--tinted-gray-800));
     line-height: 1.6;
   }
