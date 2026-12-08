@@ -12,6 +12,11 @@
     anchor-name: --hovered-link;
   }
 
+  // ohne Hover sitzt die Pille auf der Sektion, die gerade in der Bildmitte ist
+  &:not(:has(a:hover)) li:has(> a.is-active) {
+    anchor-name: --hovered-link;
+  }
+
   &::before,
   &::after {
     content: '';
@@ -48,7 +53,9 @@
   }
 
   &:has(a:hover)::before,
-  &:has(a:hover)::after {
+  &:has(a:hover)::after,
+  &:has(a.is-active)::before,
+  &:has(a.is-active)::after {
     opacity: 1;
   }
 
@@ -70,7 +77,9 @@
   }
 
   &:has(a:hover)::before,
-  &:has(a:hover)::after {
+  &:has(a:hover)::after,
+  &:has(a.is-active)::before,
+  &:has(a.is-active)::after {
     top: anchor(top);
     left: anchor(left);
     right: anchor(right);
@@ -82,14 +91,18 @@
   }
 
   &:has(li:first-of-type a:hover)::before,
-  &:has(li:first-of-type a:hover)::after {
+  &:has(li:first-of-type a:hover)::after,
+  &:not(:has(a:hover)):has(li:first-of-type a.is-active)::before,
+  &:not(:has(a:hover)):has(li:first-of-type a.is-active)::after {
     @supports (corner-shape: squircle) {
       border-radius: 2rem 50% 50% 2rem;
     }
   }
 
   &:has(li:last-of-type a:hover)::before,
-  &:has(li:last-of-type a:hover)::after {
+  &:has(li:last-of-type a:hover)::after,
+  &:not(:has(a:hover)):has(li:last-of-type a.is-active)::before,
+  &:not(:has(a:hover)):has(li:last-of-type a.is-active)::after {
     @supports (corner-shape: squircle) {
       border-radius: 50% 2rem 2rem 50%;
     }
@@ -137,6 +150,14 @@
   }
 
   a:hover {
+    color: var(--text-color-light);
+
+    @include mixin.respond-to(xl) {
+      color: var(--text-color-dark);
+    }
+  }
+
+  &:not(:has(a:hover)) a.is-active {
     color: var(--text-color-light);
 
     @include mixin.respond-to(xl) {
