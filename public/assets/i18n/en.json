@@ -85,8 +85,9 @@
     "SHOT_HERO_ALT": "IncuSync start page with the slogan “Bring back the details you didn’t know you lost.”",
     "MISSION": {
       "TITLE": "Why I’m building this",
-      "P1": "I’m hard of hearing and I love gaming. The first time I set up my PC audio exactly according to my audiogram, the acoustic fog lifted: I heard details I had been missing for years.",
-      "P2": "Getting there meant tables, formulas and editing config files by hand. IncuSync is meant to remove that barrier, so anyone with hearing loss can have that experience without having to learn audio engineering."
+      "P1": "I’m hard of hearing. For years I thought films, music and games simply sounded that way. Then, for the first time, I set the equalizer on my PC frequency by frequency to the audiogram from my ENT doctor, and suddenly there were details that had been missing for years. As if someone had lifted a fog I didn’t even know was there.",
+      "P2": "The setup is quite technical, which is why hardly anyone does it, even though so many people would benefit. IncuSync is meant to remove that barrier: enter your audiogram, get a finished file, without having to know what a pre-amp is.",
+      "P3": "IncuSync isn’t part of my curriculum at the Developer Akademie. It’s the first project where I’m not coding for an assignment, but for other people."
     },
     "HOW": {
       "TITLE": "How it works",
