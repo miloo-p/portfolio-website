@@ -159,15 +159,22 @@
             }
           </div>
 
+          <!-- Honeypot gegen Spam-Bots: für Menschen und Screenreader verborgen -->
+          <div class="visually-hidden" aria-hidden="true">
+            <label for="website">Website</label>
+            <input type="text" id="website" formControlName="website" tabindex="-1" autocomplete="off" />
+          </div>
+
           <div class="contact__submit">
             <app-btn-cta-primary
               [btnText]="
-                isSending
+                isSending()
                   ? ('CONTACT.FORM.SENDING' | translate)
                   : ('CONTACT.FORM.SUBMIT' | translate)
               "
               btnUrl=""
               btnType="submit"
+              [disabled]="isSending()"
             ></app-btn-cta-primary>
             <img
               class="contact__arrow"
@@ -178,19 +185,19 @@
           </div>
         </div>
 
-        @if (showSuccessMessage) {
+        @if (showSuccessMessage()) {
           <p class="contact__success" aria-hidden="true">{{ 'CONTACT.FORM.SUCCESS' | translate }}</p>
         }
-        @if (showErrorMessage) {
+        @if (showErrorMessage()) {
           <p class="contact__submit-error" aria-hidden="true">
             {{ 'CONTACT.FORM.ERROR' | translate }}
           </p>
         }
         <div class="visually-hidden" role="status">
-          @if (showSuccessMessage) {
+          @if (showSuccessMessage()) {
             {{ 'CONTACT.FORM.SUCCESS' | translate }}
           }
-          @if (showErrorMessage) {
+          @if (showErrorMessage()) {
             {{ 'CONTACT.FORM.ERROR' | translate }}
           }
         </div>
