@@ -71,3 +71,8 @@ $grain-ground: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'
     @error "Unbekannter Breakpoint: #{$size}.";
   }
 }
+
+// Farbe folgt dem Abdunkeln der Seite (--page-dark, Projekte-Sektion): $dark auf hellem Grund, $light auf dunklem
+@function tone($light, $dark) {
+  @return color-mix(in srgb, $light calc(var(--page-dark) * 100%), $dark);
+}

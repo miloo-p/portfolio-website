@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ElementRef, OnDestroy, afterNextRender, viewChild } from '@angular/core';
 import { BtnCtaPrimary } from '../../shared/components/btn-cta-primary/btn-cta-primary';
 import { BtnCtaSecondary } from '../../shared/components/btn-cta-secondary/btn-cta-secondary';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -23,7 +23,8 @@ interface Project {
 }
 
 /**
- * Projects section: all projects side by side as cards with screenshot, tech stack and links.
+ * Projects section: all projects stacked as cards with screenshot, tech stack and links.
+ * Darkens the whole page while it crosses the middle of the viewport.
  */
 @Component({
   selector: 'app-projects',
@@ -31,7 +32,31 @@ interface Project {
   templateUrl: './projects.html',
   styleUrl: './projects.scss',
 })
-export class Projects {
+export class Projects implements OnDestroy {
+  private readonly sectionEl = viewChild.required<ElementRef<HTMLElement>>('sectionEl');
+  private observer?: IntersectionObserver;
+
+  constructor() {
+    afterNextRender(() => {
+      // Linie in der Viewport-Mitte: dunkel, solange die Sektion sie schneidet (siehe --page-dark)
+      this.observer = new IntersectionObserver(
+        // bei schnellem Scrollen kommen mehrere Einträge auf einmal: der letzte ist der aktuelle
+        (entries) =>
+          document.documentElement.classList.toggle(
+            'is-projects-in-view',
+            entries.at(-1)!.isIntersecting,
+          ),
+        { rootMargin: '-50% 0px -50% 0px' },
+      );
+      this.observer.observe(this.sectionEl().nativeElement);
+    });
+  }
+
+  ngOnDestroy(): void {
+    this.observer?.disconnect();
+    document.documentElement.classList.remove('is-projects-in-view');
+  }
+
   /** The projects to showcase. */
   public myProjects: Project[] = [
     {

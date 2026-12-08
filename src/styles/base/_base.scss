@@ -11,9 +11,20 @@
   initial-value: hsl(53, 100%, 98%);
 }
 
+// 0 = hell, 1 = dunkel: die Projekte-Sektion dunkelt die Seite ab, solange sie die Mitte füllt
+// (Klasse setzt Projects). Der Header nutzt nur --page-bg und bleibt hell.
+@property --page-dark {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
 :root {
   --page-bg: var(--bg-light);
-  transition: --page-bg 0.6s ease;
+  --page-surface: color-mix(in srgb, var(--bg-dark) calc(var(--page-dark) * 100%), var(--page-bg));
+  transition:
+    --page-bg 0.6s ease,
+    --page-dark 0.6s ease;
 
   @media (prefers-reduced-motion: reduce) {
     transition: none;
@@ -21,6 +32,10 @@
 
   &.is-footer-in-view {
     --page-bg: var(--primary-500);
+  }
+
+  &.is-projects-in-view {
+    --page-dark: 1;
   }
 }
 
@@ -30,7 +45,7 @@ body {
   font-weight: var(--fw-regular);
   line-height: var(--lh-body);
   color: var(--text-color-dark);
-  background-color: var(--page-bg);
+  background-color: var(--page-surface);
 }
 
 h1,
