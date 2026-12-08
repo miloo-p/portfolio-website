@@ -8,18 +8,23 @@
   z-index: 11;
   padding-block: 9rem 4rem;
   overflow-x: clip;
-  color: var(--text-color-dark);
-  background-color: var(--bg-light);
+  // oben bündig abschneiden: die driftenden Wolken (clouds-drift startet bei -4rem) ragen sonst
+  // über die Projekte; unten bleibt Platz für die steigenden Ballons
+  clip-path: inset(0 0 -100vh 0);
+  color: mixin.tone(var(--text-color-light), var(--text-color-dark));
+  background-color: var(--page-surface);
 
   // Wolken-Foto (20 % Deckkraft schon in der PNG), driftet beim Scrollen langsamer mit
   &__clouds {
     position: absolute;
     inset: 0 0 auto;
     height: 38rem;
-    background: url('/assets/images/redesign/clouds.png') center top / max(100%, 1440px) auto no-repeat;
+    background: url('/assets/images/redesign/clouds.png') center top / max(100%, 1440px) auto
+      no-repeat;
     // neutrales Grau wie im Design, weiche Unterkante
     filter: grayscale(1);
-    mask-image: linear-gradient(to bottom, #000 55%, transparent 95%);
+    // weiche Ober- und Unterkante; die ersten 4rem bleiben leer, weil die Wolken so weit über die Sektion driften
+    mask-image: linear-gradient(to bottom, transparent 4rem, #000 14rem, #000 55%, transparent 95%);
     pointer-events: none;
   }
 
@@ -214,7 +219,9 @@
         shadow-shrink linear both,
         shadow-breath 7s ease-in-out infinite alternate;
       animation-timeline: --balloons, auto;
-      animation-range: cover 10% cover 75%, normal;
+      animation-range:
+        cover 10% cover 75%,
+        normal;
     }
   }
 }

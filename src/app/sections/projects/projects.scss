@@ -5,11 +5,31 @@
 }
 
 .project {
-  padding-block: 9rem 12rem;
-  // dunkle Topo-Linien mit Lime-Schein in der Mitte; Grundfarbe = SVG-Fläche, falls es noch lädt
-  background: var(--bg-dark) url('/assets/images/redesign/project-lines.svg') center / cover
-    no-repeat;
-  color: var(--text-color-light);
+  position: relative;
+  isolation: isolate;
+  padding-block: 9rem;
+  // Grund kommt von der Seite (dunkelt ab, sobald die Sektion die Mitte füllt, siehe --page-dark)
+  background-color: var(--page-surface);
+  color: mixin.tone(var(--text-color-light), var(--text-color-dark));
+
+  // dunkle Topo-Linien mit Lime-Schein, blenden mit dem Abdunkeln ein
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: url('/assets/images/redesign/project-lines.svg') center / cover no-repeat;
+    opacity: var(--page-dark);
+    // Linien laufen oben und unten aus, damit die Sektion keine Kante zeichnet
+    mask-image: linear-gradient(
+      to bottom,
+      transparent,
+      #000 12rem,
+      #000 calc(100% - 12rem),
+      transparent
+    );
+    pointer-events: none;
+  }
 
   &__wrapper {
     @include mixin.global_content_wrapper();
@@ -23,13 +43,13 @@
     }
 
     .subtitle {
-      color: var(--tinted-gray-400);
+      color: mixin.tone(var(--tinted-gray-400), var(--tinted-gray-600));
     }
   }
 
   &__list {
-    @include mixin.flexbox(column, flex-start, stretch, 3rem);
-    margin: 6rem 0 0;
+    @include mixin.flexbox(column, flex-start, stretch, 2.5rem);
+    margin: 4.5rem 0 0;
     padding: 0;
     list-style: none;
   }
@@ -37,8 +57,8 @@
   // Querformat: Screenshot und Text in einer Karte, Seiten wechseln von Karte zu Karte
   &__card {
     display: grid;
-    grid-template-columns: 5fr 6fr;
-    min-height: 24rem;
+    grid-template-columns: 2fr 3fr;
+    min-height: 19rem;
     // wie Navigation/Header
     border-radius: var(--radius-md);
     overflow: hidden;
@@ -50,7 +70,7 @@
   }
 
   &__item:nth-child(even) &__card {
-    grid-template-columns: 6fr 5fr;
+    grid-template-columns: 3fr 2fr;
 
     .project__media {
       order: 1;
@@ -80,7 +100,7 @@
 
   &__body {
     @include mixin.flexbox(column, center, flex-start, 0);
-    padding: 3rem 3.5rem;
+    padding: 2.5rem 3rem;
   }
 
   &__wip {
@@ -107,13 +127,14 @@
     margin: 0.5rem 0 0;
     font-family: var(--font-mono);
     font-size: var(--fs-body-small);
-    color: var(--tinted-gray-400);
+    color: mixin.tone(var(--tinted-gray-400), var(--tinted-gray-600));
   }
 
   &__description {
-    max-width: 36rem;
-    margin: 1.5rem 0 0;
-    color: var(--tinted-gray-300);
+    max-width: 42rem;
+    margin: 1rem 0 0;
+    font-size: 0.9375rem;
+    color: mixin.tone(var(--tinted-gray-300), var(--tinted-gray-800));
     line-height: 1.6;
   }
 
@@ -121,7 +142,7 @@
   &__actions {
     @include mixin.flexbox(row, flex-start, center, 0.75rem);
     flex-wrap: wrap;
-    margin-top: 2rem;
+    margin-top: 1.5rem;
     opacity: 0;
     translate: 0 0.75rem;
     transition:
