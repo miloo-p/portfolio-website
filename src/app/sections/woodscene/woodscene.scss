@@ -26,6 +26,14 @@ $grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width=
     max-width: 100%;
     height: auto;
     cursor: pointer;
+
+    // blendet auf den letzten 15rem Scrollweg aus, während der Footer mit dem kleinen Schriftzug hereinkommt;
+    // ohne Scroll-Timeline-Support bleibt er stehen
+    @supports (animation-timeline: scroll()) {
+      animation: woodscene-logo-out linear both;
+      animation-timeline: scroll(root);
+      animation-range: calc(100% - 15rem) 100%;
+    }
   }
 
   &__links {
@@ -260,6 +268,12 @@ $grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width=
   25%,
   75% {
     opacity: 0.9;
+  }
+}
+
+@keyframes woodscene-logo-out {
+  to {
+    opacity: 0;
   }
 }
 
