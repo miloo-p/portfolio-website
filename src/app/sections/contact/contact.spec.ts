@@ -52,7 +52,7 @@ describe('Contact', () => {
     fillValidForm();
 
     const first = component.onSubmit();
-    const second = component.onSubmit(); // Doppelklick während des Sendens
+    const second = component.onSubmit();
     expect(component.isSending()).toBe(true);
     await Promise.all([first, second]);
 

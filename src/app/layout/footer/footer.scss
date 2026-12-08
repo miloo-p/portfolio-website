@@ -1,7 +1,6 @@
 @use '../../../styles/abstracts/mixins' as mixin;
 
 .footer {
-  // Körnung wächst wie die Waldszene (Breite / 1440, gedeckelt bei --container-content-md-bleed) mit, sonst entsteht an der Bodenkante ein Sprung
   &__bottom {
     background: mixin.$grain-ground, var(--neutral-900);
     background-size:
@@ -10,7 +9,6 @@
       auto;
   }
 
-  // Abschlussleiste wie im alten Footer: Logo + Icons, Linie, Rechtliches + Copyright
   &__inner {
     @include mixin.global_content_wrapper();
     padding-block: 0 2rem;
@@ -26,7 +24,6 @@
     border-bottom: 2px solid var(--neutral-200);
     padding-block: var(--space-xl);
 
-    // Handy: Schriftzug und Icons passen nicht nebeneinander
     @include mixin.respond-to(sm) {
       flex-direction: column;
       gap: 1.5rem;
@@ -48,7 +45,6 @@
   @include mixin.flexbox(row, space-between, center, 0);
   padding-block: var(--space-xl);
 
-  // Handy: untereinander, der Trenner „|“ ist dort ausgeblendet, daher Abstand zwischen den Links
   @include mixin.respond-to(sm) {
     flex-direction: column;
     gap: 1rem;

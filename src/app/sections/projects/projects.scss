@@ -8,20 +8,16 @@
   position: relative;
   isolation: isolate;
   padding-block: var(--section-space);
-  // Grund kommt von der Seite (dunkelt ab, sobald die Sektion die Mitte füllt, siehe --page-dark)
   background-color: var(--page-surface);
   color: mixin.tone(var(--text-color-light), var(--text-color-dark));
 
-  // dunkle Topo-Linien mit Lime-Schein, blenden mit dem Abdunkeln ein
   &::before {
     content: '';
     position: absolute;
     inset: 0;
     z-index: -1;
-    // feste Größe wie im Hero, mittig: skaliert nicht mit dem Viewport
     background: url('/assets/images/redesign/project-lines.svg') center / 1800px auto no-repeat;
     opacity: var(--page-dark);
-    // oben/unten ohne Kante; seitlich bis zum Bildrand (±900px) auslaufen, dahinter liegt derselbe dunkle Grund
     mask-image:
       linear-gradient(to bottom, transparent, #000 12rem, #000 calc(100% - 12rem), transparent),
       linear-gradient(
@@ -39,7 +35,6 @@
     @include mixin.global_content_wrapper();
   }
 
-  // linksbündig: Skills darüber steht rechts, so wechselt die Seite die Seiten
   &__header {
     h2,
     .subtitle {
@@ -58,12 +53,10 @@
     list-style: none;
   }
 
-  // Querformat: Screenshot und Text in einer Karte, Seiten wechseln von Karte zu Karte
   &__card {
     display: grid;
     grid-template-columns: 2fr 3fr;
     min-height: 19rem;
-    // wie Navigation/Header
     border-radius: var(--radius-md);
     overflow: hidden;
     background-color: hsl(from var(--neutral-100) h s l / 0.04);
@@ -72,7 +65,6 @@
     backdrop-filter: blur(6px);
     transition: border-color 0.35s ease;
 
-    // Handy: Screenshot oben, Text darunter
     @include mixin.respond-to(md) {
       grid-template-columns: 1fr;
       min-height: 0;
@@ -95,8 +87,6 @@
     }
   }
 
-  // Bild in Schwarz-Weiß wie Hero-Foto, Wolken und Bäume; Farbe bei Hover/Fokus (Touch: immer).
-  // Der farbige Grund kommt von hier, nicht aus dem Bild: so läuft er bei jedem Seitenverhältnis der Karte weiter.
   &__media {
     position: relative;
     overflow: hidden;
@@ -108,14 +98,11 @@
     filter: grayscale(1) contrast(1.05);
     transition: filter 0.4s ease;
 
-    // das Bild liegt absolut, ohne Grid-Zeile braucht die Fläche eine eigene Höhe
     @include mixin.respond-to(md) {
       aspect-ratio: 16 / 9;
     }
   }
 
-  // Komposition (960×680, transparenter Grund). Nebeneinander hängt die Höhe vom Text ab
-  // (von 1.4:1 bis hochkant), daher ganz zeigen statt beschneiden; gestapelt füllt sie die 16:9-Fläche.
   &__thumb {
     position: absolute;
     inset: 0;
@@ -173,7 +160,6 @@
     line-height: 1.6;
   }
 
-  // immer sichtbar, anders als die Buttons: der Weg zur Fallstudie soll nicht erst beim Hover auftauchen
   &__more {
     margin-top: 1rem;
     font-weight: var(--fw-semibold);
@@ -186,7 +172,6 @@
     }
   }
 
-  // nur opacity: die Links bleiben per Tab erreichbar und öffnen sich beim Fokus
   &__actions {
     @include mixin.flexbox(row, flex-start, center, 0.75rem);
     flex-wrap: wrap;
@@ -216,7 +201,6 @@
     }
   }
 
-  // Touch kennt kein Hover: Farbe und Buttons gleich zeigen
   @media (hover: none) {
     &__media {
       filter: none;

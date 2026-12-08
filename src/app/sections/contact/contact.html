@@ -1,7 +1,6 @@
 <section class="contact" id="contact">
   <div class="contact__wrapper">
     <div class="contact__container">
-      <!-- Blob mit Baumringen hinter der Karte (z-index -1, liegt unter dem Kartengrund) -->
       <div class="contact__blob" aria-hidden="true"></div>
 
       <div class="contact__header" appReveal>
@@ -159,7 +158,6 @@
             }
           </div>
 
-          <!-- Honeypot gegen Spam-Bots: für Menschen und Screenreader verborgen -->
           <div class="visually-hidden" aria-hidden="true">
             <label for="website">Website</label>
             <input type="text" id="website" formControlName="website" tabindex="-1" autocomplete="off" />
@@ -207,7 +205,6 @@
 </section>
 
 @if (isPrivacyModalOpen) {
-  <!-- Klick auf den Hintergrund ist nur eine Maus-Abkürzung: Tastatur schließt per Escape (document-Listener) oder Schließen-Button -->
   <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
   <div class="modal-overlay" (click)="togglePrivacyModal()">
     <div

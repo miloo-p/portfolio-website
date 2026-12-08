@@ -2,16 +2,12 @@
 // BASE HTML TAGS
 // ==========================================
 
-// Seitenton: hell, wird grün, sobald der Footer den halben Viewport füllt (Klasse setzt Footer)
-// registriert, damit die Farbe animiert; initial-value = --neutral-200
 @property --page-bg {
   syntax: '<color>';
   inherits: true;
   initial-value: hsl(53, 100%, 98%);
 }
 
-// 0 = hell, 1 = dunkel: die Projekte-Sektion dunkelt die Seite ab, solange sie die Mitte füllt
-// (Klasse setzt Projects). Der Header nutzt nur --page-bg und bleibt hell.
 @property --page-dark {
   syntax: '<number>';
   inherits: true;
@@ -150,8 +146,6 @@ main:focus {
   }
 }
 
-// beim Resize keine Übergänge im Header (Klasse setzt PageNavigation): sonst blenden Menü, Linkfarben
-// und Pille am Umbruch (1200px) sichtbar von einem Layout ins andere
 .is-resizing app-header {
   *,
   *::before,

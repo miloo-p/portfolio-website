@@ -25,11 +25,9 @@
   }
 
   &__stage {
-    // Mindestabstand Stapel–Icons, wenn es auf kleinen Desktops eng wird
     @include mixin.flexbox(row, space-between, flex-end, 2rem);
     margin-top: 8rem;
 
-    // Tablet und Handy: Stapel oben, Icons darunter
     @include mixin.respond-to(lg) {
       flex-direction: column;
       align-items: center;
@@ -38,14 +36,11 @@
     }
   }
 
-  // ragt links über die Content-Kante hinaus, höchstens bis zum Fensterrand;
-  // schrumpft, wenn das Icon-Raster den Platz braucht
   &__visual {
     --overhang: 10rem;
     position: relative;
     width: 38rem;
     margin-left: max(calc(var(--overhang) * -1), (100% - 100vw) / 2);
-    // der Bär rechnet in cqw, damit er beim Verkleinern auf den Stämmen stehen bleibt
     container-type: inline-size;
 
     @include mixin.respond-to(xl) {
@@ -56,7 +51,6 @@
     @include mixin.respond-to(lg) {
       width: min(30rem, 100%);
       margin-left: 0;
-      // der Bär ragt 15 % der Stapelbreite über die Box hinaus: so bleibt der volle Abstand zum Untertitel
       margin-top: min(4.5rem, 15%);
     }
   }
@@ -69,8 +63,6 @@
 
   &__bear {
     position: absolute;
-    // wie im Design: vor dem Stapel, Füße auf den vorderen Stämmen (Mitte ~66 % der Breite, Füße ~58 % der Höhe)
-    // Werte = Desktop-Maße (19.2 / 10.6 / 12rem) geteilt durch die Stapelbreite 38rem
     left: 50.5cqw;
     bottom: 27.9cqw;
     width: 31.6cqw;
@@ -79,7 +71,6 @@
     filter: drop-shadow(0 0.4rem 0.35rem hsl(0 0% 0% / 0.35));
   }
 
-  // versetzte Reihen wie im Design: 5 / 6 / 6 / 5 Icons, die unteren Reihen eine Spalte nach rechts
   &__grid {
     display: grid;
     grid-template-columns: repeat(7, 5.75rem);
@@ -100,13 +91,11 @@
       grid-template-columns: repeat(7, 4.75rem);
     }
 
-    // gestapelt (Tablet und Handy): einfach umbrechende Reihen, letzte Reihe mittig
     @include mixin.respond-to(lg) {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       gap: 1rem 0.5rem;
-      // so breit wie der Holzstapel: höchstens 6 Icons pro Reihe, wie auf schmaleren Screens
       max-width: 30rem;
 
       > :nth-child(n) {
@@ -141,7 +130,6 @@
     width: 4.25rem;
     height: 4.25rem;
     object-fit: contain;
-    // schwarze Icons werden hell, wenn die Projekte die Seite abdunkeln
     filter: invert(var(--page-dark));
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   }
@@ -160,7 +148,6 @@
   }
 }
 
-// Blinzeln wie beim alten Hero-Bär
 .bear-lid {
   transform-box: fill-box;
   transform-origin: top;

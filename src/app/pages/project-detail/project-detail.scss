@@ -5,11 +5,9 @@
   background-color: var(--bg-light);
 }
 
-// eine schmale Spalte: Fließtext liest sich bis ~46rem, Screenshots dürfen breiter
 .case {
   @include mixin.global_content_wrapper();
   max-width: 64rem;
-  // fixierter Header
   padding-top: 8rem;
   padding-bottom: var(--section-space);
 
@@ -27,7 +25,6 @@
   }
 }
 
-// Links im Fließtext müssen ohne Farbe erkennbar sein (WCAG 1.4.1)
 .case__back {
   font-weight: var(--fw-semibold);
   text-decoration: underline;
@@ -117,7 +114,6 @@
   li {
     counter-increment: step;
 
-    // Nummer in Display-Schrift wie die Projektnamen
     &::before {
       content: counter(step, decimal-leading-zero);
       display: block;

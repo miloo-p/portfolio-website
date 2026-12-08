@@ -117,10 +117,8 @@
     </ul>
   </div>
 
-  <!-- Wald: hintere Baumreihen, dunkler Hügel, Bär, vordere Baumreihe -->
   <div class="woodscene__scene" aria-hidden="true">
     <div class="woodscene__forest">
-      <!-- Wald links und rechts weiter: Kopie der Szene (ohne Bär, Büschel, Glühwürmchen), in der Höhe versetzt -->
       <div class="woodscene__bleed woodscene__bleed--left">
         <div class="woodscene__haze"></div>
         <img
@@ -169,7 +167,6 @@
         <div class="woodscene__shade"></div>
         <div class="woodscene__foreground"></div>
       </div>
-      <!-- leichter Dunst hinter allen Bäumen -->
       <div class="woodscene__haze"></div>
       <img
         class="woodscene__trees woodscene__trees--back-left"
@@ -184,14 +181,12 @@
         loading="lazy"
       />
       <div class="woodscene__ground"></div>
-      <!-- vereinzelte Grasbüschel auf der hinteren Bodenkante, gegen den hellen Bereich -->
       <svg
         class="woodscene__tufts"
         viewBox="0 0 1440 400"
         preserveAspectRatio="none"
         xmlns="http://www.w3.org/2000/svg"
       >
-        <!-- Körnung auf den Büscheln, gleiche Rechnung wie $grain-ground -->
         <filter
           id="woodscene-grain"
           x="0"
@@ -226,7 +221,6 @@
         />
       </svg>
       <img class="woodscene__bear" src="assets/images/bear.svg" alt="" loading="lazy" />
-      <!-- Glühwürmchen zwischen den Baumreihen -->
       @for (f of fireflies; track $index) {
         @if (f.front === false) {
           <span
@@ -247,11 +241,8 @@
         alt=""
         loading="lazy"
       />
-      <!-- Schatten nur auf der Baumform (Maske = vordere Baumreihe) -->
       <div class="woodscene__shade"></div>
-      <!-- vorderer Boden mit Grashalmen: schneidet die Stämme an, damit sie im Boden stehen -->
       <div class="woodscene__foreground"></div>
-      <!-- Form des Grasrands (Koordinaten im 1440 x 400 Raster, per scale auf die Box gerechnet) -->
       <svg class="woodscene__defs" width="0" height="0" focusable="false">
         <clipPath id="woodscene-grass" clipPathUnits="objectBoundingBox">
           <path
@@ -260,7 +251,6 @@
           />
         </clipPath>
       </svg>
-      <!-- Glühwürmchen vor den Bäumen -->
       @for (f of fireflies; track $index) {
         @if (f.front === true) {
           <span

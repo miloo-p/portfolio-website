@@ -1,9 +1,3 @@
-// Alle Keyframes der Komponenten liegen hier, global.
-// Angular benennt Keyframes in Komponenten um (_ngcontent-…_name) und muss dann jede animation-Angabe
-// mitändern. Im minifizierten Produktions-Build übersieht es Angaben, die in @media/@supports direkt
-// hinter „{“ stehen: dort zeigt animation dann auf einen Namen, den es nicht gibt, lokal fällt das nicht auf.
-// Globale Keyframes werden nicht umbenannt, so verhalten sich Entwicklung und Produktion gleich.
-
 // Header
 @keyframes header-solid {
   from {

@@ -12,7 +12,6 @@
     anchor-name: --hovered-link;
   }
 
-  // ohne Hover sitzt die Pille auf der Sektion, die gerade in der Bildmitte ist
   &:not(:has(a:hover)) li:has(> a.is-active) {
     anchor-name: --hovered-link;
   }
@@ -46,7 +45,6 @@
       );
   }
 
-  // auf hellem Header wirkte der Ruhe-Balken unter den Links zu schwer
   &::before,
   &::after {
     opacity: 0;

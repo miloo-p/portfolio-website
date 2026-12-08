@@ -25,7 +25,6 @@
                   {{ 'PROJECTS.CASE_STUDY' | translate }} <span aria-hidden="true">→</span>
                 </a>
               }
-              <!-- Buttons bleiben im DOM (Tab), sichtbar bei Hover/Fokus -->
               @if (project.liveUrl || project.gitUrl) {
                 <div class="project__actions">
                   @if (project.liveUrl) {

@@ -1,6 +1,5 @@
 @use '../../../styles/abstracts/mixins' as mixin;
 
-// lässt die Topo-Linien des Wrappers .topo (Landing Page) nach unten auslaufen
 .about__container {
   padding-block: var(--section-space);
   overflow-x: hidden;
@@ -11,8 +10,6 @@
   @include mixin.global_content_wrapper();
   max-width: calc(var(--container-content-md) - 4.5rem);
 
-  // Tablet und Handy: Herz, Soft-Skills-Text, Gehirn, Hard-Skills-Text im Wechsel.
-  // Visuals und Text lösen sich dafür per display: contents auf, die Reihenfolge kommt über order
   @include mixin.respond-to(lg) {
     display: flex;
     flex-direction: column;
@@ -42,7 +39,6 @@
   position: relative;
   height: 35.5rem;
 
-  // Tablet: jede Komposition in ihrer Desktop-Breite, mittig
   @include mixin.respond-to(lg) {
     order: 1;
     align-self: center;
@@ -76,8 +72,6 @@
     width: 23rem;
   }
 
-  // Handy: Bild und Editor im Fluss, der Editor überlappt das Bild von unten.
-  // Herz links, Gehirn rechts dürfen wie auf dem Desktop über den Rand ragen (Sektion schneidet ab)
   @include mixin.respond-to(md) {
     display: flex;
     flex-direction: column;
@@ -167,14 +161,13 @@
   transform: perspective(1000px) rotateY(15deg) rotateX(-5deg);
   animation: code-editor-float 10s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
 
-  // Handy: gerade statt gekippt, etwas kleiner, mittig unter dem Bild
   @include mixin.respond-to(md) {
     position: relative;
     top: auto;
     left: auto;
     align-self: center;
     width: 18rem;
-    max-width: calc(100vw - 2rem); // 320er-Displays: 1rem Luft je Seite
+    max-width: calc(100vw - 2rem);
     height: 15rem;
     margin-top: -8rem;
     box-shadow: 0 15px 16px rgba(0, 0, 0, 0.4);

@@ -1,22 +1,17 @@
 @use '../../../styles/abstracts/mixins' as mixin;
 
-// Körnung wie auf der Hero-Karte, damit die Fläche zu den Baumfotos passt
 $grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.09'/%3E%3C/svg%3E");
 
-// Maße aus dem Design (1440er Frame); die Waldszene skaliert mit der Breite
 .woodscene {
   position: relative;
-  // eigener Stapelkontext: die Körnung (z-index -1) liegt über dem Hintergrund, unter dem Inhalt
   isolation: isolate;
   margin-top: -2px;
-  // sehr flache Ellipse: der Übergang ins Weiß bildet nur einen leichten Bogen
   background:
     radial-gradient(ellipse 160% 50rem at 50% 0, var(--page-bg) 30%, var(--neutral-100) 100%)
       no-repeat,
     var(--neutral-100);
   color: var(--neutral-900);
 
-  // Körnung blendet oben ein, sonst zeichnet sie an der Grenze zum glatten Kontakt eine Kante
   &::before {
     content: '';
     position: absolute;
@@ -43,11 +38,8 @@ $grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width=
     display: block;
     width: 100%;
     height: auto;
-    // eigene Farbe, sonst färbt der globale Link-Hover den Schriftzug orange
     color: var(--neutral-900);
 
-    // blendet auf den letzten 15rem Scrollweg aus, während der Footer mit dem kleinen Schriftzug hereinkommt;
-    // ohne Scroll-Timeline-Support bleibt er stehen
     @supports (animation-timeline: scroll()) {
       animation: woodscene-logo-out linear both;
       animation-timeline: scroll(root);
@@ -61,7 +53,6 @@ $grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width=
     padding: 0;
     list-style: none;
 
-    // Handy: Icon über dem Text, alles mittig
     @include mixin.respond-to(sm) {
       align-items: center;
       gap: 1.5rem;
@@ -78,13 +69,11 @@ $grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width=
         text-decoration: underline;
       }
 
-      // lange Adressen (LinkedIn) dürfen auf sehr schmalen Screens umbrechen
       span {
         min-width: 0;
         overflow-wrap: anywhere;
       }
 
-      // sonst ist die Mail-Adresse auf dem Handy breiter als der Bildschirm
       @include mixin.respond-to(sm) {
         flex-direction: column;
         gap: 0.5rem;
@@ -106,37 +95,24 @@ $grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width=
   }
 
   &__scene {
-    // seitlich und unten abschneiden (Kopien, linke Kopie ragt nach unten), oben dürfen Baumspitzen überstehen.
-    // Unten 1 px Luft: der Boden ragt 1 px über und deckt so die Kante zum Footer (Höhe mit Nachkommastellen)
     clip-path: inset(-50% 0 -1px 0);
-    overflow-x: clip; // Kopien erzeugen keine horizontale Scrollleiste
+    overflow-x: clip;
     margin-top: 6.75rem;
   }
 
   &__forest {
     position: relative;
     left: 50%;
-    // wächst bis knapp über die Content-Breite mit, danach nicht mehr
     width: clamp(90rem, 100%, var(--container-content-md-bleed));
     aspect-ratio: 1440 / 400;
-    // mittig; unter 1440px (Szene breiter als der Bildschirm) so weit nach links, dass der Bär
-    // (bei 80.9 % der Szene) höchstens bei 80.9 % des Bildschirms steht, sonst rutscht er rechts raus
     translate: min(-50%, calc(30.9vw - 80.9%)) 0;
 
-    // Handy: Szene so verschieben, dass der Bär (bei 80.9 % der Breite) bei 75 % des Bildschirms steht
     @include mixin.respond-to(md) {
       left: 0;
       translate: calc(-80.9% + 75vw) 0;
     }
   }
 
-  // Wald über die gedeckelte Szene hinaus: Bäume wiederholt (gespiegelt entstünde an der Naht
-  // ein spiegelgleiches Baumpaar), 3 px Überlappung: sonst bleibt an den Kantenpixeln eine helle Linie
-  // Kopien der Szene links und rechts, damit der Wald über die gedeckelte Breite bis an den Rand läuft.
-  // Der Grasrand liegt links 40 von 400 Einheiten tiefer als rechts: die rechte Kopie sitzt 10 % höher,
-  // die linke 10 % tiefer, so treffen sich die Kanten an beiden Nähten genau.
-  // 3 px Überlappung gegen eine helle Linie auf halben Pixeln. Ohne translate/z-index: kein eigener
-  // Stapelkontext, die Bäume der Kopien liegen unter denen der Szene
   &__bleed {
     position: absolute;
     width: 100%;
@@ -151,7 +127,6 @@ $grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width=
       top: -10%;
       left: calc(100% - 3px);
 
-      // Boden unter der angehobenen Kopie bis zur Unterkante auffüllen
       &::after {
         content: '';
         position: absolute;
@@ -164,13 +139,10 @@ $grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width=
         background-size:
           calc(200 / 1440 * 100%) auto,
           auto;
-        // Kachel im Takt des Grasrands darüber: die Kopie ist genau 2 Kacheln hoch (400 = 2 · 200),
-        // die Fläche beginnt 1 px über ihrer Unterkante
         background-position: 0 1px;
       }
     }
 
-    // Grasrand der Kopien über allem: deckt an der Naht das Kantenpixel der Szene
     .woodscene__foreground {
       z-index: 1;
     }
@@ -183,12 +155,10 @@ $grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width=
     height: auto;
   }
 
-  // Baumbilder haben Rand und ragen über die Szene hinaus (global gilt img { max-width: 100% })
   &__trees {
     max-width: none;
   }
 
-  // Bilder 1:1 im 1440er Raster (1 px = 1 Einheit), Bäume an derselben Stelle wie vor dem Neuexport
   &__trees--back-left {
     left: calc(-138 / 1440 * 100%);
     top: 25%;
@@ -218,8 +188,6 @@ $grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width=
     );
   }
 
-  // Füße auf Höhe der Stammfüße daneben (ca. 305 px), unter der Bodenkante,
-  // so verschmilzt die Silhouette mit dem Boden und der Bär steht
   &__bear {
     left: 80.9%;
     top: 59%;
@@ -232,8 +200,6 @@ $grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width=
     width: calc(1532 / 1440 * 100%);
   }
 
-  // Dämmerung am Waldboden: die Bäume laufen nach unten ins Dunkle aus.
-  // Gleiche Box wie die vordere Baumreihe, per Maske nur auf den Bäumen, der Himmel bleibt hell
   &__shade {
     position: absolute;
     left: calc(-22 / 1440 * 100%);
@@ -261,8 +227,6 @@ $grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width=
     color: var(--neutral-900);
   }
 
-  // Boden als zugeschnittene Fläche mit derselben Körnung wie die Leiste darunter: eine Quelle, keine Kante.
-  // Tile wächst mit der Szenenbreite (200 px bei 1440 px), wie die Körnung in .woodscene__bottom
   &__ground,
   &__foreground {
     background: mixin.$grain-ground, var(--neutral-900);
@@ -271,7 +235,6 @@ $grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width=
       auto;
   }
 
-  // Grasrand: Form aus dem <clipPath> #woodscene-grass im Template (skaliert mit der Box)
   &__foreground {
     clip-path: url(#woodscene-grass);
   }
@@ -280,7 +243,6 @@ $grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width=
 // ==========================================
 // DUNST & GLÜHWÜRMCHEN
 // ==========================================
-// grauer Dunst über das untere Drittel der Baumhöhe, hinter allen Bäumen
 .woodscene__haze {
   position: absolute;
   inset: 45% 0 15%;
@@ -311,7 +273,6 @@ $grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width=
   }
 }
 
-// nur Definitionen (clipPath), nimmt keinen Platz ein
 .woodscene__defs {
   position: absolute;
 }

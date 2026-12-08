@@ -7,7 +7,7 @@
   position: fixed;
   top: 0;
   left: 0;
-  width: 100%; // 100vw zählt die Scrollbar mit und erzeugt seitlichen Überlauf
+  width: 100%;
   height: 100dvh;
   background-color: var(--neutral-900);
   z-index: 45;
@@ -34,7 +34,6 @@
   background-color: hsl(from var(--page-bg) h s l / 0.85);
   backdrop-filter: blur(12px);
 
-  // oben transparent über dem Hero, beim Scrollen hell hinterlegt
   @supports (animation-timeline: scroll()) {
     animation: header-solid linear both;
     animation-timeline: scroll(root);
@@ -45,7 +44,6 @@
     height: 7rem;
   }
 
-  // backdrop-filter würde das position: fixed des Mobile-Menüs an den Header binden
   &--menu-open {
     animation: none;
     background-color: transparent;
@@ -119,8 +117,6 @@
 // ==========================================
 .header__mobile-menu {
   display: contents;
-  // geschlossener Zustand gilt schon am Desktop (ohne Box wirkungslos): sonst startet am Umbruch (1200px)
-  // ein Übergang von 1 auf 0 und das Menü blitzt kurz auf
   opacity: 0;
   transform: translateY(-1rem);
 
@@ -133,7 +129,7 @@
     position: fixed;
     top: 3rem;
     left: 0;
-    width: 100%; // 100vw zählt die Scrollbar mit und erzeugt seitlichen Überlauf
+    width: 100%;
     height: 100dvh;
     z-index: 95;
 

@@ -172,7 +172,6 @@ export class Contact implements OnDestroy {
           name: fullName,
           email: formValues.email,
           message: formValues.message,
-          // der Server verwirft Anfragen mit gefülltem Honeypot
           website: formValues.website,
         }),
       });
