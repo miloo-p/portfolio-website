@@ -3,10 +3,9 @@ import {
   ElementRef,
   OnDestroy,
   afterNextRender,
-  inject,
   viewChild,
 } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 
 /**
@@ -20,7 +19,6 @@ import { TranslatePipe } from '@ngx-translate/core';
   styleUrl: './woodscene.scss',
 })
 export class Woodscene implements OnDestroy {
-  private router = inject(Router);
   private readonly sceneEl = viewChild.required<ElementRef<HTMLElement>>('sceneEl');
   private observer?: IntersectionObserver;
 
@@ -65,12 +63,5 @@ export class Woodscene implements OnDestroy {
   ngOnDestroy(): void {
     this.observer?.disconnect();
     document.documentElement.classList.remove('is-footer-in-view');
-  }
-
-  /**
-   * Navigates to the landing page. Lets keyboard users activate the logo link with Enter.
-   */
-  goToHome() {
-    this.router.navigate(['/']);
   }
 }

@@ -2,13 +2,7 @@
 
 <header class="header__container" [class.header__container--menu-open]="isMenuOpen()">
   <section class="header__wrapper">
-    <div
-      role="link"
-      tabindex="0"
-      [attr.aria-label]="'NAVIGATION.HOME' | translate"
-      (click)="goToHome()"
-      (keydown.enter)="goToHome()"
-    >
+    <a routerLink="/" [attr.aria-label]="'NAVIGATION.HOME' | translate" (click)="closeMenu()">
       <svg aria-hidden="true"
         class="header__logo"
         xmlns="http://www.w3.org/2000/svg"
@@ -31,7 +25,7 @@
           d="M132.503 34.636c.16 7.53 1.688 15.106.141 22.604-.692.67-3.248.958-3.627-.214.208-5.28 1.044-11.107-.203-16.23-3.184 8.529-5.306 9.105-10.484 1.22-.422 3.245.313 6.57.254 9.79.465 1.988.868 4.229-.219 6.162-2.067 2.574-2.758-1.353-2.95-2.913-.547-6.052-.961-12.204-.719-18.275-.047-.78.426-1.76 1.364-1.283 4.142-1.039 5.107 5.413 7.37 7.528 1.778-2.452 4.587-13.82 9.069-8.393l.004.004Zm8.651 11.76c1.001 1.509-.527 3.254-.383 4.895-.371 1.52.876 4.91-.824 5.546-1.465-.673-3.275-.824-3.021-2.94.055-2.358-.211-11.068 4.228-7.497v-.004Zm.989-4.625c.414 2.296-2.907 1.261-3.474-.066.192-2.034 2.993-1.583 3.474.066Zm19.819-3.615c-.586 4.314-.074 8.887-2.075 12.928-1.535 2.34-3.954 5.217-6.744 2.873-6.069-4.407-3.107-4.684-5.737 2.104-6.037 4.451-1.824-6.718-1.516-9.158-.062-3.468 2.454-6.703 4.908-2.54 2.661 7.956 5.651 8.448 6.557-.377.282-2.263-.273-4.777.965-6.814 1.134-1.031 3.427-.595 3.638.987l.004-.003Zm18.69 4.644c-.945 3.73-4.107 6.336-6.893 8.954-1.965 2.332-8.018 6.436-10.351 2.987-.082-3.235.332-6.63.782-9.846.637-1.564.125-4.514 2.583-4.347 4.509.343 11.746-3.006 13.883 2.247l-.004.004Zm-4.728.535c-1.664-.78-4.802.359-6.83-.063-1.395.71-.837 3.206-1.184 4.496-2.146 8.85 6.76-2.04 8.014-4.43v-.003Z"
         />
       </svg>
-    </div>
+    </a>
     <div id="header-menu" class="header__mobile-menu" [class.is-open]="isMenuOpen()">
       <app-page-navigation (linkClicked)="closeMenu()"></app-page-navigation>
       <div
@@ -53,24 +47,24 @@
         </svg>
         <div>
           <p>
-            <a
-              href="#"
+            <button
+              type="button"
               lang="de"
               aria-label="Deutsch"
-              [attr.aria-current]="currentLanguage() === 'de' ? 'true' : null"
+              [attr.aria-pressed]="currentLanguage() === 'de'"
               [class.active]="currentLanguage() === 'de'"
               (click)="changeLanguage('de', $event)"
-              >DE</a
+              >DE</button
             >
             |
-            <a
-              href="#"
+            <button
+              type="button"
               lang="en"
               aria-label="English"
-              [attr.aria-current]="currentLanguage() === 'en' ? 'true' : null"
+              [attr.aria-pressed]="currentLanguage() === 'en'"
               [class.active]="currentLanguage() === 'en'"
               (click)="changeLanguage('en', $event)"
-              >EN</a
+              >EN</button
             >
           </p>
         </div>

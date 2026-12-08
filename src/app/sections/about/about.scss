@@ -147,7 +147,7 @@
   &__info {
     @include mixin.flexbox(row, flex-start, center, 1rem);
 
-    h4 {
+    h3 {
       margin: 0;
       font-size: var(--fs-h3);
     }

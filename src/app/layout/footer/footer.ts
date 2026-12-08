@@ -1,5 +1,5 @@
-import { Component, inject } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 
 /**
@@ -11,13 +11,4 @@ import { TranslatePipe } from '@ngx-translate/core';
   templateUrl: './footer.html',
   styleUrl: './footer.scss',
 })
-export class Footer {
-  private router = inject(Router);
-
-  /**
-   * Navigates to the landing page. Lets keyboard users activate the logo link with Enter.
-   */
-  goToHome() {
-    this.router.navigate(['/']);
-  }
-}
+export class Footer {}
