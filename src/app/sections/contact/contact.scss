@@ -69,6 +69,15 @@
   border: 1.5px solid hsl(from var(--neutral-500) h s l / 0.6);
   border-radius: 46% 54% 42% 58% / 34% 44% 56% 66%;
   background: var(--neutral-200);
+  transition: opacity 0.6s ease;
+
+  :host-context(.is-footer-in-view) & {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
 
   @include mixin.respond-to(lg) {
     inset: calc(var(--blob-top) * -1) -2rem calc(var(--blob-bottom) * -1);
