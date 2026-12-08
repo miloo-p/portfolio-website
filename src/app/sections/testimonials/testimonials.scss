@@ -253,16 +253,51 @@
     }
 
     &__swing:nth-child(n) &__balloon {
-      position: static;
+      position: relative;
+      inset: auto;
       width: min(26rem, 100%);
       height: auto;
     }
 
-    // senkrechte Rundung fest statt in %: hohe Karten würden sonst zur Pille und schneiden den Text an
+    // Fäden: jeder Gap-Faden gehört zum Ballon darunter und blendet mit ihm ein (opacity des Reveals).
+    // Die Fäden oberer Ballons laufen hinter den unteren weiter: 1, 2 und unten 3 Fäden.
+    // SVG als Maske, damit die Farbe aus dem Token kommt.
+    &__swing:nth-child(2) &__balloon::before,
+    &__swing:nth-child(3) &__balloon::before,
+    &__swing:nth-child(3) &__balloon::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      translate: -50% 0;
+      width: 3rem;
+      height: 2rem;
+      background-color: var(--neutral-900);
+      mask: var(--strings) center / 100% 100% no-repeat;
+    }
+
+    &__swing:nth-child(2) &__balloon::before {
+      bottom: 100%;
+      --strings: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 32' preserveAspectRatio='none'%3E%3Cpath d='M24 0C17 10 31 22 24 32' stroke='%23000' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+    }
+
+    &__swing:nth-child(3) &__balloon::before {
+      bottom: 100%;
+      --strings: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 32' preserveAspectRatio='none'%3E%3Cpath d='M18 0C12 10 25 22 18 32M30 0C36 10 23 22 30 32' stroke='%23000' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+    }
+
+    // unterster Ballon: drei Fäden laufen zur Pfote (mittig oben am Bären), überbrücken Gap + Bär-Abstand
+    &__swing:nth-child(3) &__balloon::after {
+      top: 100%;
+      height: 7rem;
+      --strings: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 112' preserveAspectRatio='none'%3E%3Cpath d='M8 0C2 40 26 66 24 112M24 0C16 38 33 72 24 112M40 0C47 36 20 70 24 112' stroke='%23000' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+    }
+
+    // Ballonform: oben runder als unten; senkrechte Rundung gedeckelt,
+    // damit hohe (schmale) Ballons gerade Seiten bekommen statt zum Ei zu werden
     &__swing:nth-child(n) &__card {
-      padding: 3rem 2rem 2.5rem;
+      padding: 4rem clamp(2rem, 13%, 3.5rem) 4.5rem;
       font-size: var(--fs-body-small);
-      border-radius: 46% 44% 40% 42% / 5rem 5rem 3.5rem 3.5rem;
+      border-radius: 50% 50% 46% 46% / min(56%, 11rem) min(56%, 11rem) min(44%, 8.5rem) min(44%, 8.5rem);
     }
 
     &__bear {
@@ -270,7 +305,7 @@
       left: auto;
       top: auto;
       width: 5rem;
-      margin-top: 1rem;
+      margin-top: 5rem;
     }
 
     // Boden und Schatten liegen übereinander in der letzten Zeile
