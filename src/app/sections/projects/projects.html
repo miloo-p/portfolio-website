@@ -20,6 +20,11 @@
               <h3 class="project__name">{{ project.name | translate }}</h3>
               <p class="project__stack">{{ project.techStack.join(' · ') }}</p>
               <p class="project__description">{{ project.description | translate }}</p>
+              @if (project.detailUrl) {
+                <a class="project__more" [routerLink]="project.detailUrl">
+                  {{ 'PROJECTS.CASE_STUDY' | translate }} <span aria-hidden="true">→</span>
+                </a>
+              }
               <!-- Buttons bleiben im DOM (Tab), sichtbar bei Hover/Fokus -->
               @if (project.liveUrl || project.gitUrl) {
                 <div class="project__actions">

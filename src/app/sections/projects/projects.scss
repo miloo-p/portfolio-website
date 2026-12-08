@@ -165,6 +165,19 @@
     line-height: 1.6;
   }
 
+  // immer sichtbar, anders als die Buttons: der Weg zur Fallstudie soll nicht erst beim Hover auftauchen
+  &__more {
+    margin-top: 1rem;
+    font-weight: var(--fw-semibold);
+    color: mixin.tone(var(--primary-500), var(--neutral-900));
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+
+    &:hover {
+      color: mixin.tone(var(--primary-300), var(--secondary-600));
+    }
+  }
+
   // nur opacity: die Links bleiben per Tab erreichbar und öffnen sich beim Fokus
   &__actions {
     @include mixin.flexbox(row, flex-start, center, 0.75rem);
