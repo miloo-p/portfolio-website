@@ -65,7 +65,8 @@
     width: 23rem;
   }
 
-  // Handy: Bild und Editor im Fluss, der Editor überlappt das Bild von unten
+  // Handy: Bild und Editor im Fluss, der Editor überlappt das Bild von unten.
+  // Herz links, Gehirn rechts dürfen wie auf dem Desktop über den Rand ragen (Sektion schneidet ab)
   @include mixin.respond-to(md) {
     display: flex;
     flex-direction: column;
@@ -77,11 +78,16 @@
       top: auto;
       left: auto;
       right: auto;
-      width: min(18rem, 75%);
+      width: 20rem;
+    }
+
+    &__heart {
+      margin-left: -5rem;
     }
 
     &__brain {
       align-self: flex-end;
+      margin-right: -3.5rem;
     }
   }
 }
@@ -155,7 +161,7 @@
     top: auto;
     left: auto;
     align-self: center;
-    margin-top: -5rem;
+    margin-top: -8rem;
   }
 
   &__top-bar {
