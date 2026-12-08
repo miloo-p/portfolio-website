@@ -12,7 +12,6 @@ import { ReactiveFormsModule, FormGroup, FormControl, Validators } from '@angula
 import { BtnCtaPrimary } from '../../shared/components/btn-cta-primary/btn-cta-primary';
 import { TranslatePipe } from '@ngx-translate/core';
 import { LegalNotes } from '../../pages/legal-notes/legal-notes';
-import { NgIf } from '@angular/common';
 import { Reveal } from '../../shared/directives/reveal';
 
 /**
@@ -21,7 +20,7 @@ import { Reveal } from '../../shared/directives/reveal';
  */
 @Component({
   selector: 'app-contact',
-  imports: [BtnCtaPrimary, ReactiveFormsModule, TranslatePipe, LegalNotes, NgIf, Reveal],
+  imports: [BtnCtaPrimary, ReactiveFormsModule, TranslatePipe, LegalNotes, Reveal],
   templateUrl: './contact.html',
   styleUrl: './contact.scss',
 })
