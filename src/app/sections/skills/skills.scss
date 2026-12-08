@@ -98,12 +98,14 @@
       grid-template-columns: repeat(7, 4.75rem);
     }
 
-    // Handy: einfach umbrechende Reihen, letzte Reihe mittig
-    @include mixin.respond-to(md) {
+    // gestapelt (Tablet und Handy): einfach umbrechende Reihen, letzte Reihe mittig
+    @include mixin.respond-to(lg) {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       gap: 1rem 0.5rem;
+      // so breit wie der Holzstapel: höchstens 6 Icons pro Reihe, wie auf schmaleren Screens
+      max-width: 30rem;
 
       > :nth-child(n) {
         grid-column-start: auto;
