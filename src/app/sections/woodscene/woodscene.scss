@@ -65,6 +65,12 @@ $grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width=
         text-decoration: underline;
       }
 
+      // lange Adressen (LinkedIn) dürfen auf sehr schmalen Screens umbrechen
+      span {
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+
       // sonst ist die Mail-Adresse auf dem Handy breiter als der Bildschirm
       @include mixin.respond-to(sm) {
         gap: 1rem;
@@ -99,6 +105,12 @@ $grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width=
     width: clamp(90rem, 100%, var(--container-content-md-bleed));
     aspect-ratio: 1440 / 400;
     translate: -50% 0;
+
+    // Handy: Szene so verschieben, dass der Bär (bei 80.9 % der Breite) bei 75 % des Bildschirms steht
+    @include mixin.respond-to(md) {
+      left: 0;
+      translate: calc(-80.9% + 75vw) 0;
+    }
   }
 
   // Wald über die gedeckelte Szene hinaus: Bäume wiederholt (gespiegelt entstünde an der Naht

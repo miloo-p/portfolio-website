@@ -25,6 +25,12 @@
     @include mixin.flexbox(row, space-between, center, 0);
     border-bottom: 2px solid var(--neutral-200);
     padding-block: var(--space-xl);
+
+    // Handy: Schriftzug und Icons passen nicht nebeneinander
+    @include mixin.respond-to(sm) {
+      flex-direction: column;
+      gap: 1.5rem;
+    }
   }
 
   &__buttonbar {
@@ -41,4 +47,18 @@
 .footer__content__bottom {
   @include mixin.flexbox(row, space-between, center, 0);
   padding-block: var(--space-xl);
+
+  // Handy: untereinander, der Trenner „|“ ist dort ausgeblendet, daher Abstand zwischen den Links
+  @include mixin.respond-to(sm) {
+    flex-direction: column;
+    gap: 1rem;
+
+    &__bar {
+      @include mixin.flexbox(row, center, center, 1.5rem);
+    }
+
+    p {
+      margin: 0;
+    }
+  }
 }
