@@ -17,6 +17,30 @@
   }
 }
 
+// Karte samt Blob steigt beim Scrollen auf und blendet ein, während der Boden der Referenzen verblasst.
+// Animiert wird der Wrapper, nicht die Karte: deren Opacity würde den Blob (z-index -1) über den Kartengrund heben.
+// Timeline an der ruhenden Sektion, sonst misst der Wrapper seine eigene Verschiebung.
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .contact {
+      view-timeline: --contact;
+    }
+
+    .contact__wrapper {
+      animation: contact-rise linear both;
+      animation-timeline: --contact;
+      animation-range: entry 15% entry 60%;
+    }
+  }
+}
+
+@keyframes contact-rise {
+  from {
+    opacity: 0;
+    translate: 0 6rem;
+  }
+}
+
 .contact__container {
   position: relative;
   max-width: 58.625rem;
