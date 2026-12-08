@@ -137,7 +137,7 @@ main:focus {
   color: var(--neutral-900);
   font-weight: var(--fw-bold);
   border: 2px solid var(--neutral-900);
-  border-radius: 5px;
+  border-radius: 0.25rem;
   transform: translateY(-200%);
 
   &:focus {
