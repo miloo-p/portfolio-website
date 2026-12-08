@@ -7,7 +7,7 @@
   position: fixed;
   top: 0;
   left: 0;
-  width: 100vw;
+  width: 100%; // 100vw zählt die Scrollbar mit und erzeugt seitlichen Überlauf
   height: 100dvh;
   background-color: var(--neutral-900);
   z-index: 45;
@@ -150,7 +150,7 @@
     position: fixed;
     top: 3rem;
     left: 0;
-    width: 100vw;
+    width: 100%; // 100vw zählt die Scrollbar mit und erzeugt seitlichen Überlauf
     height: 100dvh;
     z-index: 95;
 

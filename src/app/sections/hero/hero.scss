@@ -30,6 +30,8 @@
 .hero__card {
   @include mixin.global_content_wrapper();
   position: relative;
+  // schmaler als der Viewport, damit die Karte auch auf kleinen Screens als Karte erkennbar bleibt
+  width: calc(100% - 2 * clamp(1rem, 4vw, 3rem));
   max-width: calc(var(--container-content-md) - 6rem);
   min-height: 47rem;
   padding: 2rem 2rem 1.5rem;
@@ -45,6 +47,14 @@
       hsl(from var(--primary-500) h s l / 0) 40%
     ),
     var(--tinted-gray-200);
+
+  // Tablet und Handy: alles untereinander, Foto unten bündig
+  @include mixin.respond-to(lg) {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding: 1.5rem 1.25rem 0;
+  }
 }
 
 .hero__title {
@@ -57,12 +67,23 @@
   text-transform: uppercase;
   white-space: nowrap;
   color: var(--neutral-900);
+
+  // zweizeilig „TIMO / BÖNING“, damit der Name groß bleibt
+  @include mixin.respond-to(sm) {
+    font-size: calc(27vw - 1.25rem); // „BÖNING“ ist ca. 3.5 × so breit wie hoch
+    line-height: 0.9;
+    white-space: normal;
+  }
 }
 
 .hero__content {
   position: relative;
   z-index: 1;
   margin-top: 4rem;
+
+  @include mixin.respond-to(lg) {
+    margin-top: 2rem;
+  }
 }
 
 .hero__subtitle {
@@ -72,10 +93,15 @@
   line-height: 1.2;
   white-space: pre-line;
   color: var(--neutral-900);
+
+  @include mixin.respond-to(lg) {
+    margin-bottom: 1.5rem;
+  }
 }
 
 .hero__actions {
   @include mixin.flexbox(row, flex-start, center, 0.5rem);
+  flex-wrap: wrap;
 }
 
 .hero__intro {
@@ -87,6 +113,12 @@
   margin: 0;
   line-height: 1.65;
   color: var(--neutral-900);
+
+  @include mixin.respond-to(lg) {
+    position: static;
+    max-width: 30rem;
+    margin-top: 2rem;
+  }
 }
 
 // liegt über dem Titel, unten von der Karte angeschnitten
@@ -97,6 +129,19 @@
   z-index: 2;
   width: 31rem;
   pointer-events: none;
+
+  // kleine Desktops: kleiner, damit es den Untertitel nicht verdeckt
+  @include mixin.respond-to(xl) {
+    width: 40%;
+    bottom: -8rem;
+  }
+
+  @include mixin.respond-to(lg) {
+    position: static;
+    align-self: center;
+    width: min(22rem, 85%);
+    margin-top: 1.5rem;
+  }
 
   img {
     display: block;
