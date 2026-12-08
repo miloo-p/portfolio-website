@@ -149,12 +149,12 @@
   transform: perspective(1000px) rotateY(15deg) rotateX(-5deg);
   animation: code-editor-float 10s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
 
+  // Handy: gleiche Größe wie auf dem Desktop, nur die Position wechselt
   @include mixin.respond-to(md) {
     position: relative;
     top: auto;
     left: auto;
-    width: 100%;
-    height: auto;
+    align-self: center;
     margin-top: -5rem;
   }
 
@@ -239,8 +239,6 @@
     @include mixin.respond-to(md) {
       top: auto;
       left: auto;
-      width: 100%;
-      height: auto;
     }
   }
 }
