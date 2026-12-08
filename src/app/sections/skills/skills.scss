@@ -171,21 +171,3 @@
     animation: none;
   }
 }
-
-@keyframes bear-blink {
-  0%,
-  40%,
-  44%,
-  88%,
-  91%,
-  94%,
-  100% {
-    transform: scaleY(0);
-  }
-
-  42%,
-  89.5%,
-  92.5% {
-    transform: scaleY(1);
-  }
-}

@@ -53,13 +53,6 @@
   }
 }
 
-@keyframes header-solid {
-  from {
-    background-color: transparent;
-    backdrop-filter: none;
-  }
-}
-
 .header__wrapper {
   @include mixin.flexbox(row, space-between, center, 0);
   @include mixin.global_content_wrapper();
