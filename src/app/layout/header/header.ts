@@ -2,7 +2,7 @@ import { Component, HostListener, signal, inject, Renderer2, OnDestroy } from '@
 import { CommonModule, DOCUMENT } from '@angular/common';
 import { PageNavigation } from '../../shared/components/page-navigation/page-navigation';
 import { BtnCtaPrimary } from '../../shared/components/btn-cta-primary/btn-cta-primary';
-import { Router } from '@angular/router';
+import { RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
 /**
@@ -11,12 +11,11 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
  */
 @Component({
   selector: 'app-header',
-  imports: [CommonModule, PageNavigation, BtnCtaPrimary, TranslatePipe],
+  imports: [CommonModule, RouterLink, PageNavigation, BtnCtaPrimary, TranslatePipe],
   templateUrl: './header.html',
   styleUrl: './header.scss',
 })
 export class Header implements OnDestroy {
-  private router = inject(Router);
   private translateService = inject(TranslateService);
   private renderer = inject(Renderer2);
   private document = inject(DOCUMENT);
@@ -84,13 +83,6 @@ export class Header implements OnDestroy {
     }
   }
 
-  /**
-   * Closes the mobile menu and navigates to the landing page.
-   */
-  goToHome() {
-    this.closeMenu();
-    this.router.navigate(['/']);
-  }
 
   /**
    * Switches the UI language, saves the choice in `localStorage`

@@ -154,7 +154,7 @@
     margin: 0.5rem 0 0;
     font-family: var(--font-mono);
     font-size: var(--fs-body-small);
-    color: mixin.tone(var(--tinted-gray-400), var(--tinted-gray-600));
+    color: mixin.tone(var(--tinted-gray-400), var(--tinted-gray-700));
   }
 
   &__description {
