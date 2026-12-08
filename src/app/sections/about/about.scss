@@ -1,13 +1,10 @@
 @use '../../../styles/abstracts/mixins' as mixin;
 
-// setzt die Topo-Linien des Heros fort und läuft nach unten aus;
-// Versatz = Hero-Höhe bei 1440px (10rem oben + 47rem Karte + Sektionsabstand)
+// lässt die Topo-Linien des Wrappers .topo (Landing Page) nach unten auslaufen
 .about__container {
   padding-block: var(--section-space);
   overflow-x: hidden;
-  background:
-    linear-gradient(to bottom, hsl(from var(--bg-light) h s l / 0) 0, var(--bg-light) 24rem),
-    var(--bg-light) url('/assets/images/redesign/topo-lines.svg') center calc(-57rem - var(--section-space)) / 2560px auto no-repeat;
+  background: linear-gradient(to bottom, hsl(from var(--bg-light) h s l / 0) 0, var(--bg-light) 24rem);
 }
 
 .about__wrapper {

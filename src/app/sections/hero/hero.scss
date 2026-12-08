@@ -8,18 +8,8 @@
 .hero {
   margin-top: -9rem;
   padding-block: 10rem var(--section-space);
-  background:
-    linear-gradient(to bottom, var(--bg-light) 3rem, hsl(from var(--bg-light) h s l / 0) 10rem),
-    // blendet die Bildkanten erst bei Viewports über 2400px aus
-    linear-gradient(
-      to right,
-      var(--bg-light) calc(50% - 1280px),
-      hsl(from var(--bg-light) h s l / 0) calc(50% - 1080px),
-      hsl(from var(--bg-light) h s l / 0) calc(50% + 1080px),
-      var(--bg-light) calc(50% + 1280px)
-    ),
-    // feste Größe, mittig: das Zentrum der Ringe bleibt hinter dem Foto
-    var(--bg-light) url('/assets/images/redesign/topo-lines.svg') center top / 2560px auto no-repeat;
+  // die Topo-Linien selbst liegen im Wrapper .topo der Landing Page
+  background: linear-gradient(to bottom, var(--bg-light) 3rem, hsl(from var(--bg-light) h s l / 0) 10rem);
 
   @include mixin.respond-to(xl) {
     margin-top: -7rem;
