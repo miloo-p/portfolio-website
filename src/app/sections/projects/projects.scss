@@ -81,7 +81,7 @@
     }
   }
 
-  // Screenshot in Schwarz-Weiß wie Hero-Foto, Wolken und Bäume; Farbe bei Hover/Fokus
+  // Screenshot in Schwarz-Weiß wie Hero-Foto, Wolken und Bäume; Farbe bei Hover/Fokus (Touch: immer)
   &__media {
     position: relative;
     overflow: hidden;
@@ -164,6 +164,18 @@
     }
 
     .project__actions {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+
+  // Touch kennt kein Hover: Farbe und Buttons gleich zeigen
+  @media (hover: none) {
+    &__thumb {
+      filter: none;
+    }
+
+    &__actions {
       opacity: 1;
       translate: 0 0;
     }
