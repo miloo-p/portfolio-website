@@ -23,8 +23,9 @@ export class Woodscene implements OnDestroy {
   private observer?: IntersectionObserver;
 
   /**
-   * Fireflies in the forest scene: position in % of the scene, size in px, drift in px,
-   * duration in s. `front` ones sit in front of the front tree row.
+   * Fireflies in the forest scene: position in % of the scene, size in px, wander range in px,
+   * flash cycle `d` and wander loop `w` in s with their negative start offsets `fd`/`wd`.
+   * `double` ones flash twice per cycle, `front` ones sit in front of the front tree row.
    */
   protected readonly fireflies = Array.from({ length: 48 }, (_, i) => {
     const rnd = (n: number) => {
@@ -36,9 +37,13 @@ export class Woodscene implements OnDestroy {
       x: ((i * 61.8) % 100) + rnd(1) * 2,
       y: front ? 32 + rnd(2) * 50 : 38 + rnd(2) * 32,
       s: front ? 3 + rnd(3) * 2.5 : 2 + rnd(3) * 1.2,
-      dx: (rnd(4) - 0.5) * 32,
-      dy: (rnd(5) - 0.5) * 28,
-      d: 5 + rnd(6) * 5,
+      dx: (rnd(4) - 0.5) * 100,
+      dy: (rnd(5) - 0.5) * 48,
+      d: 4 + rnd(6) * 5,
+      w: 14 + rnd(7) * 12,
+      fd: -rnd(8) * 9,
+      wd: -rnd(9) * 26,
+      double: i % 4 === 1,
       front,
     };
   });

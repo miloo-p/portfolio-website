@@ -132,15 +132,78 @@
 }
 
 // Woodscene
-@keyframes firefly-glow {
-  0%,
-  100% {
+@keyframes firefly-flash {
+  0% {
     opacity: 0;
+    scale: 0.6;
+    transform: translateY(0);
+    animation-timing-function: ease-in;
   }
 
-  25%,
-  75% {
-    opacity: 0.9;
+  4% {
+    transform: translateY(0.125rem);
+    animation-timing-function: ease-out;
+  }
+
+  10% {
+    opacity: 1;
+    scale: 1;
+  }
+
+  16% {
+    opacity: 0.8;
+  }
+
+  26% {
+    opacity: 0;
+    scale: 0.7;
+    transform: translateY(-0.75rem);
+    animation-timing-function: ease-in-out;
+  }
+
+  100% {
+    opacity: 0;
+    scale: 0.6;
+    transform: translateY(0);
+  }
+}
+
+@keyframes firefly-flash-double {
+  0% {
+    opacity: 0;
+    scale: 0.6;
+    transform: translateY(0);
+  }
+
+  4% {
+    transform: translateY(0.125rem);
+  }
+
+  8% {
+    opacity: 1;
+    scale: 1;
+  }
+
+  12% {
+    opacity: 0.1;
+    scale: 0.7;
+  }
+
+  16% {
+    opacity: 1;
+    scale: 1;
+  }
+
+  26% {
+    opacity: 0;
+    scale: 0.7;
+    transform: translateY(-0.75rem);
+  }
+
+  100% {
+    opacity: 0;
+    scale: 0.6;
+    transform: translateY(0);
   }
 }
 
@@ -150,8 +213,25 @@
   }
 }
 
-@keyframes firefly-drift {
-  to {
-    translate: var(--dx) var(--dy);
+@keyframes firefly-wander {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+
+  22% {
+    translate: calc(var(--dx) * 0.5) calc(var(--dy) * -0.6);
+  }
+
+  41% {
+    translate: calc(var(--dx) * -0.2) calc(var(--dy) * -1);
+  }
+
+  63% {
+    translate: calc(var(--dx) * -0.8) calc(var(--dy) * 0.2);
+  }
+
+  82% {
+    translate: calc(var(--dx) * 0.3) calc(var(--dy) * 0.7);
   }
 }
