@@ -68,12 +68,6 @@
       background-color: var(--bg-light);
     }
   }
-  &.is-resizing {
-    &::before,
-    &::after {
-      transition: none;
-    }
-  }
 
   &:has(a:hover)::before,
   &:has(a:hover)::after {

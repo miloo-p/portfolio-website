@@ -140,6 +140,10 @@
 // ==========================================
 .header__mobile-menu {
   display: contents;
+  // geschlossener Zustand gilt schon am Desktop (ohne Box wirkungslos): sonst startet am Umbruch (1200px)
+  // ein Übergang von 1 auf 0 und das Menü blitzt kurz auf
+  opacity: 0;
+  transform: translateY(-1rem);
 
   @include mixin.respond-to(xl) {
     display: flex;
@@ -158,10 +162,8 @@
     padding-bottom: 3rem;
     overflow-y: auto;
 
-    opacity: 0;
     visibility: hidden;
     pointer-events: none;
-    transform: translateY(-1rem);
     transition:
       opacity 0.3s ease,
       visibility 0.3s ease,

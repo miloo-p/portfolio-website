@@ -1,4 +1,4 @@
-import { Component, HostListener, signal, Output, EventEmitter } from '@angular/core';
+import { Component, HostListener, Output, EventEmitter } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 
@@ -12,9 +12,7 @@ import { TranslatePipe } from '@ngx-translate/core';
   styleUrl: './page-navigation.scss',
 })
 export class PageNavigation {
-  /** True while the window is being resized. Used to suppress transitions during resizing. */
-  isResizing = signal(false);
-  private resizeTimer: any;
+  private resizeTimer?: ReturnType<typeof setTimeout>;
 
   /** Emits when a navigation link was clicked, so the parent can close the mobile menu. */
   @Output() linkClicked = new EventEmitter<void>();
@@ -27,15 +25,17 @@ export class PageNavigation {
   }
 
   /**
-   * Sets {@link isResizing} while the window is being resized
-   * and resets it 200 ms after the last resize event.
+   * Marks the page with `is-resizing` while the window is being resized and removes it
+   * 200 ms after the last resize event. The header suppresses its transitions meanwhile,
+   * so the navigation does not visibly fade when it switches layout at 1200px.
+   * Set on `<html>` directly: the class must apply in the same frame as the new layout.
    */
   @HostListener('window:resize')
   onResize() {
-    this.isResizing.set(true);
+    document.documentElement.classList.add('is-resizing');
     clearTimeout(this.resizeTimer);
     this.resizeTimer = setTimeout(() => {
-      this.isResizing.set(false);
+      document.documentElement.classList.remove('is-resizing');
     }, 200);
   }
 }
