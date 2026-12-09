@@ -129,7 +129,7 @@
   }
 }
 
-@media (width > #{var.$breakpoint-md}) and (width <= #{var.$breakpoint-lg}) {
+@media (width > #{var.$breakpoint-sm}) and (width <= #{var.$breakpoint-lg}) {
   .hero__card {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
@@ -156,7 +156,23 @@
     grid-row: 1 / -1;
     align-self: end;
     justify-self: end;
-    width: calc(100% + 6rem);
+    width: 100%;
     margin-top: calc(var(--fs-hero-title) * 0.4);
+  }
+}
+
+@media (width > #{var.$breakpoint-sm}) and (width <= #{var.$breakpoint-md}) {
+  .hero__card {
+    grid-template-columns: minmax(calc(var(--fs-hero-subtitle) * 9.5), 1fr) minmax(0, 1fr);
+  }
+
+  .hero__intro {
+    max-width: none;
+    margin-right: 1.5rem;
+  }
+
+  .hero__portrait {
+    width: calc(100% + 3rem);
+    max-width: none;
   }
 }
