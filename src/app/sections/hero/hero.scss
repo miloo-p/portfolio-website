@@ -1,4 +1,5 @@
 @use '../../../styles/abstracts/mixins' as mixin;
+@use '../../../styles/abstracts/variables' as var;
 
 :host {
   display: block;
@@ -125,5 +126,30 @@
     align-self: center;
     width: min(24rem, 100%);
     margin-top: 1.5rem;
+  }
+}
+
+@media (width > #{var.$breakpoint-md}) and (width <= #{var.$breakpoint-lg}) {
+  .hero__card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto auto auto 1fr;
+  }
+
+  .hero__title {
+    grid-column: 1 / -1;
+  }
+
+  .hero__intro {
+    max-width: 24rem;
+  }
+
+  .hero__portrait {
+    grid-column: 2;
+    grid-row: 2 / -1;
+    align-self: end;
+    justify-self: end;
+    width: calc(100% + 6rem);
+    margin-top: 2.5rem;
   }
 }
