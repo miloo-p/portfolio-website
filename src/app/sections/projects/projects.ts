@@ -68,7 +68,7 @@ export class Projects implements OnDestroy {
       iconUrl: 'assets/images/project-thumbnails/project_incusync.webp',
       mediaColor: '#0a0d0c',
       description: 'PROJECTS.ITEMS.INCUSYNC.DESCRIPTION',
-      techStack: ['Angular', 'TypeScript', 'SCSS'],
+      techStack: ['Angular', 'TypeScript', 'SCSS', 'SVG', 'Vitest'],
       liveUrl: 'https://miloo-p.github.io/incu-sync/',
       gitUrl: 'https://github.com/miloo-p/incu-sync',
       detailUrl: '/projects/incusync',
