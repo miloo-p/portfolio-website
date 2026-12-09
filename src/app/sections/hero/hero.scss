@@ -1,6 +1,8 @@
 @use '../../../styles/abstracts/mixins' as mixin;
 @use '../../../styles/abstracts/variables' as var;
 
+$portrait-beside-text: 700px;
+
 :host {
   display: block;
 }
@@ -87,6 +89,10 @@
   @include mixin.respond-to(lg) {
     margin-bottom: 1.5rem;
   }
+
+  @include mixin.respond-to(xsm) {
+    font-size: min(var(--fs-hero-subtitle), calc((100vw - 4.5rem) / 9.6));
+  }
 }
 
 .hero__actions {
@@ -124,12 +130,15 @@
   @include mixin.respond-to(lg) {
     position: static;
     align-self: center;
-    width: min(24rem, 100%);
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: top;
     margin-top: 1.5rem;
   }
 }
 
-@media (width > #{var.$breakpoint-sm}) and (width <= #{var.$breakpoint-lg}) {
+@media (width > #{$portrait-beside-text}) and (width <= #{var.$breakpoint-lg}) {
   .hero__card {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
@@ -157,11 +166,12 @@
     align-self: end;
     justify-self: end;
     width: 100%;
+    aspect-ratio: auto;
     margin-top: calc(var(--fs-hero-title) * 0.4);
   }
 }
 
-@media (width > #{var.$breakpoint-sm}) and (width <= #{var.$breakpoint-md}) {
+@media (width > #{$portrait-beside-text}) and (width <= #{var.$breakpoint-md}) {
   .hero__card {
     grid-template-columns: minmax(calc(var(--fs-hero-subtitle) * 9.5), 1fr) minmax(0, 1fr);
   }
