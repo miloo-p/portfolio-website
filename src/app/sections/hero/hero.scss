@@ -1,4 +1,7 @@
 @use '../../../styles/abstracts/mixins' as mixin;
+@use '../../../styles/abstracts/variables' as var;
+
+$portrait-beside-text: 700px;
 
 :host {
   display: block;
@@ -60,7 +63,7 @@
 
   @include mixin.respond-to(sm) {
     font-size: calc(27vw - 1.25rem);
-    line-height: 0.9;
+    line-height: 1.1;
     white-space: normal;
   }
 }
@@ -85,6 +88,10 @@
 
   @include mixin.respond-to(lg) {
     margin-bottom: 1.5rem;
+  }
+
+  @include mixin.respond-to(xsm) {
+    font-size: min(var(--fs-hero-subtitle), calc((100vw - 4.5rem) / 9.6));
   }
 }
 
@@ -112,27 +119,70 @@
 
 .hero__portrait {
   position: absolute;
+  top: calc(2rem + var(--fs-hero-title) * 0.28);
   right: 1.75rem;
-  bottom: -15rem;
   z-index: 2;
-  width: 31rem;
+  display: block;
+  width: min(38rem, 58%);
+  height: auto;
   pointer-events: none;
-
-  @include mixin.respond-to(xl) {
-    width: 40%;
-    bottom: -8rem;
-  }
 
   @include mixin.respond-to(lg) {
     position: static;
     align-self: center;
-    width: min(22rem, 85%);
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: top;
     margin-top: 1.5rem;
   }
+}
 
-  img {
-    display: block;
+@media (width > #{$portrait-beside-text}) and (width <= #{var.$breakpoint-lg}) {
+  .hero__card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto auto auto 1fr;
+  }
+
+  .hero__title {
+    grid-area: 1 / 1 / 2 / -1;
+  }
+
+  .hero__content {
+    grid-area: 2 / 1;
+  }
+
+  .hero__intro {
+    grid-area: 3 / 1 / -1 / 2;
+    align-self: end;
+    max-width: 24rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero__portrait {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    align-self: end;
+    justify-self: end;
     width: 100%;
-    height: auto;
+    aspect-ratio: auto;
+    margin-top: calc(var(--fs-hero-title) * 0.4);
+  }
+}
+
+@media (width > #{$portrait-beside-text}) and (width <= #{var.$breakpoint-md}) {
+  .hero__card {
+    grid-template-columns: minmax(calc(var(--fs-hero-subtitle) * 9.5), 1fr) minmax(0, 1fr);
+  }
+
+  .hero__intro {
+    max-width: none;
+    margin-right: 1.5rem;
+  }
+
+  .hero__portrait {
+    width: calc(100% + 3rem);
+    max-width: none;
   }
 }

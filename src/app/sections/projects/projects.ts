@@ -28,7 +28,8 @@ interface Project {
 }
 
 /**
- * Projects section: all projects stacked as cards with screenshot, tech stack and links.
+ * Projects section: the featured project as a wide card, the others as tiles in a two-column grid,
+ * each with screenshot, tech stack and links.
  * Darkens the whole page while it crosses the middle of the viewport.
  */
 @Component({
@@ -60,8 +61,18 @@ export class Projects implements OnDestroy {
     document.documentElement.classList.remove('is-projects-in-view');
   }
 
-  /** The projects to showcase. */
+  /** The projects to showcase; the first one is shown as a wide card. */
   public myProjects: Project[] = [
+    {
+      name: 'PROJECTS.ITEMS.INCUSYNC.NAME',
+      iconUrl: 'assets/images/project-thumbnails/project_incusync.webp',
+      mediaColor: '#0a0d0c',
+      description: 'PROJECTS.ITEMS.INCUSYNC.DESCRIPTION',
+      techStack: ['Angular', 'TypeScript', 'SCSS', 'SVG', 'Vitest'],
+      liveUrl: 'https://miloo-p.github.io/incu-sync/',
+      gitUrl: 'https://github.com/miloo-p/incu-sync',
+      detailUrl: '/projects/incusync',
+    },
     {
       name: 'PROJECTS.ITEMS.JOIN.NAME',
       iconUrl: 'assets/images/project-thumbnails/project_join.webp',
@@ -114,15 +125,5 @@ export class Projects implements OnDestroy {
       liveUrl: '',
       gitUrl: '',
     }, */
-    {
-      name: 'PROJECTS.ITEMS.INCUSYNC.NAME',
-      iconUrl: 'assets/images/project-thumbnails/project_incusync.webp',
-      mediaColor: '#0a0d0c',
-      description: 'PROJECTS.ITEMS.INCUSYNC.DESCRIPTION',
-      techStack: ['Angular', 'TypeScript', 'SCSS'],
-      liveUrl: 'https://miloo-p.github.io/incu-sync/',
-      gitUrl: 'https://github.com/miloo-p/incu-sync',
-      detailUrl: '/projects/incusync',
-    },
   ];
 }
