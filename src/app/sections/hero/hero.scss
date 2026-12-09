@@ -113,11 +113,11 @@
 
 .hero__portrait {
   position: absolute;
-  top: calc(2rem + var(--fs-hero-title) * 0.66);
+  top: calc(2rem + var(--fs-hero-title) * 0.42);
   right: 1.75rem;
   z-index: 2;
   display: block;
-  width: min(38rem, 50%);
+  width: min(38rem, 56%);
   height: auto;
   pointer-events: none;
 
