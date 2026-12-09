@@ -70,7 +70,7 @@
       },
       "INCUSYNC": {
         "NAME": "INCUSYNC",
-        "DESCRIPTION": "Ein inoffizielles Konfigurationstool für Equalizer APO, gebaut mit Angular, TypeScript und Canvas. Es übersetzt die Werte eines Hörtests in eine fertige Equalizer-Datei, damit Menschen mit Hörverlust ihren PC-Sound ohne Technikwissen anpassen können. Im Fokus: Barrierefreiheit und klare Nutzerführung. Die Preview ist aktuell nur am Desktop nutzbar."
+        "DESCRIPTION": "Ein inoffizielles Konfigurationstool für Equalizer APO, gebaut mit Angular, TypeScript und SVG. Es übersetzt die Werte eines Hörtests in eine fertige Equalizer-Datei, damit Menschen mit Hörverlust ihren PC-Sound ohne Technikwissen anpassen können. Im Fokus: Barrierefreiheit und klare Nutzerführung. Die Preview ist aktuell nur am Desktop nutzbar."
       }
     }
   },
