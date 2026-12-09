@@ -112,27 +112,18 @@
 
 .hero__portrait {
   position: absolute;
+  top: calc(2rem + var(--fs-hero-title) * 0.66);
   right: 1.75rem;
-  bottom: -15rem;
   z-index: 2;
-  width: 31rem;
+  display: block;
+  width: min(38rem, 50%);
+  height: auto;
   pointer-events: none;
-
-  @include mixin.respond-to(xl) {
-    width: 40%;
-    bottom: -8rem;
-  }
 
   @include mixin.respond-to(lg) {
     position: static;
     align-self: center;
-    width: min(22rem, 85%);
+    width: min(24rem, 100%);
     margin-top: 1.5rem;
-  }
-
-  img {
-    display: block;
-    width: 100%;
-    height: auto;
   }
 }
