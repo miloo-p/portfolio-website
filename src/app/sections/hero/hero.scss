@@ -61,7 +61,7 @@
 
   @include mixin.respond-to(sm) {
     font-size: calc(27vw - 1.25rem);
-    line-height: 0.9;
+    line-height: 1.1;
     white-space: normal;
   }
 }
