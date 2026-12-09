@@ -176,10 +176,10 @@
     @include mixin.flexbox(row, flex-start, center, 0.75rem);
     flex-wrap: wrap;
     margin-top: 1.5rem;
-    opacity: 0;
-    translate: 0 0.75rem;
+    filter: grayscale(1);
+    translate: 0 0.125rem;
     transition:
-      opacity 0.35s ease,
+      filter 0.4s ease,
       translate 0.35s ease;
   }
 
@@ -196,18 +196,18 @@
     }
 
     .project__actions {
-      opacity: 1;
+      filter: none;
       translate: 0 0;
     }
   }
 
   @media (hover: none) {
-    &__media {
+    &__media,
+    &__actions {
       filter: none;
     }
 
     &__actions {
-      opacity: 1;
       translate: 0 0;
     }
   }
