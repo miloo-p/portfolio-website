@@ -121,7 +121,7 @@
       },
       "STUDIO": {
         "TITLE": "UI im Look von Studio-Hardware",
-        "TEXT": "Das Interface habe ich in Figma als Dark-UI im Stil eines Studio-Geräts entworfen: gebürstetes Aluminium, Schrauben, Anzeigen wie LEDs. Die Farben folgen der Audiometrie, Blautöne für das linke, Rot für das rechte Ohr. Das Audiogramm ist ein SVG nach medizinischer Konvention, 0 dB oben und Hörverlust nach unten. Eingabefelder und Kurve hängen an denselben Signals: Eine neue Zahl verschiebt sofort den Punkt im Graphen und umgekehrt."
+        "TEXT": "Das Interface habe ich direkt im Browser als Dark-UI im Stil eines Studio-Geräts gestaltet: gebürstetes Aluminium, Schrauben, Anzeigen wie LEDs. Die Farben folgen der Audiometrie, Blautöne für das linke, Rot für das rechte Ohr. Das Audiogramm ist ein SVG nach medizinischer Konvention, 0 dB oben und Hörverlust nach unten. Eingabefelder und Kurve hängen an denselben Signals: Eine neue Zahl verschiebt sofort den Punkt im Graphen und umgekehrt."
       }
     },
     "STATUS": {

@@ -3,7 +3,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { HighlightCard } from '../highlight-card/highlight-card';
 
 /**
- * Highlight: the dark studio-hardware UI designed in Figma and the SVG audiogram.
+ * Highlight: the dark studio-hardware UI designed directly in the browser and the SVG audiogram.
  */
 @Component({
   selector: 'app-highlight-studio-ui',

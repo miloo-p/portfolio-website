@@ -121,7 +121,7 @@
       },
       "STUDIO": {
         "TITLE": "UI styled like studio hardware",
-        "TEXT": "I designed the interface in Figma as a dark UI in the style of studio hardware: brushed aluminium, screws, LED-like displays. The colours follow audiometry, blue tones for the left ear and red for the right. The audiogram is an SVG drawn by medical convention, with 0 dB at the top and hearing loss going down. Input fields and curve share the same signals: a new number moves the point in the graph immediately, and vice versa."
+        "TEXT": "I designed the interface directly in the browser as a dark UI in the style of studio hardware: brushed aluminium, screws, LED-like displays. The colours follow audiometry, blue tones for the left ear and red for the right. The audiogram is an SVG drawn by medical convention, with 0 dB at the top and hearing loss going down. Input fields and curve share the same signals: a new number moves the point in the graph immediately, and vice versa."
       }
     },
     "STATUS": {
