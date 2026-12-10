@@ -58,7 +58,7 @@
       },
       "CODERR": {
         "NAME": "Coderr Rest API",
-        "DESCRIPTION": "Das Backend für eine Freelancer-Plattform, gebaut mit Python, Django und Django REST Framework. Das Frontend war von der Developer Akademie vorgegeben, das komplette Backend stammt von mir. Über die REST-API erstellen Anbieter ihre Angebote, Kunden bestellen und bewerten sie. Token-Authentifizierung, rollenbasierte Berechtigungen, Filter, Suche und Pagination sowie automatisierte Tests sichern die Endpunkte ab."
+        "DESCRIPTION": "Das Backend für eine Freelancer-Plattform, gebaut mit Python, Django und Django REST Framework. Das Frontend war von der Developer Akademie vorgegeben, das komplette Backend stammt von mir. Über die REST-API erstellen Anbieter:innen ihre Angebote, Kund:innen bestellen und bewerten sie. Token-Authentifizierung, rollenbasierte Berechtigungen, Filter, Suche und Pagination sowie automatisierte Tests sichern die Endpunkte ab."
       },
       "VIDEOFLIX": {
         "NAME": "Videoflix API",
@@ -80,7 +80,7 @@
     "EYEBROW": "Fallstudie · In Arbeit",
     "NAME": "IncuSync",
     "TAGLINE": "Vom Hörtest zur Equalizer-Datei",
-    "LEAD": "IncuSync übersetzt ein Tonaudiogramm in eine fertige Konfiguration für Equalizer APO. Wer schlecht hört, trägt seine Werte ein und bekommt eine Datei, die den PC-Sound an das eigene Gehör anpasst – ohne Wissen über Frequenzbänder oder Audio-Routing.",
+    "LEAD": "IncuSync übersetzt ein Tonaudiogramm in eine fertige Konfiguration für Equalizer APO. Wer schlecht hört, trägt die eigenen Werte ein und bekommt eine Datei, die den PC-Sound an das eigene Gehör anpasst – ohne Wissen über Frequenzbänder oder Audio-Routing.",
     "LIVE": "Live-Preview",
     "SHOT_HERO_ALT": "Startseite von IncuSync mit dem Slogan „Bring back the details you didn’t know you lost.“",
     "MISSION": {
@@ -146,10 +146,10 @@
       "TITLE": "Was ich gelernt habe",
       "TEXT": "Formeln aus der Fachliteratur sind ein Startpunkt, kein Ergebnis. Erst der Test mit echten Daten hat gezeigt, wo Theorie und Wirklichkeit auseinanderliegen. Seitdem schreibe ich jede Entscheidung samt Begründung in die Roadmap, auch die, die ich später wieder umwerfe."
     },
-    "DISCLAIMER": "IncuSync ist kein Medizinprodukt und ersetzt keine Hörgeräte-Anpassung. Es ist ein unabhängiges Projekt ohne Verbindung zu den Entwicklern von Equalizer APO."
+    "DISCLAIMER": "IncuSync ist kein Medizinprodukt und ersetzt keine Hörgeräte-Anpassung. Es ist ein unabhängiges Projekt ohne Verbindung zu Equalizer APO."
   },
   "TESTIMONIALS": {
-    "TITLE": "Kollegen und Freunde auf meinem Weg",
+    "TITLE": "Kolleg:innen und Freund:innen auf meinem Weg",
     "SUBTITLE": "Gute Software entsteht im Team",
     "ITEMS": {
       "1": {
