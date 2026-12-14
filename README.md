@@ -20,7 +20,7 @@ Besonderer Wert wurde auf ein komplett eigenständiges UI/UX-Design gelegt. Abwe
 * **Modulare Angular-Architektur:** Strikte Aufteilung der UI in gekapselte, wiederverwendbare Komponenten (z. B. Project-Cards, Kontaktformular, Navigation).
 * **Custom Styling (SCSS):** Bewusster Verzicht auf schwere CSS-Frameworks wie Bootstrap. Stattdessen wurde eine maßgeschneiderte, wartbare SCSS-Struktur mit globalen Variablen und Mixins implementiert, um das eigene Design-System pixelgenau umzusetzen.
 * **Responsive Design:** Die gesamte Anwendung ist nahtlos responsiv entwickelt und bietet optimale Layout-Übergänge von Mobile bis Desktop.
-* **Fallstudie als eigene Seite:** [IncuSync](https://timo-boening.de/projects/incusync) läuft unter `/projects/incusync` als lazy geladene Route, damit das Haupt-Bundle nicht wächst. Der Tab-Titel folgt der gewählten Sprache, der Canonical-Link der Route; die Highlights sind eigenständige Komponenten. Nach demselben Muster zeigt [BubblePOP](https://timo-boening.de/projects/bubblepop) ein Konzept vor dem Pilotstart.
+* **Fallstudie als eigene Seite:** [IncuSync](https://timo-boening.de/projects/incusync) läuft unter `/projects/incusync` als lazy geladene Route, damit das Haupt-Bundle nicht wächst. Der Tab-Titel folgt der gewählten Sprache, der Canonical-Link der Route; die Infografiken sind eigenständige Komponenten. Nach demselben Muster zeigt [BubblePOP](https://timo-boening.de/projects/bubblepop) ein Konzept vor dem Pilotstart.
 * **Formular-Validierung & API-Anbindung:** Implementierung eines Kontaktformulars mit clientseitiger Validierung, asynchronem Nachrichten-Versand und Honeypot gegen Spam.
 
 ## Designentscheidungen im Code
