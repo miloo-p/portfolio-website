@@ -72,6 +72,13 @@
         "NAME": "INCUSYNC",
         "DESCRIPTION": "An unofficial configuration tool for Equalizer APO, built with Angular, TypeScript and SVG. It turns the results of a hearing test into a ready-to-use equalizer file, so people with hearing loss can adjust their PC sound without technical knowledge. The focus: accessibility and clear user guidance. The preview currently works on desktop only."
       }
+    },
+    "CONCEPT": {
+      "TITLE": "Not everything starts in the editor",
+      "SUBTITLE": "BubblePOP starts with a conversation",
+      "TEXT_BEFORE": "One question from my work in media education won’t let me go: how do people use media on their own terms instead of just reacting to it? With BubblePOP, I’m now taking this idea into the way we deal with distressing social media feeds. Before the first line of code is written, there will be expert conversations, interviews and a small field test without any software. I show the whole approach on the ",
+      "LINK": "BubblePOP concept page",
+      "TEXT_AFTER": "."
     }
   },
   "PROJECT_DETAIL": {

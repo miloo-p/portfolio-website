@@ -46,5 +46,18 @@
         </li>
       }
     </ul>
+    <div class="concept" appReveal>
+      <div class="project__header">
+        <h2>{{ 'PROJECTS.CONCEPT.TITLE' | translate }}</h2>
+        <p class="subtitle">{{ 'PROJECTS.CONCEPT.SUBTITLE' | translate }}</p>
+      </div>
+      <p class="concept__text">
+        {{ 'PROJECTS.CONCEPT.TEXT_BEFORE' | translate
+        }}<a class="project__more" routerLink="/projects/bubblepop">{{
+          'PROJECTS.CONCEPT.LINK' | translate
+        }}</a
+        >{{ 'PROJECTS.CONCEPT.TEXT_AFTER' | translate }}
+      </p>
+    </div>
   </div>
 </section>
