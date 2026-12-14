@@ -148,6 +148,154 @@
     },
     "DISCLAIMER": "IncuSync ist kein Medizinprodukt und ersetzt keine Hörgeräte-Anpassung. Es ist ein unabhängiges Projekt ohne Verbindung zu Equalizer APO."
   },
+  "BUBBLEPOP": {
+    "TITLE": "BubblePOP – Konzept",
+    "EYEBROW": "Konzept & UX-Research · Arbeitstitel · Vor Pilotstart",
+    "NAME": "BubblePOP",
+    "TAGLINE": "Den eigenen Feed verstehen und bewusst gestalten",
+    "LEAD": "Social-Media-Feeds kippen oft schleichend, von belastenden Alltagsinhalten bis zu Extrempositionen. BubblePOP ist ein gemeinnützig gedachtes Begleitprogramm, das Menschen hilft, ihren Feed zu verstehen und durch eigenes Verhalten wieder aktiv umzubauen. Auf dieser Seite gibt es bewusst noch keine fertigen App-Screens: Bevor die erste Zeile Code entsteht, prüfe ich, ob der Ansatz im Alltag wirklich trägt.",
+    "PROBLEM": {
+      "TITLE": "Warum versteckte Resets allein nicht reichen",
+      "TEXT": "Algorithmen belohnen Verweildauer und Interaktion, nicht Wohlbefinden. Inhalte, die ärgern, berühren oder verunsichern, halten am längsten fest und werden deshalb häufiger ausgespielt. Studien wie DAK/UKE (2025) und Amnesty (2025) zeigen, wie schnell Feeds dadurch kippen. Zwar bieten Plattformen heute Resets und Wortfilter, doch sie sind gut versteckt. Ohne verändertes Nutzungsverhalten kehrt der alte Feed nach kurzer Zeit zurück.",
+      "LOOP": {
+        "LABEL": "Die Feed-Schleife",
+        "CARDS": [
+          "Inhalt ärgert, berührt oder verunsichert",
+          "Man bleibt hängen und reagiert",
+          "Der Algorithmus verstärkt",
+          "Mehr davon im Feed"
+        ],
+        "REPEAT": "Danach beginnt die Schleife von vorn.",
+        "EXIT_TITLE": "Ausstieg mit BubblePOP",
+        "EXIT": [
+          "verstehen",
+          "bewusst anders reagieren",
+          "dranbleiben"
+        ]
+      }
+    },
+    "CONCEPT": {
+      "TITLE": "Begleitung statt Belehrung",
+      "TEXT": "Aus meiner medienpädagogischen Arbeit weiß ich, dass Verbote und Belehrungen selten etwas bewegen. Wirklich wirksam wird es erst, wenn Menschen verstehen, was passiert, und selbst ins Handeln kommen. BubblePOP setzt deshalb auf einen themenoffenen Grundpfad, der sowohl zur Selbsthilfe als auch als Baustein für Schulen, Beratungsstellen oder Kliniken funktionieren soll. Der wichtigste Grundsatz lautet Selbstbestimmung: Jede Person entscheidet selbst, was ihr guttut, ohne Bevormundung und mit Raum für Rückschritte.",
+      "PROGRAM": {
+        "LABEL": "Programm-Ablauf & Stichproben",
+        "STEPS": [
+          {
+            "TITLE": "Verstehen",
+            "TEXT": "Wie Algorithmen auf das eigene Verhalten reagieren."
+          },
+          {
+            "TITLE": "Eingreifen",
+            "TEXT": "Selbst festlegen, was belastet, dann Reset, Entfolgen, Stummschalten und Wortfilter nutzen."
+          },
+          {
+            "TITLE": "Gegengift (14 Tage)",
+            "TEXT": "Kurze tägliche Impulse, neue Gewohnheiten und geprüfte Alternativen. Rückschritte sind ausdrücklich erlaubt."
+          },
+          {
+            "TITLE": "Dranbleiben",
+            "TEXT": "Regelmäßiger Selbst-Check, um früh zu merken, wenn der Feed wieder kippt."
+          }
+        ],
+        "SAMPLES": [
+          {
+            "DAY": "Tag 0",
+            "TEXT": "Vorher-Stichprobe"
+          },
+          {
+            "DAY": "Tag 14",
+            "TEXT": "Nachher"
+          },
+          {
+            "DAY": "Tag 30",
+            "TEXT": "Haltbarkeit"
+          }
+        ],
+        "NOTE": "Teilnehmende zählen selbst, wie viele der ersten 30 Beiträge sich belastend anfühlen."
+      }
+    },
+    "VALIDATION": {
+      "TITLE": "Validierung vor der ersten Zeile Code",
+      "P1": "Das Problem ist gut belegt, die Lösung ist es noch nicht. Viele digitale Gesundheits- oder Medienangebote scheitern daran, dass Menschen sie nach wenigen Tagen abbrechen. Statt direkt eine Web-App zu entwickeln, teste ich die wichtigsten Annahmen zuerst ohne Software.",
+      "P2": "Im ersten Schritt stehen Gespräche mit Fachkräften sowie Interviews mit jungen Erwachsenen an. Dabei zählt echtes vergangenes Verhalten mehr als höfliche Zustimmung. Erst danach folgt ein kleiner, manuell begleiteter 14-Tage-Test per PDF und E-Mail mit 10 bis 15 Erwachsenen. Am Ende dieser Runde wird nüchtern entschieden: weiterbauen, umbauen oder stoppen.",
+      "INTERVIEW": {
+        "TITLE": "Interview-Prinzip: Über den Feed fragen, nicht über die Person",
+        "AVOID": "Vermeiden",
+        "BETTER": "Besser",
+        "QUESTIONS": [
+          {
+            "AVOID": "„Würdest du so eine App nutzen?“",
+            "BETTER": "„Wann hast du zuletzt versucht, deinen Feed zu ändern?“"
+          },
+          {
+            "AVOID": "„Findest du TikTok toxisch?“",
+            "BETTER": "„Wann hat dich dein Feed zuletzt gestört?“"
+          },
+          {
+            "AVOID": "„Fänden Sie das Programm sinnvoll?“",
+            "BETTER": "„Welches Angebot haben Sie zuletzt wirklich eingesetzt?“"
+          }
+        ]
+      },
+      "SIGNALS": {
+        "TITLE": "Signale im Gespräch einordnen",
+        "ITEMS": [
+          {
+            "TITLE": "Stark",
+            "TEXT": "Hat selbst schon entfolgt oder zurückgesetzt, ist gescheitert und meldet sich verbindlich für den Test an."
+          },
+          {
+            "TITLE": "Mittel",
+            "TEXT": "Schildert eine konkrete belastende Situation, hat aber bisher nichts unternommen."
+          },
+          {
+            "TITLE": "Schwach",
+            "TEXT": "Höfliche Zustimmung wie „Coole Idee“ oder „Sollte ich mal machen“."
+          }
+        ]
+      }
+    },
+    "GUARDRAILS": {
+      "TITLE": "Klare Leitplanken von Anfang an",
+      "TEXT": "Weil das Thema sensible Lebensbereiche berührt, sind ethische Grenzen und Datenschutz keine Nachgedanken, sondern Teil des Grundkonzepts.",
+      "ITEMS": [
+        {
+          "TITLE": "Kein Therapie-Ersatz",
+          "TEXT": "Kein Heilversprechen. Sensible Spezialpfade (etwa zu Essstörungen oder Radikalisierung) entstehen nur gemeinsam mit Fachpartnern."
+        },
+        {
+          "TITLE": "Sicherer Ausstieg",
+          "TEXT": "Jede Phase enthält sichtbare Hilfekontakte. Bei Anzeichen einer Krise endet die Begleitung sofort, mit Verweis an Fachstellen."
+        },
+        {
+          "TITLE": "Datensparsam ohne Konto",
+          "TEXT": "Die spätere Web-App soll ohne Login auskommen und Auswertungen lokal im Browser berechnen. Im Pilot werden nur anonyme Zahlen mit Einwilligung erhoben."
+        },
+        {
+          "TITLE": "Gemeinnützig gedacht",
+          "TEXT": "Wer Hilfe braucht, zahlt nicht. Ein späterer Betrieb soll über Förderung, Träger und Angebote für Fachkräfte getragen werden."
+        }
+      ]
+    },
+    "STATUS": {
+      "TITLE": "Mein Anteil und aktueller Stand",
+      "TEXT": "Idee, pädagogische Haltung, Programmstruktur und die Gestaltung der Leitfäden stammen von mir. Für die methodische Schärfung nutze ich KI-Tools wie Claude und Gemini gezielt als Sparringspartner, etwa um Annahmen kritisch zu hinterfragen, Interviewfragen zu prüfen und Schwachstellen im Testdesign sichtbar zu machen. Auswahl, ethische Grenzen und inhaltliche Verantwortung liegen dabei immer bei mir.",
+      "DONE_TITLE": "Fertig",
+      "DONE": [
+        "Grundkonzept und themenoffener 4-Schritte-Pfad",
+        "Validierungsplan für die Pilotphase ohne Software",
+        "Interview-Leitfäden für Fachkräfte und junge Erwachsene"
+      ],
+      "NEXT_TITLE": "Als Nächstes",
+      "NEXT": [
+        "Fachgespräche zur inhaltlichen Prüfung",
+        "Erste Interviews zu echtem Feed-Verhalten",
+        "Auswertung und Entscheidung über den Start des 14-Tage-Tests"
+      ],
+      "NOTE": "Sobald echte Ergebnisse vorliegen, schreibe ich diese Seite weiter. Perspektivisch möchte ich die Web-App auf Basis dieser Erkenntnisse selbst entwickeln."
+    },
+    "DISCLAIMER": "BubblePOP ist ein unabhängiges Konzept in der Prüfphase. Es ersetzt weder Therapie noch medizinische oder psychologische Beratung."
+  },
   "TESTIMONIALS": {
     "TITLE": "Kolleg:innen und Freund:innen auf meinem Weg",
     "SUBTITLE": "Gute Software entsteht im Team",

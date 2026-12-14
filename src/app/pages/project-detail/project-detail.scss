@@ -138,9 +138,17 @@
   @include mixin.grid(repeat(2, 1fr), start, 1.5rem 3rem);
   max-width: 46rem;
 
+  .case__text + & {
+    margin-top: 2rem;
+  }
+
   ul {
     margin: 0;
     padding-left: 1.25rem;
+  }
+
+  li {
+    text-wrap: balance;
   }
 
   li + li {

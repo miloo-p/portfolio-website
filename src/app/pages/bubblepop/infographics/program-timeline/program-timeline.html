@@ -1,0 +1,20 @@
+<figure class="program">
+  <figcaption>{{ 'BUBBLEPOP.CONCEPT.PROGRAM.LABEL' | translate }}</figcaption>
+  <ol class="program__steps">
+    @for (step of 'BUBBLEPOP.CONCEPT.PROGRAM.STEPS' | translate; track $index) {
+      <li>
+        <h3>{{ step.TITLE }}</h3>
+        <p>{{ step.TEXT }}</p>
+      </li>
+    }
+  </ol>
+  <ol class="program__samples">
+    @for (sample of 'BUBBLEPOP.CONCEPT.PROGRAM.SAMPLES' | translate; track $index) {
+      <li>
+        <strong>{{ sample.DAY }}</strong>
+        {{ sample.TEXT }}
+      </li>
+    }
+  </ol>
+  <p class="program__note">{{ 'BUBBLEPOP.CONCEPT.PROGRAM.NOTE' | translate }}</p>
+</figure>
