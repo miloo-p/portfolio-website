@@ -1,29 +1,13 @@
 <figure class="loop">
   <figcaption>{{ 'BUBBLEPOP.PROBLEM.LOOP.LABEL' | translate }}</figcaption>
-  <div class="loop__diagram">
-    <div class="loop__circuit">
-      <ol>
-        @for (card of 'BUBBLEPOP.PROBLEM.LOOP.CARDS' | translate; track $index) {
-          <li>
-            {{ card }}
-            <svg viewBox="0 0 48 16" aria-hidden="true">
-              <path d="M5 8h37M35 2l7 6-7 6" />
-            </svg>
-          </li>
-        }
-      </ol>
-      <p class="visually-hidden">{{ 'BUBBLEPOP.PROBLEM.LOOP.REPEAT' | translate }}</p>
-    </div>
-    <svg class="loop__way-out" viewBox="0 0 80 32" aria-hidden="true">
-      <path d="M4 16h68M58 4l14 12-14 12" />
-    </svg>
-    <div class="loop__exit">
-      <h3>{{ 'BUBBLEPOP.PROBLEM.LOOP.EXIT_TITLE' | translate }}</h3>
-      <ul>
-        @for (item of 'BUBBLEPOP.PROBLEM.LOOP.EXIT' | translate; track $index) {
-          <li>{{ item }}</li>
-        }
-      </ul>
-    </div>
-  </div>
+  <ol>
+    @for (card of 'BUBBLEPOP.PROBLEM.LOOP.CARDS' | translate; track $index) {
+      <li>{{ card }}</li>
+    }
+  </ol>
+  <p class="visually-hidden">{{ 'BUBBLEPOP.PROBLEM.LOOP.REPEAT' | translate }}</p>
+  <p class="loop__exit">
+    <strong>{{ 'BUBBLEPOP.PROBLEM.LOOP.EXIT_TITLE' | translate }}</strong>
+    {{ 'BUBBLEPOP.PROBLEM.LOOP.EXIT' | translate }}
+  </p>
 </figure>

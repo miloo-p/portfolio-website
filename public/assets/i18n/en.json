@@ -173,12 +173,8 @@
           "More of it in your feed"
         ],
         "REPEAT": "Then the loop starts again.",
-        "EXIT_TITLE": "The way out with BubblePOP",
-        "EXIT": [
-          "understand",
-          "react differently on purpose",
-          "keep going"
-        ]
+        "EXIT_TITLE": "The way out with BubblePOP:",
+        "EXIT": "understand, react differently on purpose, keep going"
       }
     },
     "CONCEPT": {

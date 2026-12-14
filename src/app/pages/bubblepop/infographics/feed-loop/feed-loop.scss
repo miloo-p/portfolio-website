@@ -1,147 +1,179 @@
 @use '../../../../../styles/abstracts/mixins' as mixin;
 
 .loop {
+  --gap: 4.5rem;
+  @include mixin.grid(minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.25fr), stretch, var(--gap));
+  grid-auto-rows: 1fr;
+  position: relative;
   margin: 3rem 0 0;
-
-  figcaption {
-    margin-bottom: 0.75rem;
-    font-family: var(--font-mono);
-    font-size: var(--fs-body-small);
-    color: var(--tinted-gray-700);
-  }
-
-  svg {
-    fill: none;
-    stroke: currentColor;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-}
-
-.loop__diagram {
-  @include mixin.grid(minmax(0, 2fr) 5rem minmax(0, 1fr), center, 1.25rem);
+  line-height: var(--lh-heading);
+  text-align: center;
+  text-wrap: balance;
 
   @include mixin.respond-to(lg) {
-    grid-template-columns: minmax(0, 1fr);
-    justify-items: center;
+    --gap: 3.5rem;
+    text-wrap: pretty;
   }
-}
 
-.loop__circuit {
-  width: 100%;
-  padding: 2rem;
-  box-sizing: border-box;
-  border-radius: var(--radius-md);
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-color-light);
+  @include mixin.respond-to(md) {
+    --gap: 2.5rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 
-  @include mixin.respond-to(sm) {
-    padding: 1rem;
+  figcaption {
+    grid-area: 1 / 1 / 3 / 3;
+    place-self: center;
+    font-weight: var(--fw-bold);
+
+    @include mixin.respond-to(sm) {
+      font-size: var(--fs-body-small);
+    }
   }
 
   ol {
-    --loop-gap: 3rem;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-auto-rows: 1fr;
-    gap: var(--loop-gap);
-    margin: 0;
-    padding: 0;
+    display: contents;
     list-style: none;
+  }
 
-    @include mixin.respond-to(sm) {
-      --loop-gap: 2rem;
+  li,
+  .loop__exit {
+    position: relative;
+    display: grid;
+    align-content: center;
+    min-height: 6.5rem;
+    margin: 0;
+    padding: 1rem;
+    box-sizing: border-box;
+    border-radius: var(--radius-sm);
+
+    @include mixin.respond-to(md) {
+      min-height: 4.5rem;
+      padding: 0.75rem 0.5rem;
+    }
+
+    &::before {
+      content: '';
+      position: absolute;
+      width: calc(var(--gap) - 1rem);
+      height: 1.5rem;
+      translate: -50% -50%;
+      background-color: var(--secondary-500);
+      clip-path: polygon(
+        0 22%,
+        calc(100% - 0.875rem) 22%,
+        calc(100% - 0.875rem) 0,
+        100% 50%,
+        calc(100% - 0.875rem) 100%,
+        calc(100% - 0.875rem) 78%,
+        0 78%
+      );
     }
   }
 
   li {
-    @include mixin.flexbox(row, center, center, 0);
-    position: relative;
-    min-height: 6rem;
-    padding: 1rem;
-    border-radius: var(--radius-md);
-    background-color: var(--tinted-gray-200);
-    font-weight: var(--fw-semibold);
-    line-height: var(--lh-heading);
-    text-align: center;
-    text-wrap: balance;
-
-    @include mixin.respond-to(sm) {
-      padding: 0.75rem 0.5rem;
-      font-size: var(--fs-body-small);
-    }
-
-    &:nth-child(3) {
-      grid-area: 2 / 2;
-    }
-
-    &:nth-child(4) {
-      grid-area: 2 / 1;
-    }
-  }
-
-  svg {
-    position: absolute;
-    width: var(--loop-gap);
-    height: 1rem;
-    color: var(--secondary-600);
-    stroke-width: 2;
-  }
-
-  li:nth-child(1) svg {
-    left: 100%;
-  }
-
-  li:nth-child(2) svg {
-    top: calc(100% + var(--loop-gap) / 2 - 0.5rem);
-    rotate: 90deg;
-  }
-
-  li:nth-child(3) svg {
-    right: 100%;
-    rotate: 180deg;
-  }
-
-  li:nth-child(4) svg {
-    bottom: calc(100% + var(--loop-gap) / 2 - 0.5rem);
-    rotate: -90deg;
+    background-color: var(--secondary-100);
   }
 }
 
-.loop__way-out {
-  width: 5rem;
-  height: 2rem;
-  stroke-width: 5;
+// --- Arrow directions ---
+@mixin right {
+  top: 50%;
+  left: calc(100% + var(--gap) / 2);
+  rotate: none;
+}
 
-  @include mixin.respond-to(lg) {
-    margin-block: 1.5rem;
-    rotate: 90deg;
+@mixin down {
+  top: calc(100% + var(--gap) / 2);
+  left: 50%;
+  rotate: 90deg;
+}
+
+@mixin left {
+  top: 50%;
+  left: calc(var(--gap) / -2);
+  rotate: 180deg;
+}
+
+@mixin up {
+  top: calc(var(--gap) / -2);
+  left: 50%;
+  rotate: -90deg;
+}
+
+// --- Clockwise on wide screens, counterclockwise on phones so the exit leaves downwards ---
+li:nth-child(1) {
+  grid-area: 1 / 1;
+
+  &::before {
+    @include right;
+
+    @include mixin.respond-to(md) {
+      @include down;
+    }
   }
 }
 
-.loop__exit {
-  width: 100%;
-  padding: 2rem;
-  box-sizing: border-box;
-  border-radius: var(--radius-md);
+li:nth-child(2) {
+  grid-area: 1 / 2;
+
+  @include mixin.respond-to(md) {
+    grid-area: 2 / 1;
+  }
+
+  &::before {
+    @include down;
+
+    @include mixin.respond-to(md) {
+      @include right;
+    }
+  }
+}
+
+li:nth-child(3) {
+  grid-area: 2 / 2;
+
+  &::before {
+    @include left;
+
+    @include mixin.respond-to(md) {
+      @include up;
+    }
+  }
+}
+
+li:nth-child(4) {
+  grid-area: 2 / 1;
+
+  @include mixin.respond-to(md) {
+    grid-area: 1 / 2;
+  }
+
+  &::before {
+    @include up;
+
+    @include mixin.respond-to(md) {
+      @include left;
+    }
+  }
+}
+
+.loop .loop__exit {
+  grid-area: 1 / 3;
   background-color: var(--primary-500);
-  border: 2px solid var(--neutral-900);
 
-  @include mixin.respond-to(sm) {
-    padding: 1.5rem 1.25rem;
+  @include mixin.respond-to(md) {
+    grid-area: 3 / 1 / auto / 3;
   }
 
-  h3 {
-    margin: 0 0 0.75rem;
-    font-family: var(--font-display);
-    font-size: var(--fs-display-3);
-    font-weight: normal;
-    line-height: 1.2;
-  }
+  &::before {
+    @include left;
+    rotate: none;
+    background-color: var(--primary-900);
 
-  ul {
-    margin: 0;
-    padding-left: 1.25rem;
-    font-weight: var(--fw-semibold);
+    @include mixin.respond-to(md) {
+      top: calc(var(--gap) / -2);
+      left: calc((100% - var(--gap)) / 4);
+      rotate: 90deg;
+    }
   }
 }

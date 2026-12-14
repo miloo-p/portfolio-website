@@ -173,12 +173,8 @@
           "Mehr davon im Feed"
         ],
         "REPEAT": "Danach beginnt die Schleife von vorn.",
-        "EXIT_TITLE": "Ausstieg mit BubblePOP",
-        "EXIT": [
-          "verstehen",
-          "bewusst anders reagieren",
-          "dranbleiben"
-        ]
+        "EXIT_TITLE": "Ausstieg mit BubblePOP:",
+        "EXIT": "verstehen, bewusst anders reagieren, dranbleiben"
       }
     },
     "CONCEPT": {
