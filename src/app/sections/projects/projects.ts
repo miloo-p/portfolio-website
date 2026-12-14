@@ -109,21 +109,5 @@ export class Projects implements OnDestroy {
       liveUrl: '',
       gitUrl: 'https://github.com/miloo-p/videoflix-api',
     },
-    /*     {
-      name: 'PROJECTS.ITEMS.POKEDEX.NAME',
-      iconUrl: 'assets/images/project-thumbnails/project_pokedex.webp',
-      description: 'PROJECTS.ITEMS.POKEDEX.DESCRIPTION',
-      techStack: ['JavaScript', 'REST-API', 'HTML/CSS'],
-      liveUrl: 'https://pokedex.timo-boening.de',
-      gitUrl: 'https://github.com/miloo-p/da-pokedex',
-    }, */
-    /*     {
-      name: 'PROJECTS.ITEMS.KANMIND.NAME',
-      iconUrl: 'assets/images/project-thumbnails/project_soon.webp',
-      description: 'PROJECTS.ITEMS.KANMIND.DESCRIPTION',
-      techStack: ['Python', 'Django', 'REST-API'],
-      liveUrl: '',
-      gitUrl: '',
-    }, */
   ];
 }
