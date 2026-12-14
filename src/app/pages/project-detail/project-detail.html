@@ -20,56 +20,82 @@
     </div>
   </header>
 
-  <figure class="case__shot" appReveal="fade">
+  <section class="case__section split" appReveal>
+    <div class="case__text">
+      <h2>{{ 'PROJECT_DETAIL.MISSION.TITLE' | translate }}</h2>
+      <p>{{ 'PROJECT_DETAIL.MISSION.P1' | translate }}</p>
+      <p>{{ 'PROJECT_DETAIL.MISSION.P2' | translate }}</p>
+      <p>{{ 'PROJECT_DETAIL.MISSION.P3' | translate }}</p>
+    </div>
     <img
+      class="case__shot"
       src="assets/images/projects/incusync/hero.webp"
       [alt]="'PROJECT_DETAIL.SHOT_HERO_ALT' | translate"
-      width="1280"
-      height="680"
+      width="1152"
+      height="944"
     />
-  </figure>
-
-  <section class="case__section case__text" appReveal>
-    <h2>{{ 'PROJECT_DETAIL.MISSION.TITLE' | translate }}</h2>
-    <p>{{ 'PROJECT_DETAIL.MISSION.P1' | translate }}</p>
-    <p>{{ 'PROJECT_DETAIL.MISSION.P2' | translate }}</p>
-    <p>{{ 'PROJECT_DETAIL.MISSION.P3' | translate }}</p>
   </section>
 
-  <section class="case__section" appReveal>
-    <h2>{{ 'PROJECT_DETAIL.HOW.TITLE' | translate }}</h2>
-    <ol class="case__steps">
-      @for (step of steps; track step) {
-        <li>
-          <h3>{{ 'PROJECT_DETAIL.HOW.' + step + '.TITLE' | translate }}</h3>
-          <p>{{ 'PROJECT_DETAIL.HOW.' + step + '.TEXT' | translate }}</p>
-        </li>
-      }
-    </ol>
-    <figure class="case__shot">
-      <img
-        src="assets/images/projects/incusync/interface.webp"
-        [alt]="'PROJECT_DETAIL.HOW.SHOT_ALT' | translate"
-        width="1280"
-        height="685"
-        loading="lazy"
-      />
-    </figure>
-  </section>
-
-  <section class="case__section" appReveal>
-    <h2>{{ 'PROJECT_DETAIL.HIGHLIGHTS_TITLE' | translate }}</h2>
-    <div class="case__highlights">
-      <app-highlight-practice-test />
-      <app-highlight-pogo />
-      <app-highlight-pure-functions />
-      <app-highlight-studio-ui />
+  <section class="case__section split band band--app" appReveal>
+    <div class="case__text">
+      <h2>{{ 'PROJECT_DETAIL.HOW.TITLE' | translate }}</h2>
+      <ol class="case__steps">
+        @for (step of steps; track step) {
+          <li>
+            <h3>{{ 'PROJECT_DETAIL.HOW.' + step + '.TITLE' | translate }}</h3>
+            <p>{{ 'PROJECT_DETAIL.HOW.' + step + '.TEXT' | translate }}</p>
+          </li>
+        }
+      </ol>
     </div>
+    <img
+      class="case__shot"
+      src="assets/images/projects/incusync/interface.webp"
+      [alt]="'PROJECT_DETAIL.HOW.SHOT_ALT' | translate"
+      width="1200"
+      height="1576"
+      loading="lazy"
+    />
   </section>
 
-  <section class="case__section case__status" appReveal>
-    <h2>{{ 'PROJECT_DETAIL.STATUS.TITLE' | translate }}</h2>
-    <div class="case__lists">
+  <section class="case__section">
+    <div class="split split--head" appReveal>
+      <h2>{{ 'PROJECT_DETAIL.HIGHLIGHTS.PRACTICE.TITLE' | translate }}</h2>
+      <div class="case__text">
+        <p>{{ 'PROJECT_DETAIL.HIGHLIGHTS.PRACTICE.TEXT' | translate }}</p>
+      </div>
+    </div>
+    <app-filter-comparison appReveal />
+    <app-code-excerpt class="case__file" file="config.txt" [code]="configFile" appReveal />
+  </section>
+
+  <section class="case__section split split--flip" appReveal>
+    <div class="case__text">
+      <h2>{{ 'PROJECT_DETAIL.HIGHLIGHTS.POGO.TITLE' | translate }}</h2>
+      <p>{{ 'PROJECT_DETAIL.HIGHLIGHTS.POGO.TEXT' | translate }}</p>
+    </div>
+    <app-code-excerpt file="pogo.ts · pre-amp.ts" [code]="pogoCode" />
+  </section>
+
+  <section class="case__section split" appReveal>
+    <div class="case__text">
+      <h2>{{ 'PROJECT_DETAIL.HIGHLIGHTS.PURE.TITLE' | translate }}</h2>
+      <p>{{ 'PROJECT_DETAIL.HIGHLIGHTS.PURE.TEXT' | translate }}</p>
+    </div>
+    <app-code-excerpt file="pogo.spec.ts" [code]="specCode" />
+  </section>
+
+  <section class="case__section split split--flip" appReveal>
+    <div class="case__text">
+      <h2>{{ 'PROJECT_DETAIL.HIGHLIGHTS.STUDIO.TITLE' | translate }}</h2>
+      <p>{{ 'PROJECT_DETAIL.HIGHLIGHTS.STUDIO.TEXT' | translate }}</p>
+    </div>
+    <app-closeups />
+  </section>
+
+  <section class="case__section">
+    <h2 appReveal>{{ 'PROJECT_DETAIL.STATUS.TITLE' | translate }}</h2>
+    <div class="split status" appReveal>
       <div>
         <h3>{{ 'PROJECT_DETAIL.STATUS.DONE_TITLE' | translate }}</h3>
         <ul>
@@ -85,23 +111,18 @@
             <li>{{ item }}</li>
           }
         </ul>
+        <p class="case__note">{{ 'PROJECT_DETAIL.STATUS.NOTE' | translate }}</p>
       </div>
     </div>
-    <p class="case__note">{{ 'PROJECT_DETAIL.STATUS.NOTE' | translate }}</p>
-    <figure class="case__shot">
-      <img
-        src="assets/images/projects/incusync/feature.webp"
-        [alt]="'PROJECT_DETAIL.STATUS.SHOT_ALT' | translate"
-        width="1280"
-        height="484"
-        loading="lazy"
-      />
-    </figure>
   </section>
 
-  <section class="case__section case__text" appReveal>
-    <h2>{{ 'PROJECT_DETAIL.LEARNED.TITLE' | translate }}</h2>
-    <p>{{ 'PROJECT_DETAIL.LEARNED.TEXT' | translate }}</p>
+  <section class="case__section">
+    <div class="split split--head" appReveal>
+      <h2>{{ 'PROJECT_DETAIL.LEARNED.TITLE' | translate }}</h2>
+      <div class="case__text">
+        <p>{{ 'PROJECT_DETAIL.LEARNED.TEXT' | translate }}</p>
+      </div>
+    </div>
   </section>
 
   <footer class="case__footer">
