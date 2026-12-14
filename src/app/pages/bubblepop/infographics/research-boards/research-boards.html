@@ -1,0 +1,38 @@
+<div class="boards">
+  <section class="board">
+    <h3>{{ 'BUBBLEPOP.VALIDATION.INTERVIEW.TITLE' | translate }}</h3>
+    <ul>
+      @for (question of 'BUBBLEPOP.VALIDATION.INTERVIEW.QUESTIONS' | translate; track $index) {
+        <li>
+          <p class="board__avoid">
+            <span>{{ 'BUBBLEPOP.VALIDATION.INTERVIEW.AVOID' | translate }}</span>
+            {{ question.AVOID }}
+          </p>
+          <p class="board__better">
+            <span>{{ 'BUBBLEPOP.VALIDATION.INTERVIEW.BETTER' | translate }}</span>
+            {{ question.BETTER }}
+          </p>
+        </li>
+      }
+    </ul>
+  </section>
+
+  <section class="board">
+    <h3>{{ 'BUBBLEPOP.VALIDATION.SIGNALS.TITLE' | translate }}</h3>
+    <ul>
+      @for (signal of 'BUBBLEPOP.VALIDATION.SIGNALS.ITEMS' | translate; track $index) {
+        <li class="board__signal">
+          <svg viewBox="0 0 32 24" aria-hidden="true">
+            <rect x="1" y="15" width="8" height="8" rx="1" class="is-on" />
+            <rect x="12" y="8" width="8" height="15" rx="1" [class.is-on]="$index < 2" />
+            <rect x="23" y="1" width="8" height="22" rx="1" [class.is-on]="$index < 1" />
+          </svg>
+          <div>
+            <h4>{{ signal.TITLE }}</h4>
+            <p>{{ signal.TEXT }}</p>
+          </div>
+        </li>
+      }
+    </ul>
+  </section>
+</div>

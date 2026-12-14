@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Reveal } from './reveal';
 import { FakeIntersectionObserver } from '../../../testing/fake-intersection-observer';
+import { beforeEach, describe, expect, it } from 'vitest';
 
 @Component({
   imports: [Reveal],

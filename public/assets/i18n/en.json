@@ -52,10 +52,6 @@
         "NAME": "Join",
         "DESCRIPTION": "A Kanban tool for teams, built as a single page application with Angular, TypeScript and Supabase. At the start, I took over coordination and set up the technical foundation. Drag & drop, contact management and a responsive SCSS layout all work hand in hand."
       },
-      "POKEDEX": {
-        "NAME": "PokeDex",
-        "DESCRIPTION": "A web app that asynchronously loads data from an external REST API and displays it dynamically – with a fast live search and a responsive layout in HTML and CSS."
-      },
       "CODERR": {
         "NAME": "Coderr REST API",
         "DESCRIPTION": "The backend for a freelancer platform, built with Python, Django and Django REST Framework. The frontend was provided by the Developer Akademie; the entire backend is my own work. Through the REST API, providers create their offers while customers place orders and leave reviews. Token authentication, role-based permissions, filtering, search and pagination are covered by automated tests."
@@ -64,14 +60,17 @@
         "NAME": "Videoflix API",
         "DESCRIPTION": "The backend for a video streaming platform, built with Django REST Framework, PostgreSQL and Docker. A background worker (Redis/RQ) uses FFmpeg to convert uploaded videos into 480p, 720p and 1080p HLS streams. Registration with email activation, password reset and JWT in HttpOnly cookies secure access. The frontend was provided by the Developer Akademie."
       },
-      "KANMIND": {
-        "NAME": "KanMind (WIP)",
-        "DESCRIPTION": "My current backend project: for an existing Kanban frontend, I’m building my own secured REST API for data management with Python and Django."
-      },
       "INCUSYNC": {
         "NAME": "INCUSYNC",
         "DESCRIPTION": "An unofficial configuration tool for Equalizer APO, built with Angular, TypeScript and SVG. It turns the results of a hearing test into a ready-to-use equalizer file, so people with hearing loss can adjust their PC sound without technical knowledge. The focus: accessibility and clear user guidance. The preview currently works on desktop only."
       }
+    },
+    "CONCEPT": {
+      "TITLE": "Not everything starts in the editor",
+      "SUBTITLE": "BubblePOP starts with a conversation",
+      "TEXT_BEFORE": "One question from my work in media education won’t let me go: how do people use media on their own terms instead of just reacting to it? With BubblePOP, I’m now taking this idea into the way we deal with distressing social media feeds. Before the first line of code is written, there will be expert conversations, interviews and a small field test without any software. I show the whole approach on the ",
+      "LINK": "BubblePOP concept page",
+      "TEXT_AFTER": "."
     }
   },
   "PROJECT_DETAIL": {
@@ -147,6 +146,150 @@
       "TEXT": "Formulas from the literature are a starting point, not a result. Only testing with real data showed where theory and reality diverge. Since then, I write every decision and its reason into the roadmap, including the ones I overturn later."
     },
     "DISCLAIMER": "IncuSync is not a medical device and does not replace a hearing aid fitting. It is an independent project with no affiliation to Equalizer APO."
+  },
+  "BUBBLEPOP": {
+    "TITLE": "BubblePOP – Concept",
+    "EYEBROW": "Concept & UX research · Working title · Pre-pilot",
+    "NAME": "BubblePOP",
+    "TAGLINE": "Understand your own feed and shape it deliberately",
+    "LEAD": "Social media feeds often tip gradually, from distressing everyday content to extreme positions. BubblePOP is a guided programme, conceived as a non-profit, that helps people understand their feed and actively rebuild it through their own behaviour. This page deliberately doesn’t show any finished app screens yet: before the first line of code is written, I’m checking whether the approach really holds up in everyday life.",
+    "PROBLEM": {
+      "TITLE": "Why hidden resets alone aren’t enough",
+      "TEXT": "Algorithms reward watch time and interaction, not wellbeing. Content that annoys, moves or unsettles people holds their attention the longest, so it is shown more often. The DAK/UKE study (2025) shows how widespread problematic use is, and Amnesty (2025) shows how quickly feeds tip. Platforms do offer resets and word filters today, but they are well hidden. Unless people change how they use the platform, the old feed soon returns.",
+      "LOOP": {
+        "LABEL": "The feed loop",
+        "CARDS": [
+          "Content annoys, moves or unsettles",
+          "You get hooked and react",
+          "The algorithm amplifies it",
+          "More of it in your feed"
+        ],
+        "REPEAT": "Then the loop starts again.",
+        "EXIT_TITLE": "The way out with BubblePOP:",
+        "EXIT": "understand, react differently on purpose, keep going"
+      }
+    },
+    "CONCEPT": {
+      "TITLE": "Guidance instead of lecturing",
+      "TEXT": "From my work in media education, I know that bans and lectures rarely change anything. It only really works once people understand what is happening and take action themselves. That’s why BubblePOP relies on a basic path that is open to any topic and is meant to work both for self-help and as a building block for schools, counselling centres or clinics. The most important principle is self-determination: everyone decides for themselves what is good for them, without being patronised and with room for setbacks.",
+      "PROGRAM": {
+        "LABEL": "Programme steps & samples",
+        "STEPS": [
+          {
+            "TITLE": "Understand",
+            "TEXT": "How algorithms respond to your own behaviour."
+          },
+          {
+            "TITLE": "Step in",
+            "TEXT": "Decide for yourself what is distressing, then use resets, unfollowing, muting and word filters."
+          },
+          {
+            "TITLE": "Antidote (14 days)",
+            "TEXT": "Short daily prompts, new habits and vetted alternatives. Setbacks are explicitly allowed."
+          },
+          {
+            "TITLE": "Keep going",
+            "TEXT": "A regular self-check to notice early when the feed starts to tip again."
+          }
+        ],
+        "SAMPLES": [
+          {
+            "DAY": "Day 0",
+            "TEXT": "Baseline sample"
+          },
+          {
+            "DAY": "Day 14",
+            "TEXT": "After"
+          },
+          {
+            "DAY": "Day 30",
+            "TEXT": "Does it last?"
+          }
+        ],
+        "NOTE": "Participants count for themselves how many of the first 30 posts feel distressing."
+      }
+    },
+    "VALIDATION": {
+      "TITLE": "Validation before the first line of code",
+      "P1": "The problem is well documented, the solution isn’t yet. Many digital health or media services fail because people drop out after a few days. Instead of building a web app straight away, I’m testing the most important assumptions without software first.",
+      "P2": "The first step is talking to professionals and interviewing young adults. Real past behaviour counts for more than polite agreement. Only then comes a small, manually guided 14-day test via PDF and email with 10 to 15 adults. At the end of this round, there will be a sober decision: continue, rework or stop.",
+      "INTERVIEW": {
+        "TITLE": "Interview principle: ask about the feed, not the person",
+        "AVOID": "Avoid",
+        "BETTER": "Better",
+        "QUESTIONS": [
+          {
+            "AVOID": "“Would you use an app like this?”",
+            "BETTER": "“When did you last try to change your feed?”"
+          },
+          {
+            "AVOID": "“Do you think TikTok is toxic?”",
+            "BETTER": "“When did your feed last bother you?”"
+          },
+          {
+            "AVOID": "“Would you find the programme useful?”",
+            "BETTER": "“Which service did you last actually use in your work?”"
+          }
+        ]
+      },
+      "SIGNALS": {
+        "TITLE": "Reading the signals in a conversation",
+        "ITEMS": [
+          {
+            "TITLE": "Strong",
+            "TEXT": "Has already unfollowed accounts or reset the feed, didn’t succeed and firmly signs up for the test."
+          },
+          {
+            "TITLE": "Medium",
+            "TEXT": "Describes a specific distressing situation but hasn’t done anything about it so far."
+          },
+          {
+            "TITLE": "Weak",
+            "TEXT": "Polite agreement such as “Cool idea” or “I should do that some time”."
+          }
+        ]
+      }
+    },
+    "GUARDRAILS": {
+      "TITLE": "Clear guardrails from the start",
+      "TEXT": "Because the topic touches on sensitive areas of life, ethical boundaries and data protection are not afterthoughts but part of the core concept.",
+      "ITEMS": [
+        {
+          "TITLE": "No substitute for therapy",
+          "TEXT": "No promise of a cure. Sensitive special paths (for example on eating disorders or radicalisation) are only developed together with specialist partners."
+        },
+        {
+          "TITLE": "Safe exit",
+          "TEXT": "Every phase includes visible support contacts. At any sign of a crisis, the programme ends immediately, with a referral to specialist services."
+        },
+        {
+          "TITLE": "Minimal data, no account",
+          "TEXT": "The future web app is meant to work without a login and calculate results locally in the browser. The pilot only collects anonymous figures, with consent."
+        },
+        {
+          "TITLE": "Non-profit by design",
+          "TEXT": "People who need help don’t pay. Later on, funding, supporting organisations and services for professionals are meant to keep it running."
+        }
+      ]
+    },
+    "STATUS": {
+      "TITLE": "My part and current status",
+      "TEXT": "The idea, the educational approach, the programme structure and the design of the interview guides are mine. To sharpen the method, I deliberately use AI tools such as Claude and Gemini as sparring partners, for example to question assumptions, check interview questions and reveal weaknesses in the test design. Selection, ethical boundaries and responsibility for the content always stay with me.",
+      "DONE_TITLE": "Done",
+      "DONE": [
+        "Core concept and a 4-step path open to any topic",
+        "Validation plan for the pilot phase without software",
+        "Interview guides for professionals and young adults"
+      ],
+      "NEXT_TITLE": "Up next",
+      "NEXT": [
+        "Expert conversations to review the content",
+        "First interviews about real feed behaviour",
+        "Evaluation and decision on whether to start the 14-day test"
+      ],
+      "NOTE": "As soon as there are real results, I’ll continue this page. In the long run, I’d like to develop the web app myself, based on these findings."
+    },
+    "DISCLAIMER": "BubblePOP is an independent concept in its validation phase. It does not replace therapy or medical or psychological advice."
   },
   "TESTIMONIALS": {
     "TITLE": "Colleagues and friends along the way",

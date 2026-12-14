@@ -1,0 +1,83 @@
+<article class="case">
+  <header class="case__intro">
+    <a class="case__back" routerLink="/" fragment="projects">
+      <span aria-hidden="true">←</span> {{ 'PROJECT_DETAIL.BACK' | translate }}
+    </a>
+    <p class="case__eyebrow">{{ 'BUBBLEPOP.EYEBROW' | translate }}</p>
+    <h1 class="case__title">{{ 'BUBBLEPOP.NAME' | translate }}</h1>
+    <p class="subtitle">{{ 'BUBBLEPOP.TAGLINE' | translate }}</p>
+    <p class="case__lead">{{ 'BUBBLEPOP.LEAD' | translate }}</p>
+  </header>
+
+  <section class="case__section">
+    <div class="split split--head" appReveal>
+      <h2>{{ 'BUBBLEPOP.PROBLEM.TITLE' | translate }}</h2>
+      <div class="case__text">
+        <p>{{ 'BUBBLEPOP.PROBLEM.TEXT' | translate }}</p>
+      </div>
+    </div>
+    <app-feed-loop appReveal />
+  </section>
+
+  <section class="case__section split" appReveal>
+    <div class="case__text">
+      <h2>{{ 'BUBBLEPOP.CONCEPT.TITLE' | translate }}</h2>
+      <p>{{ 'BUBBLEPOP.CONCEPT.TEXT' | translate }}</p>
+    </div>
+    <app-program-timeline />
+  </section>
+
+  <section class="case__section band">
+    <div class="split split--head" appReveal>
+      <h2>{{ 'BUBBLEPOP.VALIDATION.TITLE' | translate }}</h2>
+      <div class="case__text">
+        <p>{{ 'BUBBLEPOP.VALIDATION.P1' | translate }}</p>
+        <p>{{ 'BUBBLEPOP.VALIDATION.P2' | translate }}</p>
+      </div>
+    </div>
+    <app-research-boards appReveal />
+  </section>
+
+  <section class="case__section split split--flip" appReveal>
+    <div class="case__text">
+      <h2>{{ 'BUBBLEPOP.GUARDRAILS.TITLE' | translate }}</h2>
+      <p>{{ 'BUBBLEPOP.GUARDRAILS.TEXT' | translate }}</p>
+    </div>
+    <app-guardrails />
+  </section>
+
+  <section class="case__section">
+    <div class="split split--head" appReveal>
+      <h2>{{ 'BUBBLEPOP.STATUS.TITLE' | translate }}</h2>
+      <div class="case__text">
+        <p>{{ 'BUBBLEPOP.STATUS.TEXT' | translate }}</p>
+      </div>
+    </div>
+    <div class="split status" appReveal>
+      <div>
+        <h3>{{ 'BUBBLEPOP.STATUS.DONE_TITLE' | translate }}</h3>
+        <ul>
+          @for (item of 'BUBBLEPOP.STATUS.DONE' | translate; track item) {
+            <li>{{ item }}</li>
+          }
+        </ul>
+      </div>
+      <div>
+        <h3>{{ 'BUBBLEPOP.STATUS.NEXT_TITLE' | translate }}</h3>
+        <ul>
+          @for (item of 'BUBBLEPOP.STATUS.NEXT' | translate; track item) {
+            <li>{{ item }}</li>
+          }
+        </ul>
+        <p class="case__note">{{ 'BUBBLEPOP.STATUS.NOTE' | translate }}</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="case__footer">
+    <p class="case__disclaimer">{{ 'BUBBLEPOP.DISCLAIMER' | translate }}</p>
+    <a class="case__back" routerLink="/" fragment="projects">
+      <span aria-hidden="true">←</span> {{ 'PROJECT_DETAIL.BACK' | translate }}
+    </a>
+  </footer>
+</article>

@@ -16,6 +16,7 @@
     position: absolute;
     inset: 0;
     z-index: -1;
+    max-height: 146.25rem; // 2340px, the height of the lines at 1800px width
     background: url('/assets/images/redesign/project-lines.svg') center / 1800px auto no-repeat;
     opacity: var(--page-dark);
     mask-image:
@@ -244,5 +245,15 @@
     &__actions {
       transition: none;
     }
+  }
+}
+
+.concept {
+  padding-top: var(--section-space);
+
+  &__text {
+    max-width: 46rem;
+    margin: 1.5rem 0 0;
+    font-size: var(--fs-body-medium);
   }
 }

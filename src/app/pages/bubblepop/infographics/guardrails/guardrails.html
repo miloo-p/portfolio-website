@@ -1,0 +1,11 @@
+<ul class="guardrails">
+  @for (item of 'BUBBLEPOP.GUARDRAILS.ITEMS' | translate; track $index) {
+    <li>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="icons[$index]" /></svg>
+      <div>
+        <h3>{{ item.TITLE }}</h3>
+        <p>{{ item.TEXT }}</p>
+      </div>
+    </li>
+  }
+</ul>
