@@ -1,0 +1,72 @@
+@use '../../../styles/abstracts/mixins' as mixin;
+
+$column-gap: clamp(3rem, 5vw, 4.5rem);
+
+:host {
+  overflow-x: clip;
+}
+
+.case {
+  max-width: var(--container-content-md);
+}
+
+.case__intro {
+  @include mixin.grid(minmax(0, 3fr) minmax(0, 2fr), start, 0 $column-gap);
+  grid-template-rows: 1fr repeat(3, auto);
+  justify-items: start;
+
+  > * {
+    grid-column: 1;
+  }
+
+  .case__lead {
+    grid-area: 1 / 2 / span 4;
+    align-self: end;
+  }
+
+  @include mixin.respond-to(lg) {
+    grid-template-columns: minmax(0, 1fr);
+
+    .case__lead {
+      grid-area: auto;
+    }
+  }
+}
+
+// --- Text beside graphic ---
+.split {
+  @include mixin.grid(minmax(0, 2fr) minmax(0, 3fr), center, 3rem $column-gap);
+
+  @include mixin.respond-to(lg) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.split--flip {
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+
+  .case__text {
+    order: 1;
+  }
+
+  @include mixin.respond-to(lg) {
+    grid-template-columns: minmax(0, 1fr);
+
+    .case__text {
+      order: 0;
+    }
+  }
+}
+
+.split--top {
+  align-items: start;
+  row-gap: 0;
+}
+
+// --- Dark band across the full viewport ---
+.band {
+  padding-block: var(--section-space);
+  background-color: var(--bg-dark);
+  color: var(--text-color-light);
+  border-image: linear-gradient(var(--bg-dark) 0 0) fill 0 / 0 / 0 100vmax;
+}

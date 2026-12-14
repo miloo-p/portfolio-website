@@ -1,7 +1,14 @@
 @use '../../../../../styles/abstracts/mixins' as mixin;
 
+$vertical: '(max-width: 44rem)';
+
+:host {
+  display: block;
+  container-type: inline-size;
+}
+
 .program {
-  margin: 3rem 0 0;
+  margin: 0;
 
   figcaption {
     margin-bottom: 1.5rem;
@@ -54,7 +61,7 @@
     }
   }
 
-  @include mixin.respond-to(md) {
+  @container #{$vertical} {
     grid-template-columns: minmax(0, 1fr);
 
     li {
@@ -125,7 +132,7 @@
     display: block;
   }
 
-  @include mixin.respond-to(md) {
+  @container #{$vertical} {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0.5rem;
 

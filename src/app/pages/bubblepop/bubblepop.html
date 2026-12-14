@@ -9,63 +9,67 @@
     <p class="case__lead">{{ 'BUBBLEPOP.LEAD' | translate }}</p>
   </header>
 
-  <section class="case__section" appReveal>
-    <div class="case__text">
+  <section class="case__section split">
+    <div class="case__text" appReveal="left">
       <h2>{{ 'BUBBLEPOP.PROBLEM.TITLE' | translate }}</h2>
       <p>{{ 'BUBBLEPOP.PROBLEM.TEXT' | translate }}</p>
     </div>
-    <app-feed-loop />
+    <app-feed-loop appReveal="right" />
   </section>
 
-  <section class="case__section" appReveal>
-    <div class="case__text">
+  <section class="case__section split split--flip">
+    <div class="case__text" appReveal="right">
       <h2>{{ 'BUBBLEPOP.CONCEPT.TITLE' | translate }}</h2>
       <p>{{ 'BUBBLEPOP.CONCEPT.TEXT' | translate }}</p>
     </div>
-    <app-program-timeline />
+    <app-program-timeline appReveal="left" />
   </section>
 
-  <section class="case__section" appReveal>
-    <div class="case__text">
+  <section class="case__section band">
+    <div class="split split--top" appReveal>
       <h2>{{ 'BUBBLEPOP.VALIDATION.TITLE' | translate }}</h2>
-      <p>{{ 'BUBBLEPOP.VALIDATION.P1' | translate }}</p>
-      <p>{{ 'BUBBLEPOP.VALIDATION.P2' | translate }}</p>
+      <div class="case__text">
+        <p>{{ 'BUBBLEPOP.VALIDATION.P1' | translate }}</p>
+        <p>{{ 'BUBBLEPOP.VALIDATION.P2' | translate }}</p>
+      </div>
     </div>
-    <app-research-boards />
+    <app-research-boards appReveal />
   </section>
 
-  <section class="case__section" appReveal>
-    <div class="case__text">
+  <section class="case__section split split--flip">
+    <div class="case__text" appReveal="right">
       <h2>{{ 'BUBBLEPOP.GUARDRAILS.TITLE' | translate }}</h2>
       <p>{{ 'BUBBLEPOP.GUARDRAILS.TEXT' | translate }}</p>
     </div>
-    <app-guardrails />
+    <app-guardrails appReveal="left" />
   </section>
 
-  <section class="case__section" appReveal>
-    <div class="case__text">
+  <section class="case__section split">
+    <div class="case__text" appReveal="left">
       <h2>{{ 'BUBBLEPOP.STATUS.TITLE' | translate }}</h2>
       <p>{{ 'BUBBLEPOP.STATUS.TEXT' | translate }}</p>
     </div>
-    <div class="case__lists">
-      <div>
-        <h3>{{ 'BUBBLEPOP.STATUS.DONE_TITLE' | translate }}</h3>
-        <ul>
-          @for (item of 'BUBBLEPOP.STATUS.DONE' | translate; track item) {
-            <li>{{ item }}</li>
-          }
-        </ul>
+    <div appReveal="right">
+      <div class="case__lists">
+        <div>
+          <h3>{{ 'BUBBLEPOP.STATUS.DONE_TITLE' | translate }}</h3>
+          <ul>
+            @for (item of 'BUBBLEPOP.STATUS.DONE' | translate; track item) {
+              <li>{{ item }}</li>
+            }
+          </ul>
+        </div>
+        <div>
+          <h3>{{ 'BUBBLEPOP.STATUS.NEXT_TITLE' | translate }}</h3>
+          <ul>
+            @for (item of 'BUBBLEPOP.STATUS.NEXT' | translate; track item) {
+              <li>{{ item }}</li>
+            }
+          </ul>
+        </div>
       </div>
-      <div>
-        <h3>{{ 'BUBBLEPOP.STATUS.NEXT_TITLE' | translate }}</h3>
-        <ul>
-          @for (item of 'BUBBLEPOP.STATUS.NEXT' | translate; track item) {
-            <li>{{ item }}</li>
-          }
-        </ul>
-      </div>
+      <p class="case__note">{{ 'BUBBLEPOP.STATUS.NOTE' | translate }}</p>
     </div>
-    <p class="case__note">{{ 'BUBBLEPOP.STATUS.NOTE' | translate }}</p>
   </section>
 
   <footer class="case__footer">

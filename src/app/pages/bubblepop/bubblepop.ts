@@ -9,7 +9,7 @@ import { ResearchBoards } from './infographics/research-boards/research-boards';
 
 /**
  * Concept page for BubblePOP: problem, concept, validation plan, guardrails and status.
- * Shares the layout styles of the IncuSync case study.
+ * Shares the styles of the IncuSync case study, but alternates the sides of text and graphic.
  */
 @Component({
   selector: 'app-bubblepop',
@@ -23,6 +23,6 @@ import { ResearchBoards } from './infographics/research-boards/research-boards';
     Guardrails,
   ],
   templateUrl: './bubblepop.html',
-  styleUrl: '../project-detail/project-detail.scss',
+  styleUrls: ['../project-detail/project-detail.scss', './bubblepop.scss'],
 })
 export class Bubblepop {}
