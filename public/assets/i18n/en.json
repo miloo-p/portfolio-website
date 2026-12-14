@@ -166,7 +166,9 @@
     "LEAD": "Social media feeds often tip gradually, from distressing everyday content to extreme positions. BubblePOP is a guided programme, conceived as a non-profit, that helps people understand their feed and actively rebuild it through their own behaviour. This page deliberately doesn’t show any finished app screens yet: before the first line of code is written, I’m checking whether the approach really holds up in everyday life.",
     "PROBLEM": {
       "TITLE": "Why hidden resets alone aren’t enough",
-      "TEXT": "Algorithms reward watch time and interaction, not wellbeing. Content that annoys, moves or unsettles people holds their attention the longest, so it is shown more often. The DAK/UKE study (2025) shows how widespread problematic use is, and Amnesty (2025) shows how quickly feeds tip. Platforms do offer resets and word filters today, but they are well hidden. Unless people change how they use the platform, the old feed soon returns.",
+      "TEXT": "Algorithms reward watch time and interaction, not wellbeing. Content that annoys, moves or unsettles people holds their attention the longest, so it is shown more often. The DAK/UKE study (2026) shows how widespread problematic use is among children and teenagers, and Amnesty (2025) shows how quickly TikTok feeds tip. Platforms do offer resets and word filters today, but they are well hidden. Unless people change how they use the platform, the old feed soon returns.",
+      "SOURCES": "Sources:",
+      "TRIGGER_WARNING": "trigger warning: suicide and self-harm",
       "LOOP": {
         "LABEL": "The feed loop",
         "CARDS": [

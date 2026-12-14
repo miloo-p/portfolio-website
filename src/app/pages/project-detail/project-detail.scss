@@ -34,7 +34,8 @@
   }
 }
 
-.case__back {
+.case__back,
+.case__note a {
   font-weight: var(--fw-semibold);
   text-decoration: underline;
   text-underline-offset: 0.25em;
