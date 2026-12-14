@@ -1,7 +1,5 @@
 @use '../../../styles/abstracts/mixins' as mixin;
 
-$column-gap: clamp(3rem, 5vw, 4.5rem);
-
 :host {
   overflow-x: clip;
 }
@@ -11,31 +9,22 @@ $column-gap: clamp(3rem, 5vw, 4.5rem);
 }
 
 .case__intro {
-  @include mixin.grid(minmax(0, 3fr) minmax(0, 2fr), start, 0 $column-gap);
-  grid-template-rows: 1fr repeat(3, auto);
-  justify-items: start;
+  align-items: center;
+  text-align: center;
 
-  > * {
-    grid-column: 1;
+  .case__back {
+    align-self: flex-start;
   }
 
-  .case__lead {
-    grid-area: 1 / 2 / span 4;
-    align-self: end;
-  }
-
-  @include mixin.respond-to(lg) {
-    grid-template-columns: minmax(0, 1fr);
-
-    .case__lead {
-      grid-area: auto;
-    }
+  @include mixin.respond-to(md) {
+    align-items: flex-start;
+    text-align: left;
   }
 }
 
 // --- Text beside graphic ---
 .split {
-  @include mixin.grid(minmax(0, 2fr) minmax(0, 3fr), center, 3rem $column-gap);
+  @include mixin.grid(minmax(0, 2fr) minmax(0, 3fr), center, 3rem clamp(3rem, 5vw, 4.5rem));
 
   @include mixin.respond-to(lg) {
     grid-template-columns: minmax(0, 1fr);
