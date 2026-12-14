@@ -102,9 +102,8 @@
         "TITLE": "Export the file",
         "TEXT": "One click creates the config.txt for Equalizer APO, separately for the left and right ear."
       },
-      "SHOT_ALT": "The IncuSync input device: hearing thresholds from 125 Hz to 8 kHz and the audiogram curve drawn from them."
+      "SHOT_ALT": "The IncuSync interface: hearing thresholds from 125 Hz to 8 kHz, the audiogram curve, a knob for acclimatization and the pre-amp meter."
     },
-    "HIGHLIGHTS_TITLE": "Technical highlights",
     "HIGHLIGHTS": {
       "PRACTICE": {
         "TITLE": "Field test with my own audiogram",
@@ -123,12 +122,25 @@
         "TEXT": "I designed the interface directly in the browser as a dark UI in the style of studio hardware: brushed aluminium, screws, LED-like displays. The colours follow audiometry, blue tones for the left ear and red for the right. The audiogram is an SVG drawn by medical convention, with 0 dB at the top and hearing loss going down. Input fields and curve share the same signals: a new number moves the point in the graph immediately, and vice versa."
       }
     },
+    "CHART": {
+      "GRAPHIC_EQ": "GraphicEQ: 30 dB",
+      "PK": "PK filters: 24 dB",
+      "CAPTION": "Boost from 125 Hz to 16 kHz for the left ear of the example audiogram, calculated with IncuSync’s own formulas. At 6 kHz, the PK filters fall 6 dB short.",
+      "ALT": "Line chart of the boost from 125 Hz to 16 kHz. Both curves hit the calculated points. In between, the PK filters sag: at 6 kHz they deliver 24 dB, GraphicEQ the full 30 dB."
+    },
+    "CLOSEUPS": {
+      "EAR": "The LED shows which ear you are adjusting.",
+      "INPUT": "The hearing threshold in dB HL, with the boost below.",
+      "KNOB": "For getting used to it: start at 20%, then step up.",
+      "PREAMP": "The needle shows how far the pre-amp turns down."
+    },
     "STATUS": {
       "TITLE": "Status and next steps",
       "DONE_TITLE": "Done",
       "DONE": [
         "Input for both ears as numbers or by curve",
         "Calculation with POGO and pre-amp",
+        "Acclimatization in five steps from 20 to 100%",
         "Export as config.txt for Equalizer APO",
         "Volume warning"
       ],
@@ -138,8 +150,7 @@
         "FAQ based on the questions from the field test",
         "Headphone correction using AutoEQ measurements"
       ],
-      "NOTE": "The preview currently works on desktop only.",
-      "SHOT_ALT": "The four features of IncuSync: audiogram input, left and right ear, A/B comparison and export."
+      "NOTE": "The preview currently works on desktop only."
     },
     "LEARNED": {
       "TITLE": "What I learned",

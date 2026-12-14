@@ -1,0 +1,30 @@
+@use '../../../../../styles/abstracts/mixins' as mixin;
+
+:host {
+  display: block;
+}
+
+.closeups {
+  @include mixin.grid(repeat(2, minmax(0, 1fr)), start, 1.5rem);
+
+  @include mixin.respond-to(xsm) {
+    gap: 1.5rem 1rem;
+  }
+
+  figure {
+    margin: 0;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-md);
+  }
+
+  figcaption {
+    margin-top: 0.75rem;
+    font-size: var(--fs-body-small);
+    color: var(--tinted-gray-700);
+  }
+}

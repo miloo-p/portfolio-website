@@ -102,9 +102,8 @@
         "TITLE": "Datei exportieren",
         "TEXT": "Ein Klick erzeugt die config.txt für Equalizer APO, getrennt für linkes und rechtes Ohr."
       },
-      "SHOT_ALT": "Das Eingabegerät von IncuSync: Hörschwellen von 125 Hz bis 8 kHz und die daraus gezeichnete Audiogramm-Kurve."
+      "SHOT_ALT": "Das Interface von IncuSync: Hörschwellen von 125 Hz bis 8 kHz, die Audiogramm-Kurve, ein Drehregler zur Eingewöhnung und die Pre-Amp-Anzeige."
     },
-    "HIGHLIGHTS_TITLE": "Technische Highlights",
     "HIGHLIGHTS": {
       "PRACTICE": {
         "TITLE": "Praxistest mit dem eigenen Audiogramm",
@@ -123,12 +122,25 @@
         "TEXT": "Das Interface habe ich direkt im Browser als Dark-UI im Stil eines Studio-Geräts gestaltet: gebürstetes Aluminium, Schrauben, Anzeigen wie LEDs. Die Farben folgen der Audiometrie, Blautöne für das linke, Rot für das rechte Ohr. Das Audiogramm ist ein SVG nach medizinischer Konvention, 0 dB oben und Hörverlust nach unten. Eingabefelder und Kurve hängen an denselben Signals: Eine neue Zahl verschiebt sofort den Punkt im Graphen und umgekehrt."
       }
     },
+    "CHART": {
+      "GRAPHIC_EQ": "GraphicEQ: 30 dB",
+      "PK": "PK-Filter: 24 dB",
+      "CAPTION": "Verstärkung von 125 Hz bis 16 kHz für das linke Ohr des Beispiel-Audiogramms, berechnet mit den Formeln aus IncuSync. Bei 6 kHz fehlen den PK-Filtern 6 dB.",
+      "ALT": "Liniendiagramm der Verstärkung von 125 Hz bis 16 kHz. Beide Kurven treffen die berechneten Punkte. Dazwischen sacken die PK-Filter ab: Bei 6 kHz liefern sie 24 dB, GraphicEQ die vollen 30 dB."
+    },
+    "CLOSEUPS": {
+      "EAR": "Die LED zeigt, welches Ohr du gerade einstellst.",
+      "INPUT": "Oben die Hörschwelle in dB HL, darunter die Verstärkung.",
+      "KNOB": "Zum Eingewöhnen: Start bei 20 %, dann Stufe für Stufe hoch.",
+      "PREAMP": "Der Zeiger zeigt, wie weit der Pre-Amp absenkt."
+    },
     "STATUS": {
       "TITLE": "Stand und nächste Schritte",
       "DONE_TITLE": "Fertig",
       "DONE": [
         "Eingabe beider Ohren als Zahl oder per Kurve",
         "Berechnung nach POGO mit Pre-Amp",
+        "Eingewöhnung in fünf Stufen von 20 bis 100 %",
         "Export als config.txt für Equalizer APO",
         "Hinweis zur Lautstärke"
       ],
@@ -138,8 +150,7 @@
         "FAQ mit den Fragen aus dem Praxistest",
         "Kopfhörer-Korrektur über die Messdaten von AutoEQ"
       ],
-      "NOTE": "Die Preview ist aktuell nur am Desktop nutzbar.",
-      "SHOT_ALT": "Die vier Funktionen von IncuSync: Audiogramm-Eingabe, linkes und rechtes Ohr, A/B-Vergleich und Export."
+      "NOTE": "Die Preview ist aktuell nur am Desktop nutzbar."
     },
     "LEARNED": {
       "TITLE": "Was ich gelernt habe",

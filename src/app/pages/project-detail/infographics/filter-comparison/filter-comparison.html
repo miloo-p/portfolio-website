@@ -1,0 +1,29 @@
+<figure class="comparison">
+  <div class="plot" role="img" [attr.aria-label]="'PROJECT_DETAIL.CHART.ALT' | translate">
+    @for (level of levels; track level) {
+      <span class="plot__level" [style.top.%]="y(level)">{{ level }}&nbsp;dB</span>
+    }
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+      <polygon class="plot__lost" [attr.points]="lost" />
+      <polyline class="plot__pk" [attr.points]="pkFilters" />
+      <polyline class="plot__graphic-eq" [attr.points]="graphicEq" />
+    </svg>
+    @for (point of points; track $index) {
+      <span class="plot__point" [style.left.%]="point.x" [style.top.%]="point.y"></span>
+      <span class="plot__frequency" [style.left.%]="point.x">{{ frequencies[$index] }}</span>
+    }
+    <span
+      class="plot__gap"
+      [style.left.%]="gap.x"
+      [style.top.%]="gap.top"
+      [style.height.%]="gap.bottom - gap.top"
+    ></span>
+    <p class="plot__label plot__label--eq" [style.left.%]="gap.x" [style.bottom.%]="100 - gap.top">
+      {{ 'PROJECT_DETAIL.CHART.GRAPHIC_EQ' | translate }}
+    </p>
+    <p class="plot__label plot__label--pk" [style.left.%]="gap.x" [style.top.%]="gap.bottom">
+      {{ 'PROJECT_DETAIL.CHART.PK' | translate }}
+    </p>
+  </div>
+  <figcaption>{{ 'PROJECT_DETAIL.CHART.CAPTION' | translate }}</figcaption>
+</figure>
