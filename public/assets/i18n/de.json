@@ -163,7 +163,7 @@
     "LEAD": "Social-Media-Feeds kippen oft schleichend, von belastenden Alltagsinhalten bis zu Extrempositionen. BubblePOP ist ein gemeinnützig gedachtes Begleitprogramm, das Menschen hilft, ihren Feed zu verstehen und durch eigenes Verhalten wieder aktiv umzubauen. Auf dieser Seite gibt es bewusst noch keine fertigen App-Screens: Bevor die erste Zeile Code entsteht, prüfe ich, ob der Ansatz im Alltag wirklich trägt.",
     "PROBLEM": {
       "TITLE": "Warum versteckte Resets allein nicht reichen",
-      "TEXT": "Algorithmen belohnen Verweildauer und Interaktion, nicht Wohlbefinden. Inhalte, die ärgern, berühren oder verunsichern, halten am längsten fest und werden deshalb häufiger ausgespielt. Studien wie DAK/UKE (2025) und Amnesty (2025) zeigen, wie schnell Feeds dadurch kippen. Zwar bieten Plattformen heute Resets und Wortfilter, doch sie sind gut versteckt. Ohne verändertes Nutzungsverhalten kehrt der alte Feed nach kurzer Zeit zurück.",
+      "TEXT": "Algorithmen belohnen Verweildauer und Interaktion, nicht Wohlbefinden. Inhalte, die ärgern, berühren oder verunsichern, halten am längsten fest und werden deshalb häufiger ausgespielt. Die DAK/UKE-Studie (2025) zeigt, wie verbreitet problematische Nutzung ist, Amnesty (2025), wie schnell Feeds kippen. Zwar bieten Plattformen heute Resets und Wortfilter, doch sie sind gut versteckt. Ohne verändertes Nutzungsverhalten kehrt der alte Feed nach kurzer Zeit zurück.",
       "LOOP": {
         "LABEL": "Die Feed-Schleife",
         "CARDS": [
