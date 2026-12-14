@@ -1,0 +1,141 @@
+@use '../../../../../styles/abstracts/mixins' as mixin;
+
+:host {
+  display: block;
+}
+
+.comparison {
+  margin: 0;
+  padding: 2rem;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color-light);
+
+  @include mixin.respond-to(sm) {
+    padding: 1.5rem 1.25rem;
+  }
+
+  figcaption {
+    font-size: var(--fs-body-small);
+    color: var(--tinted-gray-700);
+  }
+}
+
+.plot {
+  position: relative;
+  height: clamp(16rem, 12rem + 16vw, 26rem);
+  margin: 0 1rem 4rem 3.5rem;
+
+  svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  polyline {
+    fill: none;
+    stroke-width: 3;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+}
+
+.plot__graphic-eq {
+  stroke: var(--text-color-dark);
+}
+
+.plot__pk {
+  stroke: var(--secondary-600);
+}
+
+.plot__lost {
+  fill: var(--secondary-100);
+}
+
+.plot__level,
+.plot__frequency {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: var(--fs-body-small);
+  line-height: 1;
+  color: var(--tinted-gray-700);
+}
+
+.plot__level {
+  left: -3.5rem;
+  right: 0;
+  translate: 0 -50%;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 3.5rem;
+    right: 0;
+    border-top: 1px solid var(--tinted-gray-300);
+  }
+}
+
+.plot__frequency {
+  top: calc(100% + 1rem);
+  translate: -50%;
+
+  // Only every second frequency fits on a phone
+  @include mixin.respond-to(sm) {
+    &:nth-of-type(4n + 4) {
+      display: none;
+    }
+  }
+}
+
+.plot__point {
+  position: absolute;
+  width: 0.875rem;
+  height: 0.875rem;
+  border: 2px solid var(--text-color-dark);
+  border-radius: 50%;
+  background-color: var(--primary-500);
+  translate: -50% -50%;
+}
+
+.plot__gap {
+  position: absolute;
+  border-left: 2px dashed var(--secondary-600);
+  translate: -50%;
+}
+
+.plot__label {
+  position: absolute;
+  margin: 0;
+  font-weight: var(--fw-bold);
+  line-height: 1.25;
+  text-align: center;
+  white-space: nowrap;
+  translate: -50%;
+
+  @include mixin.respond-to(sm) {
+    font-size: var(--fs-body-small);
+    translate: -70%;
+  }
+}
+
+.plot__label--eq {
+  margin-bottom: 0.5rem;
+}
+
+.plot__label--pk {
+  margin-top: 0.75rem;
+  color: var(--secondary-600);
+
+  @include mixin.respond-to(md) {
+    width: 5rem;
+    white-space: normal;
+  }
+
+  // Below the curves, where a phone has room for it
+  @include mixin.respond-to(sm) {
+    margin-top: 5rem;
+  }
+}

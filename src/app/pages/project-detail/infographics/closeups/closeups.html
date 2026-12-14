@@ -1,0 +1,14 @@
+<div class="closeups">
+  @for (control of controls; track control.key) {
+    <figure>
+      <img
+        [src]="'assets/images/projects/incusync/' + control.image + '.webp'"
+        alt=""
+        width="608"
+        height="456"
+        loading="lazy"
+      />
+      <figcaption>{{ 'PROJECT_DETAIL.CLOSEUPS.' + control.key | translate }}</figcaption>
+    </figure>
+  }
+</div>
