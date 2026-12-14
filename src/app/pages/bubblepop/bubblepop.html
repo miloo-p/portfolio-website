@@ -14,6 +14,24 @@
       <h2>{{ 'BUBBLEPOP.PROBLEM.TITLE' | translate }}</h2>
       <div class="case__text">
         <p>{{ 'BUBBLEPOP.PROBLEM.TEXT' | translate }}</p>
+        <p class="case__note">
+          {{ 'BUBBLEPOP.PROBLEM.SOURCES' | translate }}
+          <a
+            href="https://www.dak.de/dak/unternehmen/reporte-forschung/dak-studie-mediensucht-2026_164552"
+            target="_blank"
+            rel="noopener noreferrer"
+            >DAK-Mediensuchtstudie 2026</a
+          >,
+          <a
+            href="https://www.amnesty.org/en/documents/POL40/0360/2025/en/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-describedby="amnesty-warning"
+            >Amnesty International: Dragged into the Rabbit Hole (2025)</a
+          >
+          (<span id="amnesty-warning">{{ 'BUBBLEPOP.PROBLEM.TRIGGER_WARNING' | translate }}</span
+          >)
+        </p>
       </div>
     </div>
     <app-feed-loop appReveal />
