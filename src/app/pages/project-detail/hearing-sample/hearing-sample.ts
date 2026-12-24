@@ -1,31 +1,9 @@
 import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { BtnCtaPrimary } from '../../../shared/components/btn-cta-primary/btn-cta-primary';
-import { NAL_R_DB } from '../infographics/plot';
-import { impulseResponse } from './impulse-response';
-
-/** Left ear of the example audiogram in dB HL, one per octave from 125 Hz up; 16 kHz repeats the last value. */
-const HEARING_LOSS_DB = [10, 10, 15, 30, 45, 60, 65, 65];
 
 /** How quickly the versions fade into each other, in seconds: feels instant, but doesn't click. */
 const GLIDE_S = 0.03;
-
-/**
- * The versions to compare, each as a level curve in dB from 125 Hz to 16 kHz.
- * The pre-amp is left out, it would only make the last version quieter overall.
- */
-export const VERSIONS = [
-  { key: 'NORMAL', levelsDb: HEARING_LOSS_DB.map(() => 0) },
-  { key: 'LOSS', levelsDb: HEARING_LOSS_DB.map((loss) => -loss) },
-  { key: 'INCUSYNC', levelsDb: HEARING_LOSS_DB.map((loss, octave) => NAL_R_DB[octave] - loss) },
-];
-
-/** The parts of the signal path that are needed after it is built. */
-interface AudioChain {
-  context: AudioContext;
-  player: HTMLAudioElement;
-  faders: GainNode[];
-}
 
 /**
  * Listening sample: one recording as it is, with a simulated hearing loss, and with IncuSync on top.
@@ -38,35 +16,41 @@ interface AudioChain {
   styleUrl: './hearing-sample.scss',
 })
 export class HearingSample {
-  /** The versions to choose from. */
-  readonly versions = VERSIONS;
+  /** The versions to choose from: the key of their texts and their recording. */
+  readonly versions = [
+    { key: 'NORMAL', file: 'incusync-speech.mp3' },
+    { key: 'LOSS', file: 'incusync-speech-loss.mp3' },
+    { key: 'INCUSYNC', file: 'incusync-speech-boosted.mp3' },
+  ];
 
   /** Index of the version that is heard. */
   readonly selected = signal(0);
 
-  /** Whether the recording is playing right now. */
+  /** Whether the recording is playing, or about to once it is loaded. */
   readonly playing = signal(false);
 
-  /** The signal path; built on the first play, because browsers only allow sound after a click. */
-  private chain?: AudioChain;
+  /** Created on the first play, because browsers only allow sound after a click. */
+  private context?: AudioContext;
+
+  /** Set as soon as the recordings are requested, so they are only loaded once. */
+  private loading?: Promise<void>;
+
+  /** One volume control per version. */
+  private faders: GainNode[] = [];
 
   constructor() {
-    inject(DestroyRef).onDestroy(() => {
-      this.chain?.player.pause();
-      void this.chain?.context.close();
-    });
+    inject(DestroyRef).onDestroy(() => void this.context?.close());
   }
 
   /** Starts or pauses the recording. */
   togglePlay(): void {
-    this.chain ??= this.createChain();
-    const { context, player } = this.chain;
-    if (this.playing()) {
-      player.pause();
-      return;
-    }
-    void context.resume();
-    player.play().catch(() => this.playing.set(false));
+    this.playing.update((playing) => !playing);
+    this.context ??= new AudioContext();
+    void (this.playing() ? this.context.resume() : this.context.suspend());
+    this.loading ??= this.load(this.context).catch(() => {
+      this.loading = undefined;
+      this.playing.set(false);
+    });
   }
 
   /**
@@ -76,34 +60,32 @@ export class HearingSample {
    */
   select(index: number): void {
     this.selected.set(index);
-    this.chain?.faders.forEach((fader, i) =>
+    this.faders.forEach((fader, i) =>
       fader.gain.setTargetAtTime(Number(i === index), fader.context.currentTime, GLIDE_S),
     );
   }
 
   /**
-   * Builds the signal path: the recording runs through all versions at once, only one is audible.
+   * Loads all versions and starts them at the same time. Only the selected one is audible,
+   * so switching continues at the same word.
    *
-   * @returns The new signal path.
+   * @param context - Where the versions are played.
    */
-  private createChain(): AudioChain {
-    const context = new AudioContext();
-    const player = new Audio('assets/audio/incusync-speech.mp3');
-    player.loop = true;
-    player.onplay = () => this.playing.set(true);
-    player.onpause = () => this.playing.set(false);
+  private async load(context: AudioContext): Promise<void> {
+    const buffers = await Promise.all(
+      this.versions.map(async ({ file }) => {
+        const response = await fetch(`assets/audio/${file}`);
+        return context.decodeAudioData(await response.arrayBuffer());
+      }),
+    );
 
-    const source = context.createMediaElementSource(player);
-    const faders = VERSIONS.map(({ levelsDb }, index) => {
-      const response = impulseResponse(levelsDb, context.sampleRate);
-      const buffer = context.createBuffer(1, response.length, context.sampleRate);
-      buffer.copyToChannel(response, 0);
-      const filter = new ConvolverNode(context, { buffer, disableNormalization: true });
+    const start = context.currentTime + GLIDE_S;
+    this.faders = buffers.map((buffer, index) => {
+      const source = new AudioBufferSourceNode(context, { buffer, loop: true });
       const fader = new GainNode(context, { gain: Number(index === this.selected()) });
-      source.connect(filter).connect(fader).connect(context.destination);
+      source.connect(fader).connect(context.destination);
+      source.start(start);
       return fader;
     });
-
-    return { context, player, faders };
   }
 }
