@@ -92,7 +92,7 @@
       "TITLE": "Hör selbst",
       "P1": "Dieselbe englische Aufnahme in drei Versionen, gerechnet mit dem Beispiel-Audiogramm aus dieser Fallstudie. Achte auf die Zischlaute: Die Strophe ist voll davon, und bei so einem Hörverlust gehen sie als Erstes verloren.",
       "P2": "Bei einer Innenohrschwerhörigkeit verschwinden leise Töne, während laute fast so laut bleiben wie vorher. Genau das ist hier simuliert, allerdings vereinfacht: Ein echter Hörverlust verändert mehr, und auch mit IncuSync kommt nicht alles zurück. Laute Stellen sind auf die Lautstärke der Aufnahme begrenzt. In Wirklichkeit kann ein Equalizer sie auch zu laut machen. Den Pre-Amp lasse ich weg, sonst wäre die dritte Version insgesamt leiser.",
-      "P3": "Die Simulation habe ich von einer KI programmieren lassen. In der ersten Fassung hörte ich mit und ohne IncuSync fast keinen Unterschied, also habe ich nachgehakt. Der Fehler: Sie machte einfach alles leiser, statt nachzubilden, wie ein geschädigtes Innenohr hört.",
+      "P3": "Die Simulation habe ich von einer KI programmieren lassen und dabei zweimal eingegriffen. Zuerst hörte ich mit und ohne IncuSync fast keinen Unterschied: Sie machte einfach alles leiser, statt nachzubilden, wie ein geschädigtes Innenohr hört. Die verbesserte Version rechnete dann aufwendig live im Browser. Für drei feste Hörbeispiele war mir das zu kompliziert, also habe ich mich für vorab berechnete Audiodateien entschieden.",
       "LEGEND": "Was möchtest du hören?",
       "NORMAL": {
         "NAME": "Normal",
