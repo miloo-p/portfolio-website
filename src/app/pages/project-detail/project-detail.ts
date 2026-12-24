@@ -5,13 +5,14 @@ import { BtnCtaPrimary } from '../../shared/components/btn-cta-primary/btn-cta-p
 import { BtnCtaSecondary } from '../../shared/components/btn-cta-secondary/btn-cta-secondary';
 import { Reveal } from '../../shared/directives/reveal';
 import { CodeExcerpt } from './code-excerpt/code-excerpt';
+import { HearingSample } from './hearing-sample/hearing-sample';
 import { Closeups } from './infographics/closeups/closeups';
 import { FilterComparison } from './infographics/filter-comparison/filter-comparison';
 import { FormulaComparison } from './infographics/formula-comparison/formula-comparison';
 
 /**
- * Case study page for IncuSync: mission, how it works, three revised decisions, technical
- * highlights and status.
+ * Case study page for IncuSync: mission, listening sample, how it works, three revised
+ * decisions, technical highlights and status.
  */
 @Component({
   selector: 'app-project-detail',
@@ -22,6 +23,7 @@ import { FormulaComparison } from './infographics/formula-comparison/formula-com
     BtnCtaSecondary,
     Reveal,
     CodeExcerpt,
+    HearingSample,
     FilterComparison,
     FormulaComparison,
     Closeups,

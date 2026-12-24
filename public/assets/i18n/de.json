@@ -88,6 +88,29 @@
       "P2": "Die Einstellung ist ziemlich technisch, von Hand macht das kaum jemand. IncuSync soll diese Hürde abbauen: Audiogramm eintragen und die passende Kurve bekommen, ohne wissen zu müssen, was ein Pre-Amp ist.",
       "P3": "IncuSync gehört nicht zu meinem Lehrplan bei der Developer Akademie. Es ist das erste Projekt, bei dem ich nicht für eine Aufgabe programmiere, sondern für andere Menschen."
     },
+    "SAMPLE": {
+      "TITLE": "Hör selbst",
+      "P1": "Dieselbe englische Aufnahme in drei Versionen, gerechnet mit dem Beispiel-Audiogramm aus dieser Fallstudie. Achte auf die Zischlaute: Die Strophe ist voll davon, und bei so einem Hörverlust gehen sie als Erstes verloren.",
+      "P2": "Es ist eine vereinfachte Simulation, sie macht nur Frequenzen leiser. Ein echter Hörverlust verändert mehr als das, und auch mit IncuSync kommt nicht alles zurück. Den Pre-Amp lasse ich hier weg, sonst wäre die dritte Version insgesamt leiser.",
+      "LEGEND": "Was möchtest du hören?",
+      "NORMAL": {
+        "NAME": "Normal",
+        "CHANGE": "Die Aufnahme, wie sie ist"
+      },
+      "LOSS": {
+        "NAME": "Mit Hörverlust",
+        "CHANGE": "10 bis 65 dB leiser, am stärksten in den Höhen"
+      },
+      "INCUSYNC": {
+        "NAME": "Mit Hörverlust und IncuSync",
+        "CHANGE": "Die Höhen um bis zu 20 dB angehoben"
+      },
+      "PLAY": "Abspielen",
+      "PAUSE": "Pause",
+      "HINT": "Am besten mit Kopfhörern. Stell die Lautstärke bei „Normal“ ein und dreh danach nicht lauter.",
+      "TRANSCRIPT": "Text der Aufnahme",
+      "SOURCE": "Edgar Allan Poe, „The Raven“, dritte Strophe. Gelesen von Chris Goringe für LibriVox, gemeinfrei."
+    },
     "HOW": {
       "TITLE": "So funktioniert’s",
       "STEP_1": {
