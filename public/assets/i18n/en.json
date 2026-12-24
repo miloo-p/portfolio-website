@@ -62,7 +62,7 @@
       },
       "INCUSYNC": {
         "NAME": "INCUSYNC",
-        "DESCRIPTION": "An unofficial configuration tool for Equalizer APO, built with Angular, TypeScript and SVG. It turns the results of a hearing test into a ready-to-use equalizer file, so people with hearing loss can adjust their PC sound without technical knowledge. The focus: accessibility and clear user guidance. The preview currently works on desktop only."
+        "DESCRIPTION": "An unofficial configuration tool for Equalizer APO, built with Angular, TypeScript and SVG. It turns the results of a hearing test into an equalizer curve and lets you hear the difference right in the browser. The focus: accessibility and clear user guidance. The export is switched off in the public demo until its legal status is clear."
       }
     },
     "CONCEPT": {
@@ -78,14 +78,14 @@
     "BACK": "All projects",
     "EYEBROW": "Case study · Work in progress",
     "NAME": "IncuSync",
-    "TAGLINE": "From hearing test to equalizer file",
-    "LEAD": "IncuSync turns a pure-tone audiogram into a ready-to-use configuration for Equalizer APO. People with hearing loss enter their values and get a file that adapts their PC sound to their own hearing – no knowledge of frequency bands or audio routing required.",
+    "TAGLINE": "From hearing test to equalizer curve",
+    "LEAD": "IncuSync turns the values of a pure-tone audiogram into a sound setting for Equalizer APO. In the public demo, you can enter values, watch the curve change and hear the difference with typical examples. The export is switched off there as long as the legal status is open.",
     "LIVE": "Live preview",
     "SHOT_HERO_ALT": "IncuSync start page with the slogan “Bring back the details you didn’t know you lost.”",
     "MISSION": {
       "TITLE": "Why I’m building this",
       "P1": "I’m hard of hearing. For years I thought films, music and games simply sounded that way. Then, for the first time, I set the equalizer on my PC frequency by frequency to the audiogram from my ENT doctor, and suddenly there were details that had been missing for years. As if someone had lifted a fog I didn’t even know was there.",
-      "P2": "The setup is quite technical, which is why hardly anyone does it, even though so many people would benefit. IncuSync is meant to remove that barrier: enter your audiogram, get a finished file, without having to know what a pre-amp is.",
+      "P2": "The setup is quite technical, and hardly anyone does it by hand. IncuSync is meant to remove that barrier: enter your audiogram and get the matching curve, without having to know what a pre-amp is.",
       "P3": "IncuSync isn’t part of my curriculum at the Developer Akademie. It’s the first project where I’m not coding for an assignment, but for other people."
     },
     "HOW": {
@@ -96,26 +96,47 @@
       },
       "STEP_2": {
         "TITLE": "Calculate the boost",
-        "TEXT": "From each threshold, IncuSync calculates the required boost using the POGO formula, plus a pre-amp that prevents clipping."
+        "TEXT": "From the thresholds, IncuSync uses the NAL-R formula to calculate how much each band is boosted, by 20 dB at most. A pre-amp keeps the result from clipping."
       },
       "STEP_3": {
-        "TITLE": "Export the file",
-        "TEXT": "One click creates the config.txt for Equalizer APO, separately for the left and right ear."
+        "TITLE": "Compare",
+        "TEXT": "In the A/B player, you switch between the original and the adjusted sound, with speech or music. The export as config.txt already exists too, just not in the public demo."
       },
-      "SHOT_ALT": "The IncuSync interface: hearing thresholds from 125 Hz to 8 kHz, the audiogram curve, a knob for acclimatization and the pre-amp meter."
+      "SHOT_ALT": "The IncuSync interface: hearing thresholds from 125 Hz to 8 kHz, the audiogram curve, the A/B player, a knob for acclimatization and the pre-amp meter."
     },
     "HIGHLIGHTS": {
-      "PRACTICE": {
-        "TITLE": "Field test with my own audiogram",
-        "TEXT": "IncuSync first exported a chain of parametric (PK) filters. When I tested it in Equalizer APO with my own audiogram, about 6 dB were missing at 6 kHz: 24 instead of 30. PK filters are bell curves, so the boost sagged between the points. I switched to GraphicEQ: the curve runs straight through the calculated points. An end point one octave above the last value keeps it from running flat up to 20 kHz."
+      "DECISIONS": {
+        "TITLE": "Three decisions I changed",
+        "TEXT": "Three times, something was already finished and I changed it anyway. I noticed in a different way each time: once by measuring, once by asking and once by checking."
       },
-      "POGO": {
-        "TITLE": "POGO formula and safe headroom",
-        "TEXT": "The boost follows the established POGO fitting formula: half the hearing threshold, reduced by 5 to 10 dB in the bass. Each band stops at 30 dB; beyond that, headphones would distort, and a hearing aid is the better choice. To keep the boost from clipping digitally, a shared pre-amp lowers everything by the highest gain plus 1 dB, rounded down. From 20 dB of boost on, the file also gets a volume warning."
+      "PRACTICE": {
+        "TITLE": "Measured: from PK to GraphicEQ",
+        "TEXT": "IncuSync first exported a chain of parametric (PK) filters. When I tested it in Equalizer APO with my own audiogram, about 6 dB were missing at 6 kHz: 24 instead of 30. PK filters are bell curves, so the boost sagged between the points. I switched to GraphicEQ: the curve runs straight through the calculated points. An end point one octave above the last value keeps it from running flat up to 20 kHz. The file stays short all the same, as the example with made-up values from the demo shows: one pre-amp and one curve per ear."
+      },
+      "FORMULA": {
+        "TITLE": "Asked: from POGO to NAL-R",
+        "P1": "My first formula was POGO: half the hearing threshold, a little less in the bass, 30 dB per band at most. I didn’t want to decide on my own whether that makes sense, so I asked an audiologist.",
+        "P2": "His answer: NAL-R is more cautious with the highs, and 30 dB is too much. An equalizer boosts loud passages just as much as quiet ones, so 75 dB in one frequency band would become 105 dB. The pre-amp doesn’t protect against that either once someone turns up the volume.",
+        "P3": "Now IncuSync uses NAL-R and stops at 20 dB. Values above 60 dB HL count as 60, 125 Hz is never boosted, and the “Start quiet” lamp lights up from 15 dB on. The FAQ also says who the tool is not for."
+      },
+      "EXPORT": {
+        "TITLE": "Checked: why the export is off",
+        "P1": "Entering hearing test values and running them through a hearing aid fitting formula: under EU law, that could be a medical device. What counts is not only what a tool can do, but also what its website says about it.",
+        "P2": "That’s why I switched off the finished export in the public demo. The player only plays three typical examples there instead of your own values. The app gives the reasons right next to both. A single build setting separates the two versions. I have asked for a first expert assessment."
       },
       "PURE": {
         "TITLE": "Pure functions, test-driven",
-        "TEXT": "Calculating and formatting are kept apart: POGO, the pre-amp and the equalizer file generator are pure functions without state and without inject(). I wrote them test-first with Vitest, and the tests run without TestBed. The service only holds the values as signals and combines the functions via computed()."
+        "TEXT": "Calculating and formatting are kept apart: NAL-R, the pre-amp and the equalizer file generator are pure functions without state and without inject(). I wrote them test-first with Vitest, and the tests run without TestBed. The service only holds the values as signals and combines the functions via computed(). That paid off when the formula changed: at its core, I only replaced one function. The curve, pre-amp and export followed by themselves."
+      },
+      "PLAYER": {
+        "TITLE": "A/B comparison in the browser",
+        "P1": "Both versions run through the same chain in the Web Audio API: first the pre-amp, then seven filters per ear. “Original” sets all filters to 0 dB. That way nothing jumps when you switch, and the bass stays equally loud. The player starts with the louder version, so switching can only make it quieter.",
+        "P2": "It has one limit: in the browser, bell filters are at work again. Between the frequencies, it therefore sounds slightly quieter than the exported file, by 2 to 4 dB around 5 to 6 kHz in the examples.",
+        "P3": "I also reworked the controls: eight keys and two blocks of text became a slim display with the same glass look as the curve above. The note about the demo now sits behind an “i”, and the listening advice is below the device.",
+        "BEFORE": "Before",
+        "BEFORE_ALT": "The old player: two rows of keys with a block of text above and below.",
+        "AFTER": "After",
+        "AFTER_ALT": "The new player: a slim dark display with play, recording, hearing loss and an A/B slider."
       },
       "STUDIO": {
         "TITLE": "UI styled like studio hardware",
@@ -125,8 +146,14 @@
     "CHART": {
       "GRAPHIC_EQ": "GraphicEQ: 30 dB",
       "PK": "PK filters: 24 dB",
-      "CAPTION": "Boost from 125 Hz to 16 kHz for the left ear of the example audiogram, calculated with IncuSync’s own formulas. At 6 kHz, the PK filters fall 6 dB short.",
+      "CAPTION": "Boost from 125 Hz to 16 kHz for the left ear of the example audiogram, calculated with IncuSync’s own formulas. At 6 kHz, the PK filters fall 6 dB short. Back then, IncuSync still used POGO with up to 30 dB.",
       "ALT": "Line chart of the boost from 125 Hz to 16 kHz. Both curves hit the calculated points. In between, the PK filters sag: at 6 kHz they deliver 24 dB, GraphicEQ the full 30 dB."
+    },
+    "FORMULA_CHART": {
+      "POGO": "POGO: 30 dB",
+      "NAL_R": "NAL-R: 20 dB",
+      "CAPTION": "Boost for the same example audiogram, with the old and the new formula. The pre-amp now only turns down by 21 instead of 31 dB.",
+      "ALT": "Line chart of the boost from 125 Hz to 16 kHz. Up to 1 kHz, both formulas are almost level. Above that, POGO rises to 30 dB, while NAL-R stays at 20 dB at most."
     },
     "CLOSEUPS": {
       "EAR": "The LED shows which ear you are adjusting.",
@@ -139,24 +166,25 @@
       "DONE_TITLE": "Done",
       "DONE": [
         "Input for both ears as numbers or by curve",
-        "Calculation with POGO and pre-amp",
+        "Calculation with NAL-R and pre-amp, 20 dB at most",
         "Acclimatization in five steps from 20 to 100%",
-        "Export as config.txt for Equalizer APO",
-        "Volume warning"
+        "A/B player with speech, music and typical examples",
+        "Export as config.txt, switched off in the demo",
+        "Setup guide and FAQ with notes on safe use"
       ],
       "NEXT_TITLE": "Up next",
       "NEXT": [
-        "A/B comparison in the browser with the Web Audio API",
-        "FAQ based on the questions from the field test",
+        "Clarify the legal status",
+        "Interface in German and English",
         "Headphone correction using AutoEQ measurements"
       ],
-      "NOTE": "The preview currently works on desktop only."
+      "NOTE": "On a phone, the demo runs in landscape; it’s most comfortable on a PC."
     },
     "LEARNED": {
       "TITLE": "What I learned",
-      "TEXT": "Formulas from the literature are a starting point, not a result. Only testing with real data showed where theory and reality diverge. Since then, I write every decision and its reason into the roadmap, including the ones I overturn later."
+      "TEXT": "Check first, then build. I should have clarified whether IncuSync could be a medical device before the export was finished. And formulas from the literature are a starting point, not a result: only testing with real data and talking to an expert showed where I was off. Every decision and its reason is in the roadmap, including the ones I overturned."
     },
-    "DISCLAIMER": "IncuSync is not a medical device and does not replace a hearing aid fitting. It is an independent project with no affiliation to Equalizer APO."
+    "DISCLAIMER": "IncuSync is an experimental project. Whether it counts as a medical device is still open. It doesn’t provide a diagnosis and replaces neither a visit to an ENT doctor nor a hearing aid fitting. It is independent and has no affiliation to Equalizer APO."
   },
   "BUBBLEPOP": {
     "TITLE": "BubblePOP – Concept",
