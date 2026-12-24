@@ -1,17 +1,12 @@
 import { Component } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
-
-/** Boost in dB for the left ear of the example audiogram: 125 Hz to 8 kHz in octaves, then the end point. */
-const TARGETS_DB = [0, 0, 2.5, 15, 22.5, 30, 30, 0];
+import { FREQUENCIES, LEVELS_DB, plotPoints, plotX, plotY, POGO_DB, toSvgPoints } from '../plot';
 
 /** Gains of the seven PK filters after IncuSync's correction; together they hit the targets. */
 const PK_GAINS_DB = [-0.04, -0.59, -0.62, 10.37, 13.4, 20.06, 24.24];
 
 /** Filter quality for a bandwidth of one octave. */
 const OCTAVE_Q = 1.41;
-
-/** Upper end of the chart in dB. */
-const MAX_DB = 35;
 
 /** Octave of 6 kHz, where the field test showed the gap. */
 const GAP_OCTAVE = Math.log2(6000 / 125);
@@ -45,58 +40,34 @@ export function pkChainDb(octave: number): number {
 })
 export class FilterComparison {
   /** Labels of the frequency axis, one per octave. */
-  readonly frequencies = ['125', '250', '500', '1k', '2k', '4k', '8k', '16k'];
+  readonly frequencies = FREQUENCIES;
 
-  /** Grid lines of the boost axis in dB. */
-  readonly levels = [0, 10, 20, 30];
+  /** Grid lines of the boost axis with their position. */
+  readonly levels = LEVELS_DB.map((db) => ({ db, y: plotY(db) }));
 
   /** The calculated points in percent of the chart area. */
-  readonly points = TARGETS_DB.map((db, octave) => ({ x: this.x(octave), y: this.y(db) }));
+  readonly points = plotPoints(POGO_DB);
 
   /** The GraphicEQ curve as SVG points. */
-  readonly graphicEq = this.points.map(({ x, y }) => `${x},${y}`).join(' ');
+  readonly graphicEq = toSvgPoints(this.points);
 
   /** The curve of the PK filters as SVG points. */
   readonly pkFilters = this.pkPoints(0, 7);
 
   /** The boost the PK filters lose between 1 and 8 kHz, as SVG polygon. */
-  readonly lost = `${this.pkPoints(3, 6)} ${this.points
-    .slice(3, 7)
-    .reverse()
-    .map(({ x, y }) => `${x},${y}`)
-    .join(' ')}`;
+  readonly lost = `${this.pkPoints(3, 6)} ${toSvgPoints(this.points.slice(3, 7).reverse())}`;
 
   /** The gap at 6 kHz in percent of the chart area. */
   readonly gap = {
-    x: this.x(GAP_OCTAVE),
-    top: this.y(30),
-    bottom: this.y(pkChainDb(GAP_OCTAVE)),
+    x: plotX(GAP_OCTAVE),
+    top: plotY(30),
+    bottom: plotY(pkChainDb(GAP_OCTAVE)),
   };
-
-  /**
-   * Position on the frequency axis.
-   *
-   * @param octave - Octaves above 125 Hz.
-   * @returns Percent of the chart width.
-   */
-  x(octave: number): number {
-    return (octave / 7) * 100;
-  }
-
-  /**
-   * Position on the boost axis.
-   *
-   * @param db - Boost in dB.
-   * @returns Percent of the chart height, from the top.
-   */
-  y(db: number): number {
-    return 100 - (Math.max(0, db) / MAX_DB) * 100;
-  }
 
   /** Samples the PK curve between two octaves, 16 points per octave. */
   private pkPoints(from: number, to: number): string {
     return Array.from({ length: (to - from) * 16 + 1 }, (_, i) => from + i / 16)
-      .map((octave) => `${this.x(octave)},${this.y(pkChainDb(octave))}`)
+      .map((octave) => `${plotX(octave)},${plotY(pkChainDb(octave))}`)
       .join(' ');
   }
 }

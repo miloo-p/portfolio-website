@@ -42,11 +42,11 @@
   }
 }
 
-.plot__graphic-eq {
+.plot__new {
   stroke: var(--text-color-dark);
 }
 
-.plot__pk {
+.plot__old {
   stroke: var(--secondary-600);
 }
 
@@ -121,14 +121,29 @@
   }
 }
 
-.plot__label--eq {
+.plot__label--top {
   margin-bottom: 0.5rem;
 }
 
-.plot__label--pk {
+.plot__label--bottom {
   margin-top: 0.75rem;
-  color: var(--secondary-600);
+}
 
+// Clear of both slopes, down to 320px
+.plot__label--inside {
+  margin-top: 2.25rem;
+
+  @include mixin.respond-to(sm) {
+    margin-top: 6rem;
+    translate: -62%;
+  }
+}
+
+.plot__label--old {
+  color: var(--secondary-600);
+}
+
+.plot__label--pk {
   @include mixin.respond-to(md) {
     width: 5rem;
     white-space: normal;
