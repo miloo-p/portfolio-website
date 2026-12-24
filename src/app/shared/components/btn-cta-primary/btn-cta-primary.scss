@@ -6,6 +6,7 @@
   appearance: none;
   vertical-align: top;
   background: var(--primary-500);
+  min-width: var(--btn-min-width, auto);
   padding: 0.3em 1em;
   border-radius: 0.25rem;
   border: 2px solid var(--neutral-900);

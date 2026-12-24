@@ -73,6 +73,8 @@
 }
 
 .sample__play {
+  --btn-min-width: 8.5rem; // fits the longest label, so nothing jumps between play and pause
+
   @include mixin.grid(auto minmax(0, 1fr), center, 1rem 1.5rem);
 
   @include mixin.respond-to(sm) {
