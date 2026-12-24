@@ -7,6 +7,9 @@ export const LEVELS_DB = [0, 10, 20, 30];
 /** POGO boost in dB for the left ear of the example audiogram, one per octave, then the end point. */
 export const POGO_DB = [0, 0, 2.5, 15, 22.5, 30, 30, 0];
 
+/** NAL-R boost in dB for the same audiogram, calculated with IncuSync's `calculateNalRGain`. */
+export const NAL_R_DB = [0, 0, 1.15, 14.8, 17.45, 20, 20, 0];
+
 /** Upper end of the chart in dB. */
 const MAX_DB = 35;
 

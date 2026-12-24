@@ -1,9 +1,15 @@
 import { Component } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
-import { FREQUENCIES, LEVELS_DB, plotPoints, plotX, plotY, POGO_DB, toSvgPoints } from '../plot';
-
-/** NAL-R boost in dB for the same audiogram, calculated with IncuSync's `calculateNalRGain`. */
-const NAL_R_DB = [0, 0, 1.15, 14.8, 17.45, 20, 20, 0];
+import {
+  FREQUENCIES,
+  LEVELS_DB,
+  NAL_R_DB,
+  plotPoints,
+  plotX,
+  plotY,
+  POGO_DB,
+  toSvgPoints,
+} from '../plot';
 
 /** Octave of 4 kHz, where both formulas reach their limit. */
 const LIMIT_OCTAVE = 5;
