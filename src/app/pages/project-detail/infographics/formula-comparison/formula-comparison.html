@@ -1,0 +1,27 @@
+<figure class="comparison">
+  <div class="plot" role="img" [attr.aria-label]="'PROJECT_DETAIL.FORMULA_CHART.ALT' | translate">
+    @for (level of levels; track level.db) {
+      <span class="plot__level" [style.top.%]="level.y">{{ level.db }}&nbsp;dB</span>
+    }
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+      <polygon class="plot__lost" [attr.points]="removed" />
+      <polyline class="plot__old" [attr.points]="pogo" />
+      <polyline class="plot__new" [attr.points]="nalR" />
+    </svg>
+    @for (point of points; track $index) {
+      <span class="plot__point" [style.left.%]="point.x" [style.top.%]="point.y"></span>
+      <span class="plot__frequency" [style.left.%]="point.x">{{ frequencies[$index] }}</span>
+    }
+    <p
+      class="plot__label plot__label--top plot__label--old"
+      [style.left.%]="gap.x"
+      [style.bottom.%]="100 - gap.top"
+    >
+      {{ 'PROJECT_DETAIL.FORMULA_CHART.POGO' | translate }}
+    </p>
+    <p class="plot__label plot__label--inside" [style.left.%]="gap.x" [style.top.%]="gap.bottom">
+      {{ 'PROJECT_DETAIL.FORMULA_CHART.NAL_R' | translate }}
+    </p>
+  </div>
+  <figcaption>{{ 'PROJECT_DETAIL.FORMULA_CHART.CAPTION' | translate }}</figcaption>
+</figure>

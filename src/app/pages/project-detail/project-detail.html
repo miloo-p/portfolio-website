@@ -7,7 +7,9 @@
     <h1 class="case__title">{{ 'PROJECT_DETAIL.NAME' | translate }}</h1>
     <p class="subtitle">{{ 'PROJECT_DETAIL.TAGLINE' | translate }}</p>
     <p class="case__lead">{{ 'PROJECT_DETAIL.LEAD' | translate }}</p>
-    <p class="case__stack">Angular&nbsp;· TypeScript&nbsp;· SCSS&nbsp;· SVG&nbsp;· Vitest</p>
+    <p class="case__stack">
+      Angular&nbsp;· TypeScript&nbsp;· SCSS&nbsp;· SVG&nbsp;· Web Audio API&nbsp;· Vitest
+    </p>
     <div class="case__actions">
       <app-btn-cta-primary
         [btnText]="'PROJECT_DETAIL.LIVE' | translate"
@@ -36,6 +38,15 @@
     />
   </section>
 
+  <section class="case__section split split--flip" appReveal>
+    <div class="case__text">
+      <h2>{{ 'PROJECT_DETAIL.SAMPLE.TITLE' | translate }}</h2>
+      <p>{{ 'PROJECT_DETAIL.SAMPLE.P1' | translate }}</p>
+      <p>{{ 'PROJECT_DETAIL.SAMPLE.P2' | translate }}</p>
+    </div>
+    <app-hearing-sample />
+  </section>
+
   <section class="case__section split band band--app" appReveal>
     <div class="case__text">
       <h2>{{ 'PROJECT_DETAIL.HOW.TITLE' | translate }}</h2>
@@ -53,9 +64,16 @@
       src="assets/images/projects/incusync/interface.webp"
       [alt]="'PROJECT_DETAIL.HOW.SHOT_ALT' | translate"
       width="1200"
-      height="1576"
+      height="1768"
       loading="lazy"
     />
+  </section>
+
+  <section class="case__section split split--head" appReveal>
+    <h2>{{ 'PROJECT_DETAIL.HIGHLIGHTS.DECISIONS.TITLE' | translate }}</h2>
+    <div class="case__text">
+      <p>{{ 'PROJECT_DETAIL.HIGHLIGHTS.DECISIONS.TEXT' | translate }}</p>
+    </div>
   </section>
 
   <section class="case__section">
@@ -71,18 +89,68 @@
 
   <section class="case__section split split--flip" appReveal>
     <div class="case__text">
-      <h2>{{ 'PROJECT_DETAIL.HIGHLIGHTS.POGO.TITLE' | translate }}</h2>
-      <p>{{ 'PROJECT_DETAIL.HIGHLIGHTS.POGO.TEXT' | translate }}</p>
+      <h2>{{ 'PROJECT_DETAIL.HIGHLIGHTS.FORMULA.TITLE' | translate }}</h2>
+      <p>{{ 'PROJECT_DETAIL.HIGHLIGHTS.FORMULA.P1' | translate }}</p>
+      <p>{{ 'PROJECT_DETAIL.HIGHLIGHTS.FORMULA.P2' | translate }}</p>
+      <p>{{ 'PROJECT_DETAIL.HIGHLIGHTS.FORMULA.P3' | translate }}</p>
     </div>
-    <app-code-excerpt file="pogo.ts · pre-amp.ts" [code]="pogoCode" />
+    <div>
+      <app-formula-comparison />
+      <app-code-excerpt class="case__file" file="nal-r.ts" [code]="formulaCode" />
+    </div>
   </section>
 
   <section class="case__section split" appReveal>
     <div class="case__text">
+      <h2>{{ 'PROJECT_DETAIL.HIGHLIGHTS.EXPORT.TITLE' | translate }}</h2>
+      <p>{{ 'PROJECT_DETAIL.HIGHLIGHTS.EXPORT.P1' | translate }}</p>
+      <p>{{ 'PROJECT_DETAIL.HIGHLIGHTS.EXPORT.P2' | translate }}</p>
+    </div>
+    <app-code-excerpt file="environment.ts" [code]="exportCode" />
+  </section>
+
+  <section class="case__section split split--flip" appReveal>
+    <div class="case__text">
       <h2>{{ 'PROJECT_DETAIL.HIGHLIGHTS.PURE.TITLE' | translate }}</h2>
       <p>{{ 'PROJECT_DETAIL.HIGHLIGHTS.PURE.TEXT' | translate }}</p>
     </div>
-    <app-code-excerpt file="pogo.spec.ts" [code]="specCode" />
+    <app-code-excerpt file="nal-r.spec.ts" [code]="specCode" />
+  </section>
+
+  <section class="case__section split" appReveal>
+    <div class="case__text">
+      <h2>{{ 'PROJECT_DETAIL.HIGHLIGHTS.PLAYER.TITLE' | translate }}</h2>
+      <p>{{ 'PROJECT_DETAIL.HIGHLIGHTS.PLAYER.P1' | translate }}</p>
+      <p>{{ 'PROJECT_DETAIL.HIGHLIGHTS.PLAYER.P2' | translate }}</p>
+      <p>{{ 'PROJECT_DETAIL.HIGHLIGHTS.PLAYER.P3' | translate }}</p>
+    </div>
+    <div>
+      <div class="case__compare">
+        <figure>
+          <img
+            class="case__shot"
+            src="assets/images/projects/incusync/player-before.webp"
+            [alt]="'PROJECT_DETAIL.HIGHLIGHTS.PLAYER.BEFORE_ALT' | translate"
+            width="1200"
+            height="396"
+            loading="lazy"
+          />
+          <figcaption>{{ 'PROJECT_DETAIL.HIGHLIGHTS.PLAYER.BEFORE' | translate }}</figcaption>
+        </figure>
+        <figure>
+          <img
+            class="case__shot"
+            src="assets/images/projects/incusync/player-after.webp"
+            [alt]="'PROJECT_DETAIL.HIGHLIGHTS.PLAYER.AFTER_ALT' | translate"
+            width="1200"
+            height="192"
+            loading="lazy"
+          />
+          <figcaption>{{ 'PROJECT_DETAIL.HIGHLIGHTS.PLAYER.AFTER' | translate }}</figcaption>
+        </figure>
+      </div>
+      <app-code-excerpt class="case__file" file="ab-playback.ts" [code]="playerCode" />
+    </div>
   </section>
 
   <section class="case__section split split--flip" appReveal>

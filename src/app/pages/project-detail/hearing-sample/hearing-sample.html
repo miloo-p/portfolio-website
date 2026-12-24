@@ -1,0 +1,41 @@
+<div class="sample">
+  <fieldset class="sample__versions">
+    <legend>{{ 'PROJECT_DETAIL.SAMPLE.LEGEND' | translate }}</legend>
+    @for (version of versions; track version.key) {
+      <label class="sample__version">
+        <input
+          type="radio"
+          name="hearing-sample"
+          [checked]="$index === selected()"
+          (change)="select($index)"
+        />
+        <span class="sample__name">
+          {{ 'PROJECT_DETAIL.SAMPLE.' + version.key + '.NAME' | translate }}
+        </span>
+        <span class="sample__change">
+          {{ 'PROJECT_DETAIL.SAMPLE.' + version.key + '.CHANGE' | translate }}
+        </span>
+      </label>
+    }
+  </fieldset>
+  <div class="sample__play">
+    <app-btn-cta-primary
+      [btnText]="'PROJECT_DETAIL.SAMPLE.' + (playing() ? 'PAUSE' : 'PLAY') | translate"
+      btnUrl=""
+      (click)="togglePlay()"
+    ></app-btn-cta-primary>
+    <p>{{ 'PROJECT_DETAIL.SAMPLE.HINT' | translate }}</p>
+  </div>
+  <details class="sample__text">
+    <summary>{{ 'PROJECT_DETAIL.SAMPLE.TRANSCRIPT' | translate }}</summary>
+    <blockquote lang="en">
+      And the silken, sad, uncertain rustling of each purple curtain<br />
+      Thrilled me—filled me with fantastic terrors never felt before;<br />
+      So that now, to still the beating of my heart, I stood repeating<br />
+      “’Tis some visitor entreating entrance at my chamber door—<br />
+      Some late visitor entreating entrance at my chamber door;—<br />
+      This it is and nothing more.”
+    </blockquote>
+    <p>{{ 'PROJECT_DETAIL.SAMPLE.SOURCE' | translate }}</p>
+  </details>
+</div>

@@ -1,0 +1,92 @@
+@use '../../../../styles/abstracts/mixins' as mixin;
+
+:host {
+  display: block;
+}
+
+.sample {
+  @include mixin.flexbox(column, flex-start, stretch, 1.5rem);
+  padding: 2rem;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color-light);
+
+  @include mixin.respond-to(sm) {
+    padding: 1.5rem 1.25rem;
+  }
+
+  p {
+    font-size: var(--fs-body-small);
+    color: var(--tinted-gray-700);
+  }
+}
+
+.sample__versions {
+  @include mixin.flexbox(column, flex-start, stretch, 0.75rem);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+
+  legend {
+    margin-bottom: 0.75rem;
+    padding: 0;
+    font-weight: var(--fw-semibold);
+  }
+}
+
+.sample__version {
+  @include mixin.grid(auto minmax(0, 1fr), center, 0 0.75rem);
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--tinted-gray-300);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition:
+    border-color var(--transition-fast),
+    background-color var(--transition-fast);
+
+  &:hover {
+    border-color: var(--neutral-900);
+  }
+
+  &:has(:checked) {
+    border-color: var(--neutral-900);
+    background-color: var(--neutral-300);
+  }
+
+  input {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin: 0;
+    accent-color: var(--neutral-900);
+  }
+}
+
+.sample__name {
+  font-weight: var(--fw-semibold);
+}
+
+.sample__change {
+  grid-column: 2;
+  font-size: var(--fs-body-small);
+  color: var(--tinted-gray-700);
+}
+
+.sample__play {
+  @include mixin.grid(auto minmax(0, 1fr), center, 1rem 1.5rem);
+
+  @include mixin.respond-to(sm) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.sample__text {
+  summary {
+    cursor: pointer;
+    font-weight: var(--fw-semibold);
+  }
+
+  blockquote {
+    margin: 1rem 0;
+  }
+}
