@@ -91,7 +91,8 @@
     "SAMPLE": {
       "TITLE": "Hear for yourself",
       "P1": "The same recording in three versions, calculated with the example audiogram from this case study. Listen for the hissing sounds: the stanza is full of them, and with a hearing loss like this, they are the first to go.",
-      "P2": "It’s a simplified simulation that only turns frequencies down. A real hearing loss changes more than that, and even with IncuSync, not everything comes back. I left out the pre-amp here, otherwise the third version would be quieter overall.",
+      "P2": "With an inner ear hearing loss, quiet sounds disappear while loud ones stay almost as loud as before. That is what you hear here, in a simplified form: a real hearing loss changes more, and even with IncuSync, not everything comes back. Loud parts are limited to the volume of the recording. In reality, an equalizer can also make them too loud. I left out the pre-amp, otherwise the third version would be quieter overall.",
+      "P3": "I had an AI program the simulation and stepped in twice. At first, I could hardly hear a difference with and without IncuSync: it simply made everything quieter instead of recreating how a damaged inner ear hears. The improved version then ran a complex calculation live in the browser. For three fixed examples, that was too complicated for me, so I decided on audio files calculated in advance.",
       "LEGEND": "What would you like to hear?",
       "NORMAL": {
         "NAME": "Normal",
@@ -99,7 +100,7 @@
       },
       "LOSS": {
         "NAME": "With hearing loss",
-        "CHANGE": "10 to 65 dB quieter, most of all in the highs"
+        "CHANGE": "Quiet sounds are missing, most of all in the highs"
       },
       "INCUSYNC": {
         "NAME": "With hearing loss and IncuSync",
@@ -107,7 +108,7 @@
       },
       "PLAY": "Play",
       "PAUSE": "Pause",
-      "HINT": "Best with headphones. Set the volume at “Normal” and don’t turn it up afterwards.",
+      "HINT": "Best with headphones. Set “Normal” as loud as someone talking next to you and don’t turn it up afterwards.",
       "TRANSCRIPT": "Text of the recording",
       "SOURCE": "Edgar Allan Poe, “The Raven”, third stanza. Read by Chris Goringe for LibriVox, public domain."
     },

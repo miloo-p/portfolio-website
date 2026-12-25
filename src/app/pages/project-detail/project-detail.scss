@@ -175,7 +175,8 @@
   }
 }
 
-.case__section.split .case__text {
+// Only where the other column is taller than the screen, otherwise the text just twitches.
+.split--sticky .case__text {
   position: sticky;
   top: 11rem;
 
