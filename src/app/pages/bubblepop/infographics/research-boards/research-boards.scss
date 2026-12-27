@@ -18,6 +18,7 @@
 }
 
 .board {
+  @include mixin.flexbox(column, flex-start, stretch, 1.5rem);
   padding: 2rem;
   border-radius: var(--radius-md);
   background-color: var(--bg-card);
@@ -28,7 +29,7 @@
   }
 
   h3 {
-    margin: 0 0 1.5rem;
+    margin: 0;
     font-size: var(--fs-h4);
   }
 
@@ -85,19 +86,8 @@
   }
 }
 
-.board__signal {
-  @include mixin.grid(2rem minmax(0, 1fr), start, 1rem);
-
-  svg {
-    width: 2rem;
-    height: 1.5rem;
-  }
-
-  rect {
-    fill: var(--tinted-gray-300);
-  }
-
-  .is-on {
-    fill: var(--neutral-900);
-  }
+.board__note {
+  margin-top: auto;
+  font-size: var(--fs-body-small);
+  color: var(--tinted-gray-700);
 }

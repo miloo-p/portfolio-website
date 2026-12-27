@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 
 /**
- * Infographic: two research boards, one with interview questions and one that rates the answers.
+ * Infographic: two research boards, one with interview questions and one with the decision criteria.
  */
 @Component({
   selector: 'app-research-boards',

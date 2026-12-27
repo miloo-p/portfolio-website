@@ -232,6 +232,14 @@
   border-image: linear-gradient(var(--band-color) 0 0) fill 0 / 0 / 0 100vmax;
 }
 
+.band .case__note {
+  color: var(--tinted-gray-300);
+
+  a:hover {
+    color: var(--secondary-500);
+  }
+}
+
 // The black of the IncuSync app
 .band--app {
   --band-color: #040706;

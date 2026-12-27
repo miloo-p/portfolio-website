@@ -212,13 +212,15 @@
   },
   "BUBBLEPOP": {
     "TITLE": "BubblePOP – Concept",
-    "EYEBROW": "Concept & UX research · Working title · Pre-pilot",
+    "EYEBROW": "Concept & test plan · Working title · Pre-pilot",
     "NAME": "BubblePOP",
     "TAGLINE": "Understand your own feed and shape it deliberately",
     "LEAD": "Social media feeds often tip gradually, from distressing everyday content to extreme positions. BubblePOP is a guided programme, conceived as a non-profit, that helps people understand their feed and actively rebuild it through their own behaviour. This page deliberately doesn’t show any finished app screens yet: before the first line of code is written, I’m checking whether the approach really holds up in everyday life.",
     "PROBLEM": {
-      "TITLE": "Why hidden resets alone aren’t enough",
-      "TEXT": "Algorithms reward watch time and interaction, not wellbeing. Content that annoys, moves or unsettles people holds their attention the longest, so it is shown more often. The DAK/UKE study (2026) shows how widespread problematic use is among children and teenagers, and Amnesty (2025) shows how quickly TikTok feeds tip. Platforms do offer resets and word filters today, but they are well hidden. Unless people change how they use the platform, the old feed soon returns.",
+      "TITLE": "Are hidden resets enough on their own?",
+      "P1": "Algorithms reward watch time and interaction, not wellbeing. Content that annoys, moves or unsettles people holds their attention the longest, so it is shown more often. The DAK/UKE study (2026) shows how widespread problematic use is among children and teenagers, and Amnesty (2025) shows how quickly TikTok feeds tip.",
+      "P2": "Platforms do offer resets and word filters today, but they are well hidden. Feedback buttons only help so much, too: according to a Mozilla study (2022), even the most effective one on YouTube prevents just 43 per cent of unwanted recommendations. YouTube has disputed the study.",
+      "P3": "My central assumption: unless people change how they use the platform, the old feed soon returns. Whether that’s true is what I’ll check in the test.",
       "SOURCES": "Sources:",
       "TRIGGER_WARNING": "trigger warning: suicide and self-harm",
       "LOOP": {
@@ -276,8 +278,10 @@
     },
     "VALIDATION": {
       "TITLE": "Validation before the first line of code",
-      "P1": "The problem is well documented, the solution isn’t yet. Many digital health or media services fail because people drop out after a few days. Instead of building a web app straight away, I’m testing the most important assumptions without software first.",
-      "P2": "The first step is talking to professionals and interviewing young adults. Real past behaviour counts for more than polite agreement. Only then comes a small, manually guided 14-day test via PDF and email with 10 to 15 adults. At the end of this round, there will be a sober decision: continue, rework or stop.",
+      "P1": "The problem is well documented, the solution isn’t yet. Many digital services are dropped after a few days: in an analysis of 93 mental health apps, a median of just 3.9 per cent of users still opened the app on day 15. Instead of building a web app straight away, I’m testing the most important assumptions without software first.",
+      "P2": "My first clues come from conversations on Discord. The group is small and fairly media-savvy, so that isn’t enough evidence for me. The first step is talking to professionals and interviewing young adults. Real past behaviour counts for more than polite agreement.",
+      "P3": "Only then comes a small, manually guided 14-day test via PDF and email with 10 to 15 adults. At the end of this round, there will be a sober decision: continue, rework or stop. Teenagers will only join later, through partner organisations and with consent.",
+      "SOURCE": "Source:",
       "INTERVIEW": {
         "TITLE": "Interview principle: ask about the feed, not the person",
         "AVOID": "Avoid",
@@ -295,24 +299,26 @@
             "AVOID": "“Would you find the programme useful?”",
             "BETTER": "“Which service did you last actually use in your work?”"
           }
-        ]
+        ],
+        "NOTE": "The questions follow Rob Fitzpatrick’s “Mom Test”: ask what people have done, not what they think."
       },
-      "SIGNALS": {
-        "TITLE": "Reading the signals in a conversation",
+      "DECISION": {
+        "TITLE": "How I’ll decide",
         "ITEMS": [
           {
-            "TITLE": "Strong",
-            "TEXT": "Has already unfollowed accounts or reset the feed, didn’t succeed and firmly signs up for the test."
+            "TITLE": "Staying power",
+            "TEXT": "If at least half are still taking part on day 14, I’ll carry on. Below 30 per cent, I’ll shorten the format."
           },
           {
-            "TITLE": "Medium",
-            "TEXT": "Describes a specific distressing situation but hasn’t done anything about it so far."
+            "TITLE": "Effect",
+            "TEXT": "For at least half of those who finish, the number of distressing posts drops by a third or more. Below 25 per cent, I’ll rework the prompts."
           },
           {
-            "TITLE": "Weak",
-            "TEXT": "Polite agreement such as “Cool idea” or “I should do that some time”."
+            "TITLE": "Demand",
+            "TEXT": "At least 3 out of 15 organisations I contact book a date for a pilot. With 0 or 1, I’ll look for another route."
           }
-        ]
+        ],
+        "NOTE": "Anything in between leads to another, improved round. If that one fails too, I’ll question the whole concept. With 10 to 15 people, the test shows a tendency, not proof."
       }
     },
     "GUARDRAILS": {

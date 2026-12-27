@@ -15,24 +15,19 @@
         </li>
       }
     </ul>
+    <p class="board__note">{{ 'BUBBLEPOP.VALIDATION.INTERVIEW.NOTE' | translate }}</p>
   </section>
 
   <section class="board">
-    <h3>{{ 'BUBBLEPOP.VALIDATION.SIGNALS.TITLE' | translate }}</h3>
+    <h3>{{ 'BUBBLEPOP.VALIDATION.DECISION.TITLE' | translate }}</h3>
     <ul>
-      @for (signal of 'BUBBLEPOP.VALIDATION.SIGNALS.ITEMS' | translate; track $index) {
-        <li class="board__signal">
-          <svg viewBox="0 0 32 24" aria-hidden="true">
-            <rect x="1" y="15" width="8" height="8" rx="1" class="is-on" />
-            <rect x="12" y="8" width="8" height="15" rx="1" [class.is-on]="$index < 2" />
-            <rect x="23" y="1" width="8" height="22" rx="1" [class.is-on]="$index < 1" />
-          </svg>
-          <div>
-            <h4>{{ signal.TITLE }}</h4>
-            <p>{{ signal.TEXT }}</p>
-          </div>
+      @for (criterion of 'BUBBLEPOP.VALIDATION.DECISION.ITEMS' | translate; track $index) {
+        <li>
+          <h4>{{ criterion.TITLE }}</h4>
+          <p>{{ criterion.TEXT }}</p>
         </li>
       }
     </ul>
+    <p class="board__note">{{ 'BUBBLEPOP.VALIDATION.DECISION.NOTE' | translate }}</p>
   </section>
 </div>
