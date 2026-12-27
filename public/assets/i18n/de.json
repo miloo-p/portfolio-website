@@ -212,13 +212,15 @@
   },
   "BUBBLEPOP": {
     "TITLE": "BubblePOP – Konzept",
-    "EYEBROW": "Konzept & UX-Research · Arbeitstitel · Vor Pilotstart",
+    "EYEBROW": "Konzept & Testplan · Arbeitstitel · Vor Pilotstart",
     "NAME": "BubblePOP",
     "TAGLINE": "Den eigenen Feed verstehen und bewusst gestalten",
     "LEAD": "Social-Media-Feeds kippen oft schleichend, von belastenden Alltagsinhalten bis zu Extrempositionen. BubblePOP ist ein gemeinnützig gedachtes Begleitprogramm, das Menschen hilft, ihren Feed zu verstehen und durch eigenes Verhalten wieder aktiv umzubauen. Auf dieser Seite gibt es bewusst noch keine fertigen App-Screens: Bevor die erste Zeile Code entsteht, prüfe ich, ob der Ansatz im Alltag wirklich trägt.",
     "PROBLEM": {
-      "TITLE": "Warum versteckte Resets allein nicht reichen",
-      "TEXT": "Algorithmen belohnen Verweildauer und Interaktion, nicht Wohlbefinden. Inhalte, die ärgern, berühren oder verunsichern, halten am längsten fest und werden deshalb häufiger ausgespielt. Die DAK/UKE-Studie (2026) zeigt, wie verbreitet problematische Nutzung bei Kindern und Jugendlichen ist, Amnesty (2025), wie schnell Feeds auf TikTok kippen. Zwar bieten Plattformen heute Resets und Wortfilter, doch sie sind gut versteckt. Ohne verändertes Nutzungsverhalten kehrt der alte Feed nach kurzer Zeit zurück.",
+      "TITLE": "Reichen versteckte Resets allein?",
+      "P1": "Algorithmen belohnen Verweildauer und Interaktion, nicht Wohlbefinden. Inhalte, die ärgern, berühren oder verunsichern, halten am längsten fest und werden deshalb häufiger ausgespielt. Die DAK/UKE-Studie (2026) zeigt, wie verbreitet problematische Nutzung bei Kindern und Jugendlichen ist, Amnesty (2025), wie schnell Feeds auf TikTok kippen.",
+      "P2": "Zwar bieten Plattformen heute Resets und Wortfilter, doch sie sind gut versteckt. Auch Feedback-Knöpfe helfen nur begrenzt: Laut einer Mozilla-Studie (2022) verhindert bei YouTube selbst der wirksamste nur 43 Prozent der unerwünschten Vorschläge. YouTube hat der Studie widersprochen.",
+      "P3": "Meine zentrale Annahme: Ohne verändertes Nutzungsverhalten kehrt der alte Feed nach kurzer Zeit zurück. Ob das stimmt, prüfe ich im Test.",
       "SOURCES": "Quellen:",
       "TRIGGER_WARNING": "Triggerwarnung: Suizid und Selbstverletzung",
       "LOOP": {
@@ -276,8 +278,10 @@
     },
     "VALIDATION": {
       "TITLE": "Validierung vor der ersten Zeile Code",
-      "P1": "Das Problem ist gut belegt, die Lösung ist es noch nicht. Viele digitale Gesundheits- oder Medienangebote scheitern daran, dass Menschen sie nach wenigen Tagen abbrechen. Statt direkt eine Web-App zu entwickeln, teste ich die wichtigsten Annahmen zuerst ohne Software.",
-      "P2": "Im ersten Schritt stehen Gespräche mit Fachkräften sowie Interviews mit jungen Erwachsenen an. Dabei zählt echtes vergangenes Verhalten mehr als höfliche Zustimmung. Erst danach folgt ein kleiner, manuell begleiteter 14-Tage-Test per PDF und E-Mail mit 10 bis 15 Erwachsenen. Am Ende dieser Runde wird nüchtern entschieden: weiterbauen, umbauen oder stoppen.",
+      "P1": "Das Problem ist gut belegt, die Lösung ist es noch nicht. Viele digitale Angebote werden nach wenigen Tagen abgebrochen: In einer Auswertung von 93 Apps für psychische Gesundheit öffneten am 15. Tag im Median nur noch 3,9 Prozent der Nutzer:innen die App. Statt direkt eine Web-App zu entwickeln, teste ich die wichtigsten Annahmen zuerst ohne Software.",
+      "P2": "Erste Hinweise habe ich aus dem Austausch auf Discord. Die Gruppe ist klein und eher medienkompetent, deshalb reicht mir das nicht als Beleg. Im ersten Schritt stehen Gespräche mit Fachkräften sowie Interviews mit jungen Erwachsenen an. Dabei zählt echtes vergangenes Verhalten mehr als höfliche Zustimmung.",
+      "P3": "Erst danach folgt ein kleiner, manuell begleiteter 14-Tage-Test per PDF und E-Mail mit 10 bis 15 Erwachsenen. Jugendliche kommen später dazu, über Partner und mit Einwilligung. Am Ende dieser Runde wird nüchtern entschieden: weiterbauen, umbauen oder stoppen.",
+      "SOURCE": "Quelle:",
       "INTERVIEW": {
         "TITLE": "Interview-Prinzip: Über den Feed fragen, nicht über die Person",
         "AVOID": "Vermeiden",
@@ -295,24 +299,26 @@
             "AVOID": "„Fänden Sie das Programm sinnvoll?“",
             "BETTER": "„Welches Angebot haben Sie zuletzt wirklich eingesetzt?“"
           }
-        ]
+        ],
+        "NOTE": "Die Fragen folgen dem „Mom Test“ von Rob Fitzpatrick: nach Erlebtem fragen, nicht nach Meinungen."
       },
-      "SIGNALS": {
-        "TITLE": "Signale im Gespräch einordnen",
+      "DECISION": {
+        "TITLE": "Woran ich entscheide",
         "ITEMS": [
           {
-            "TITLE": "Stark",
-            "TEXT": "Hat selbst schon entfolgt oder zurückgesetzt, ist gescheitert und meldet sich verbindlich für den Test an."
+            "TITLE": "Durchhalten",
+            "TEXT": "Bleibt mindestens die Hälfte bis Tag 14 dabei, geht es weiter. Unter 30 Prozent kürze ich das Format."
           },
           {
-            "TITLE": "Mittel",
-            "TEXT": "Schildert eine konkrete belastende Situation, hat aber bisher nichts unternommen."
+            "TITLE": "Wirkung",
+            "TEXT": "Bei mindestens der Hälfte derer, die durchhalten, sinkt die Zahl belastender Beiträge um ein Drittel oder mehr. Unter 25 Prozent überarbeite ich die Impulse."
           },
           {
-            "TITLE": "Schwach",
-            "TEXT": "Höfliche Zustimmung wie „Coole Idee“ oder „Sollte ich mal machen“."
+            "TITLE": "Nachfrage",
+            "TEXT": "Mindestens 3 von 15 angefragten Einrichtungen vereinbaren einen Pilottermin. Bei 0 bis 1 suche ich einen anderen Weg."
           }
-        ]
+        ],
+        "NOTE": "Dazwischen folgt eine weitere, verbesserte Runde. Mit 10 bis 15 Personen zeigt der Test eine Tendenz, keinen Beweis."
       }
     },
     "GUARDRAILS": {
