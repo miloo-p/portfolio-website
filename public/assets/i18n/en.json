@@ -280,7 +280,7 @@
       "TITLE": "Validation before the first line of code",
       "P1": "The problem is well documented, the solution isn’t yet. Many digital services are dropped after a few days: in an analysis of 93 mental health apps, a median of just 3.9 per cent of users still opened the app on day 15. Instead of building a web app straight away, I’m testing the most important assumptions without software first.",
       "P2": "My first clues come from conversations on Discord. The group is small and fairly media-savvy, so that isn’t enough evidence for me. The first step is talking to professionals and interviewing young adults. Real past behaviour counts for more than polite agreement.",
-      "P3": "Only then comes a small, manually guided 14-day test via PDF and email with 10 to 15 adults. Teenagers will join later, through partner organisations and with consent. At the end of this round, there will be a sober decision: continue, rework or stop.",
+      "P3": "Only then comes a small, manually guided 14-day test via PDF and email with 10 to 15 adults. At the end of this round, there will be a sober decision: continue, rework or stop. Teenagers will only join later, through partner organisations and with consent.",
       "SOURCE": "Source:",
       "INTERVIEW": {
         "TITLE": "Interview principle: ask about the feed, not the person",
@@ -318,7 +318,7 @@
             "TEXT": "At least 3 out of 15 organisations I contact book a date for a pilot. With 0 or 1, I’ll look for another route."
           }
         ],
-        "NOTE": "Anything in between leads to another, improved round. With 10 to 15 people, the test shows a tendency, not proof."
+        "NOTE": "Anything in between leads to another, improved round. If that one fails too, I’ll question the whole concept. With 10 to 15 people, the test shows a tendency, not proof."
       }
     },
     "GUARDRAILS": {

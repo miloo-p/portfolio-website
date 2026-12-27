@@ -280,7 +280,7 @@
       "TITLE": "Validierung vor der ersten Zeile Code",
       "P1": "Das Problem ist gut belegt, die Lösung ist es noch nicht. Viele digitale Angebote werden nach wenigen Tagen abgebrochen: In einer Auswertung von 93 Apps für psychische Gesundheit öffneten am 15. Tag im Median nur noch 3,9 Prozent der Nutzer:innen die App. Statt direkt eine Web-App zu entwickeln, teste ich die wichtigsten Annahmen zuerst ohne Software.",
       "P2": "Erste Hinweise habe ich aus dem Austausch auf Discord. Die Gruppe ist klein und eher medienkompetent, deshalb reicht mir das nicht als Beleg. Im ersten Schritt stehen Gespräche mit Fachkräften sowie Interviews mit jungen Erwachsenen an. Dabei zählt echtes vergangenes Verhalten mehr als höfliche Zustimmung.",
-      "P3": "Erst danach folgt ein kleiner, manuell begleiteter 14-Tage-Test per PDF und E-Mail mit 10 bis 15 Erwachsenen. Jugendliche kommen später dazu, über Partner und mit Einwilligung. Am Ende dieser Runde wird nüchtern entschieden: weiterbauen, umbauen oder stoppen.",
+      "P3": "Erst danach folgt ein kleiner, manuell begleiteter 14-Tage-Test per PDF und E‑Mail mit 10 bis 15 Erwachsenen. Am Ende dieser Runde wird nüchtern entschieden: weiterbauen, umbauen oder stoppen. Jugendliche kommen erst später dazu, über Partner und mit Einwilligung.",
       "SOURCE": "Quelle:",
       "INTERVIEW": {
         "TITLE": "Interview-Prinzip: Über den Feed fragen, nicht über die Person",
@@ -318,7 +318,7 @@
             "TEXT": "Mindestens 3 von 15 angefragten Einrichtungen vereinbaren einen Pilottermin. Bei 0 bis 1 suche ich einen anderen Weg."
           }
         ],
-        "NOTE": "Dazwischen folgt eine weitere, verbesserte Runde. Mit 10 bis 15 Personen zeigt der Test eine Tendenz, keinen Beweis."
+        "NOTE": "Dazwischen folgt eine weitere, verbesserte Runde. Scheitert auch die, stelle ich das ganze Konzept infrage. Mit 10 bis 15 Personen zeigt der Test eine Tendenz, keinen Beweis."
       }
     },
     "GUARDRAILS": {
